@@ -1,0 +1,383 @@
+[
+    {
+        "id": 1,
+        "displayId": "CUR-0001",
+        "versionName": "24-01",
+        "schoolYear": "2030-2031",
+        "programId": 1,
+        "academicPeriodId": 1,
+        "createdAt": "2026-11-07T14:48:07.321Z",
+        "updatedAt": "2026-11-07T14:48:07.321Z",
+        "program": {
+            "id": 1,
+            "name": "Bachelor of Science in Information Technology",
+            "code": "BSIT",
+            "status": "ACTIVE"
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE",
+            "archivedAt": null
+        },
+        "curriculumCourses": [
+            {
+                "id": 14,
+                "curriculumId": 1,
+                "courseId": 2,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-11T18:21:12.367Z",
+                "updatedAt": "2026-11-11T18:21:12.367Z",
+                "course": {
+                    "id": 2,
+                    "code": "CITE1003",
+                    "name": "Computer Programming 1",
+                    "category": "MAJOR",
+                    "lectureHours": 3,
+                    "laboratoryHours": 3,
+                    "units": 3,
+                    "status": "ACTIVE"
+                }
+            },
+            {
+                "id": 1,
+                "curriculumId": 1,
+                "courseId": 1,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-08T05:13:00.970Z",
+                "updatedAt": "2026-11-08T05:13:00.970Z",
+                "course": {
+                    "id": 1,
+                    "code": "CITE1004",
+                    "name": "Introduction to Computing",
+                    "category": "MAJOR",
+                    "lectureHours": 3,
+                    "laboratoryHours": 3,
+                    "units": 3,
+                    "status": "ACTIVE"
+                }
+            },
+            {
+                "id": 6,
+                "curriculumId": 1,
+                "courseId": 3,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-08T05:15:25.205Z",
+                "updatedAt": "2026-11-08T05:15:25.205Z",
+                "course": {
+                    "id": 3,
+                    "code": "GEDC1002",
+                    "name": "The Contemporary World",
+                    "category": "GE",
+                    "lectureHours": 3,
+                    "laboratoryHours": 0,
+                    "units": 3,
+                    "status": "ACTIVE"
+                }
+            },
+            {
+                "id": 11,
+                "curriculumId": 1,
+                "courseId": 9,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-08T05:17:58.026Z",
+                "updatedAt": "2026-11-08T05:17:58.026Z",
+                "course": {
+                    "id": 9,
+                    "code": "GEDC1008",
+                    "name": "Understanding the Self",
+                    "category": "GE",
+                    "lectureHours": 3,
+                    "laboratoryHours": 0,
+                    "units": 3,
+                    "status": "ACTIVE"
+                }
+            },
+            {
+                "id": 5,
+                "curriculumId": 1,
+                "courseId": 5,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-08T05:14:59.791Z",
+                "updatedAt": "2026-11-08T05:14:59.791Z",
+                "course": {
+                    "id": 5,
+                    "code": "GEDC1016",
+                    "name": "Purposive Communication",
+                    "category": "GE",
+                    "lectureHours": 3,
+                    "laboratoryHours": 0,
+                    "units": 3,
+                    "status": "ACTIVE"
+                }
+            },
+            {
+                "id": 10,
+                "curriculumId": 1,
+                "courseId": 8,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-08T05:17:39.113Z",
+                "updatedAt": "2026-11-08T05:17:39.113Z",
+                "course": {
+                    "id": 8,
+                    "code": "GEDC1041",
+                    "name": "Philippine Popular Culture",
+                    "category": "GE",
+                    "lectureHours": 3,
+                    "laboratoryHours": 0,
+                    "units": 3,
+                    "status": "ACTIVE"
+                }
+            },
+            {
+                "id": 15,
+                "curriculumId": 1,
+                "courseId": 10,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-21T12:30:26.230Z",
+                "updatedAt": "2026-11-21T12:30:26.230Z",
+                "course": {
+                    "id": 10,
+                    "code": "IT2203",
+                    "name": "Network Technology 1",
+                    "category": "MAJOR",
+                    "lectureHours": 3,
+                    "laboratoryHours": 2,
+                    "units": 3,
+                    "status": "ACTIVE"
+                }
+            },
+            {
+                "id": 8,
+                "curriculumId": 1,
+                "courseId": 6,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-08T05:16:18.075Z",
+                "updatedAt": "2026-11-08T05:16:18.075Z",
+                "course": {
+                    "id": 6,
+                    "code": "NSTP1008",
+                    "name": "National Service Training Program 1",
+                    "category": "GE",
+                    "lectureHours": 3,
+                    "laboratoryHours": 0,
+                    "units": 3,
+                    "status": "ACTIVE"
+                }
+            },
+            {
+                "id": 9,
+                "curriculumId": 1,
+                "courseId": 7,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-08T05:16:54.263Z",
+                "updatedAt": "2026-11-08T05:16:54.263Z",
+                "course": {
+                    "id": 7,
+                    "code": "PHED1005",
+                    "name": "P.E./PATHFIT 1. Movement Competency Training",
+                    "category": "GE",
+                    "lectureHours": 3,
+                    "laboratoryHours": 0,
+                    "units": 2,
+                    "status": "ACTIVE"
+                }
+            },
+            {
+                "id": 12,
+                "curriculumId": 1,
+                "courseId": 4,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-08T05:19:41.431Z",
+                "updatedAt": "2026-11-08T05:19:41.431Z",
+                "course": {
+                    "id": 4,
+                    "code": "STIC1002",
+                    "name": "Euthenics 1",
+                    "category": "GE",
+                    "lectureHours": 3,
+                    "laboratoryHours": 0,
+                    "units": 1,
+                    "status": "ACTIVE"
+                }
+            }
+        ],
+        "_count": {
+            "curriculumCourses": 10
+        },
+        "courseStats": {
+            "courseCount": 10,
+            "lectureUnits": 30,
+            "laboratoryUnits": 8,
+            "creditUnits": 27
+        }
+    },
+    {
+        "id": 2,
+        "displayId": "CUR-0002",
+        "versionName": "BMMA-22-01",
+        "schoolYear": "2030-2031",
+        "programId": 5,
+        "academicPeriodId": 1,
+        "createdAt": "2026-11-08T05:19:20.405Z",
+        "updatedAt": "2026-11-08T05:19:20.405Z",
+        "program": {
+            "id": 5,
+            "name": "Bachelor of Multimedia Arts",
+            "code": "BMMA",
+            "status": "ACTIVE"
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE",
+            "archivedAt": null
+        },
+        "curriculumCourses": [
+            {
+                "id": 13,
+                "curriculumId": 2,
+                "courseId": 4,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-08T05:19:41.431Z",
+                "updatedAt": "2026-11-08T05:19:41.431Z",
+                "course": {
+                    "id": 4,
+                    "code": "STIC1002",
+                    "name": "Euthenics 1",
+                    "category": "GE",
+                    "lectureHours": 3,
+                    "laboratoryHours": 0,
+                    "units": 1,
+                    "status": "ACTIVE"
+                }
+            }
+        ],
+        "_count": {
+            "curriculumCourses": 1
+        },
+        "courseStats": {
+            "courseCount": 1,
+            "lectureUnits": 3,
+            "laboratoryUnits": 0,
+            "creditUnits": 1
+        }
+    },
+    {
+        "id": 5,
+        "displayId": "CUR-0005",
+        "versionName": "<p>You searched for: <script>alert('XSS')</script></p>",
+        "schoolYear": "2030-2031",
+        "programId": 1,
+        "academicPeriodId": 1,
+        "createdAt": "2026-11-22T03:22:03.631Z",
+        "updatedAt": "2026-11-22T03:22:03.631Z",
+        "program": {
+            "id": 1,
+            "name": "Bachelor of Science in Information Technology",
+            "code": "BSIT",
+            "status": "ACTIVE"
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE",
+            "archivedAt": null
+        },
+        "curriculumCourses": [],
+        "_count": {
+            "curriculumCourses": 0
+        },
+        "courseStats": {
+            "courseCount": 0,
+            "lectureUnits": 0,
+            "laboratoryUnits": 0,
+            "creditUnits": 0
+        }
+    },
+    {
+        "id": 6,
+        "displayId": "CUR-0006",
+        "versionName": "<img src=x onerror=alert(\"Hacked\")>",
+        "schoolYear": "2030-2031",
+        "programId": 1,
+        "academicPeriodId": 1,
+        "createdAt": "2026-11-22T03:28:39.783Z",
+        "updatedAt": "2026-11-22T03:28:39.783Z",
+        "program": {
+            "id": 1,
+            "name": "Bachelor of Science in Information Technology",
+            "code": "BSIT",
+            "status": "ACTIVE"
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE",
+            "archivedAt": null
+        },
+        "curriculumCourses": [],
+        "_count": {
+            "curriculumCourses": 0
+        },
+        "courseStats": {
+            "courseCount": 0,
+            "lectureUnits": 0,
+            "laboratoryUnits": 0,
+            "creditUnits": 0
+        }
+    },
+    {
+        "id": 7,
+        "displayId": "CUR-0007",
+        "versionName": "26-01",
+        "schoolYear": "2026-2027",
+        "programId": 1,
+        "academicPeriodId": 4,
+        "createdAt": "2026-11-22T04:19:05.567Z",
+        "updatedAt": "2026-11-22T04:19:05.567Z",
+        "program": {
+            "id": 1,
+            "name": "Bachelor of Science in Information Technology",
+            "code": "BSIT",
+            "status": "ACTIVE"
+        },
+        "academicPeriod": {
+            "id": 4,
+            "schoolYear": "2026-2027",
+            "semester": "SECOND",
+            "remarks": null,
+            "status": "ACTIVE",
+            "archivedAt": null
+        },
+        "curriculumCourses": [],
+        "_count": {
+            "curriculumCourses": 0
+        },
+        "courseStats": {
+            "courseCount": 0,
+            "lectureUnits": 0,
+            "laboratoryUnits": 0,
+            "creditUnits": 0
+        }
+    }
+]

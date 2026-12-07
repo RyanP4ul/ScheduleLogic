@@ -1,0 +1,128 @@
+
+.maintenance-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: #f4f6fa;
+}
+
+.maintenance-card {
+    width: 100%;
+    max-width: 560px;
+    padding: 48px 40px;
+    background: #ffffff;
+    border: 1px solid #e5e9f0;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(8, 43, 84, 0.08);
+    text-align: center;
+}
+
+.maintenance-icon {
+    width: 76px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    color: #082b54;
+    background: #fff4c2;
+    border-radius: 50%;
+}
+
+.maintenance-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #8a6b00;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.maintenance-card h1 {
+    margin: 0 0 16px;
+    color: #082b54;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.maintenance-description {
+    max-width: 420px;
+    margin: 0 auto 28px;
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.maintenance-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    margin-bottom: 30px;
+    background: #f4f7fc;
+    border: 1px solid #e5eaf2;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.maintenance-info-icon {
+    color: #082b54;
+}
+
+.maintenance-info strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #082b54;
+    font-size: 14px;
+}
+
+.maintenance-info p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.maintenance-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e9f0;
+}
+
+.maintenance-footer p {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.maintenance-footer a {
+    color: #082b54;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.maintenance-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .maintenance-card {
+        padding: 36px 22px;
+    }
+
+    .maintenance-card h1 {
+        font-size: 26px;
+    }
+
+    .maintenance-footer {
+        flex-direction: column;
+    }
+}

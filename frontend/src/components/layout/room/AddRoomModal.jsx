@@ -1,0 +1,477 @@
+import { useState } from "react";
+import { X } from "lucide-react";
+import { createRoom } from "../../../services/roomService";
+
+const CLASSIFICATIONS = [
+    {
+        value: "LECTURE_ROOM",
+        label: "Lecture Room"
+    },
+    {
+        value: "COMPUTER_LAB",
+        label: "Computer Laboratory"
+    },
+    {
+        value: "PHYSICS_ROOM",
+        label: "Physics Room"
+    },
+    {
+        value: "KITCHEN",
+        label: "Kitchen"
+    }
+];
+
+const STATUSES = [
+    {
+        value: "READY",
+        label: "Ready"
+    },
+    {
+        value: "IN_USE",
+        label: "In-Use"
+    },
+    {
+        value: "MAINTENANCE",
+        label: "Maintenance"
+    },
+    {
+        value: "RESERVED",
+        label: "Reserved"
+    }
+];
+
+function AddRoomModal({
+    buildings,
+    onClose,
+    onCreated
+}) {
+    const [formData, setFormData] = useState({
+        name: "",
+        classification: "LECTURE_ROOM",
+        floor: "",
+        buildingId: "",
+        capacity: "40",
+        status: "READY",
+        hasTelevision: false,
+        hasProjector: false,
+        hasProjectorRemote: false
+    });
+
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
+
+    const selectedBuilding =
+        buildings.find(
+            (building) =>
+                Number(building.id) ===
+                Number(formData.buildingId)
+        );
+
+    const handleChange = (event) => {
+        const { name, value } = event.target;
+
+        setFormData((previous) => ({
+            ...previous,
+            [name]: value
+        }));
+    };
+
+    const handleCheckbox = (event) => {
+        const { name, checked } = event.target;
+
+        setFormData((previous) => ({
+            ...previous,
+            [name]: checked
+        }));
+    };
+
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+
+        setError("");
+
+        if (!formData.name.trim()) {
+            setError("Room name is required.");
+            return;
+        }
+
+        if (!formData.buildingId) {
+            setError("Please select a building.");
+            return;
+        }
+
+        if (!formData.floor) {
+            setError("Please select a floor.");
+            return;
+        }
+
+        if (
+            selectedBuilding &&
+            Number(formData.floor) >
+            selectedBuilding.floors
+        ) {
+            setError(
+                `This building only has ${selectedBuilding.floors} floor(s).`
+            );
+            return;
+        }
+
+        if (
+            !formData.capacity ||
+            Number(formData.capacity) <= 0
+        ) {
+            setError("Please enter a valid capacity.");
+            return;
+        }
+
+        try {
+            setLoading(true);
+            const room =
+                await createRoom({
+                    name:
+                        formData.name.trim(),
+
+                    classification:
+                        formData.classification,
+
+                    floor:
+                        Number(formData.floor),
+
+                    buildingId:
+                        Number(formData.buildingId),
+
+                    capacity:
+                        Number(formData.capacity),
+
+                    status:
+                        formData.status,
+
+                    hasTelevision:
+                        formData.hasTelevision,
+
+                    hasProjector:
+                        formData.hasProjector,
+
+                    hasProjectorRemote:
+                        formData.hasProjectorRemote
+                });
+
+            onCreated(room);
+            onClose();
+
+        } catch (error) {
+            console.error(error);
+
+            setError(
+                error.message ||
+                "Failed to create room."
+            );
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <div className="modal-overlay">
+
+            <div className="room-modal">
+
+                <div className="modal-header">
+
+                    <div>
+                        <h2>
+                            Add New Room
+                        </h2>
+                    </div>
+
+                    <button
+                        type="button"
+                        className="modal-close"
+                        onClick={onClose}
+                        disabled={loading}
+                    >
+                        <X size={24} />
+                    </button>
+
+                </div>
+
+                <form onSubmit={handleSubmit}>
+
+                    <div className="modal-body">
+
+                        <div className="room-form-grid">
+
+                            <div className="form-group">
+
+                                <label>
+                                    ROOM NAME
+                                </label>
+
+                                <input
+                                    name="name"
+                                    value={formData.name}
+                                    onChange={handleChange}
+                                    placeholder="e.g., Computer Laboratory 2"
+                                    disabled={loading}
+                                />
+
+                            </div>
+
+                            <div className="form-group">
+
+                                <label>
+                                    ROOM CLASSIFICATION
+                                </label>
+
+                                <select
+                                    name="classification"
+                                    value={
+                                        formData.classification
+                                    }
+                                    onChange={handleChange}
+                                    disabled={loading}
+                                >
+                                    {CLASSIFICATIONS.map(
+                                        (item) => (
+                                            <option
+                                                key={item.value}
+                                                value={item.value}
+                                            >
+                                                {item.label}
+                                            </option>
+                                        )
+                                    )}
+                                </select>
+
+                            </div>
+
+                            <div className="form-group">
+
+                                <label>
+                                    FLOOR LEVEL
+                                </label>
+
+                                <select
+                                    name="floor"
+                                    value={formData.floor}
+                                    onChange={handleChange}
+                                    disabled={
+                                        loading ||
+                                        !selectedBuilding
+                                    }
+                                >
+
+                                    <option value="">
+                                        Select Floor
+                                    </option>
+
+                                    {selectedBuilding &&
+                                        Array.from(
+                                            {
+                                                length:
+                                                    selectedBuilding.floors
+                                            },
+                                            (_, index) => (
+                                                <option
+                                                    key={
+                                                        index + 1
+                                                    }
+                                                    value={
+                                                        index + 1
+                                                    }
+                                                >
+                                                    {index + 1}
+                                                    {index === 0
+                                                        ? "st"
+                                                        : index === 1
+                                                            ? "nd"
+                                                            : index === 2
+                                                                ? "rd"
+                                                                : "th"}{" "}
+                                                    Floor
+                                                </option>
+                                            )
+                                        )}
+
+                                </select>
+
+                            </div>
+
+                            <div className="form-group">
+
+                                <label>
+                                    BUILDING
+                                </label>
+
+                                <select
+                                    name="buildingId"
+                                    value={
+                                        formData.buildingId
+                                    }
+                                    onChange={(event) => {
+                                        handleChange(event);
+
+                                        setFormData(
+                                            (previous) => ({
+                                                ...previous,
+                                                floor: ""
+                                            })
+                                        );
+                                    }}
+                                    disabled={loading}
+                                >
+
+                                    <option value="">
+                                        Select Building
+                                    </option>
+
+                                    {buildings.map(
+                                        (building) => (
+                                            <option
+                                                key={
+                                                    building.id
+                                                }
+                                                value={
+                                                    building.id
+                                                }
+                                            >
+                                                {building.name}
+                                            </option>
+                                        )
+                                    )}
+
+                                </select>
+
+                            </div>
+
+                            <div className="form-group">
+
+                                <label>
+                                    INITIAL STATUS
+                                </label>
+
+                                <select
+                                    name="status"
+                                    value={formData.status}
+                                    onChange={handleChange}
+                                    disabled={loading}
+                                >
+                                    {STATUSES.map(
+                                        (item) => (
+                                            <option
+                                                key={item.value}
+                                                value={item.value}
+                                            >
+                                                {item.label}
+                                            </option>
+                                        )
+                                    )}
+                                </select>
+
+                            </div>
+
+                            <div className="form-group">
+
+                                <label>
+                                    CAPACITY
+                                </label>
+
+                                <input
+                                    name="capacity"
+                                    type="number"
+                                    min="1"
+                                    value={
+                                        formData.capacity
+                                    }
+                                    onChange={handleChange}
+                                    disabled={loading}
+                                />
+
+                            </div>
+
+
+                            <div className="room-checkboxes">
+
+                                <h3>Inclusion</h3>
+
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="hasTelevision"
+                                        checked={formData.hasTelevision}
+                                        onChange={handleCheckbox}
+                                        disabled={loading}
+                                    />
+
+                                    <span>Television</span>
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="hasProjector"
+                                        checked={formData.hasProjector}
+                                        onChange={handleCheckbox}
+                                        disabled={loading}
+                                    />
+
+                                    <span>Projector</span>
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="hasProjectorRemote"
+                                        checked={formData.hasProjectorRemote}
+                                        onChange={handleCheckbox}
+                                        disabled={loading}
+                                    />
+
+                                    <span>Projector Remote</span>
+                                </label>
+
+                            </div>
+
+
+                        </div>
+
+                        {error && (
+                            <div className="form-error">
+                                {error}
+                            </div>
+                        )}
+
+                    </div>
+
+                    <div className="modal-footer">
+
+                        <button
+                            type="button"
+                            className="modal-cancel"
+                            onClick={onClose}
+                            disabled={loading}
+                        >
+                            CANCEL
+                        </button>
+
+                        <button
+                            type="submit"
+                            className="modal-submit"
+                            disabled={loading}
+                        >
+                            {loading
+                                ? "SAVING..."
+                                : "ADD ROOM"}
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    );
+}
+
+export default AddRoomModal;

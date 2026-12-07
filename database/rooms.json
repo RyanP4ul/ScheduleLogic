@@ -1,0 +1,355 @@
+[
+    {
+        "id": 1,
+        "name": "Room 204",
+        "classification": "LECTURE_ROOM",
+        "floor": 2,
+        "capacity": 40,
+        "hasTelevision": true,
+        "hasProjector": true,
+        "hasProjectorRemote": false,
+        "status": "READY",
+        "buildingId": 1,
+        "createdAt": "2026-11-07T15:05:49.902Z",
+        "updatedAt": "2026-11-12T04:24:28.122Z",
+        "building": {
+            "id": 1,
+            "name": "New Building",
+            "otherName": "Annex",
+            "floors": 2,
+            "lanReady": true,
+            "createdAt": "2026-11-07T15:05:05.526Z",
+            "updatedAt": "2026-11-07T15:05:05.526Z"
+        },
+        "schedules": [
+            {
+                "id": 29,
+                "day": "TUESDAY",
+                "startTime": "11:00",
+                "endTime": "15:00"
+            },
+            {
+                "id": 31,
+                "day": "MONDAY",
+                "startTime": "07:00",
+                "endTime": "10:00"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "name": "Computer Lab D",
+        "classification": "COMPUTER_LAB",
+        "floor": 2,
+        "capacity": 40,
+        "hasTelevision": true,
+        "hasProjector": true,
+        "hasProjectorRemote": false,
+        "status": "READY",
+        "buildingId": 1,
+        "createdAt": "2026-11-07T15:06:54.970Z",
+        "updatedAt": "2026-11-21T04:09:04.457Z",
+        "building": {
+            "id": 1,
+            "name": "New Building",
+            "otherName": "Annex",
+            "floors": 2,
+            "lanReady": true,
+            "createdAt": "2026-11-07T15:05:05.526Z",
+            "updatedAt": "2026-11-07T15:05:05.526Z"
+        },
+        "schedules": [
+            {
+                "id": 28,
+                "day": "THURSDAY",
+                "startTime": "10:00",
+                "endTime": "15:00"
+            },
+            {
+                "id": 44,
+                "day": "MONDAY",
+                "startTime": "10:00",
+                "endTime": "13:00"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "name": "Computer Lab E",
+        "classification": "COMPUTER_LAB",
+        "floor": 2,
+        "capacity": 40,
+        "hasTelevision": false,
+        "hasProjector": true,
+        "hasProjectorRemote": false,
+        "status": "READY",
+        "buildingId": 1,
+        "createdAt": "2026-11-09T16:39:45.525Z",
+        "updatedAt": "2026-11-09T16:39:45.525Z",
+        "building": {
+            "id": 1,
+            "name": "New Building",
+            "otherName": "Annex",
+            "floors": 2,
+            "lanReady": true,
+            "createdAt": "2026-11-07T15:05:05.526Z",
+            "updatedAt": "2026-11-07T15:05:05.526Z"
+        },
+        "schedules": [
+            {
+                "id": 32,
+                "day": "TUESDAY",
+                "startTime": "08:00",
+                "endTime": "11:00"
+            },
+            {
+                "id": 34,
+                "day": "MONDAY",
+                "startTime": "10:00",
+                "endTime": "13:00"
+            },
+            {
+                "id": 43,
+                "day": "MONDAY",
+                "startTime": "19:00",
+                "endTime": "21:00"
+            },
+            {
+                "id": 52,
+                "day": "SATURDAY",
+                "startTime": "10:00",
+                "endTime": "13:00"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "name": "Room 110",
+        "classification": "LECTURE_ROOM",
+        "floor": 1,
+        "capacity": 40,
+        "hasTelevision": true,
+        "hasProjector": false,
+        "hasProjectorRemote": false,
+        "status": "READY",
+        "buildingId": 1,
+        "createdAt": "2026-11-11T18:48:52.347Z",
+        "updatedAt": "2026-11-11T18:48:52.347Z",
+        "building": {
+            "id": 1,
+            "name": "New Building",
+            "otherName": "Annex",
+            "floors": 2,
+            "lanReady": true,
+            "createdAt": "2026-11-07T15:05:05.526Z",
+            "updatedAt": "2026-11-07T15:05:05.526Z"
+        },
+        "schedules": [
+            {
+                "id": 30,
+                "day": "WEDNESDAY",
+                "startTime": "17:00",
+                "endTime": "19:00"
+            },
+            {
+                "id": 33,
+                "day": "MONDAY",
+                "startTime": "07:00",
+                "endTime": "10:00"
+            },
+            {
+                "id": 35,
+                "day": "TUESDAY",
+                "startTime": "08:00",
+                "endTime": "11:00"
+            },
+            {
+                "id": 36,
+                "day": "TUESDAY",
+                "startTime": "11:00",
+                "endTime": "14:00"
+            },
+            {
+                "id": 38,
+                "day": "WEDNESDAY",
+                "startTime": "09:00",
+                "endTime": "12:00"
+            },
+            {
+                "id": 39,
+                "day": "MONDAY",
+                "startTime": "16:00",
+                "endTime": "19:00"
+            },
+            {
+                "id": 40,
+                "day": "THURSDAY",
+                "startTime": "07:00",
+                "endTime": "10:00"
+            },
+            {
+                "id": 41,
+                "day": "THURSDAY",
+                "startTime": "10:00",
+                "endTime": "13:00"
+            },
+            {
+                "id": 42,
+                "day": "MONDAY",
+                "startTime": "13:00",
+                "endTime": "16:00"
+            },
+            {
+                "id": 45,
+                "day": "THURSDAY",
+                "startTime": "15:00",
+                "endTime": "18:00"
+            },
+            {
+                "id": 46,
+                "day": "FRIDAY",
+                "startTime": "08:00",
+                "endTime": "11:00"
+            },
+            {
+                "id": 47,
+                "day": "FRIDAY",
+                "startTime": "11:00",
+                "endTime": "14:00"
+            },
+            {
+                "id": 48,
+                "day": "FRIDAY",
+                "startTime": "14:00",
+                "endTime": "17:00"
+            },
+            {
+                "id": 49,
+                "day": "FRIDAY",
+                "startTime": "17:00",
+                "endTime": "20:00"
+            },
+            {
+                "id": 50,
+                "day": "SATURDAY",
+                "startTime": "08:00",
+                "endTime": "11:00"
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "name": "Room 111",
+        "classification": "LECTURE_ROOM",
+        "floor": 1,
+        "capacity": 40,
+        "hasTelevision": true,
+        "hasProjector": false,
+        "hasProjectorRemote": false,
+        "status": "READY",
+        "buildingId": 1,
+        "createdAt": "2026-11-11T18:49:05.197Z",
+        "updatedAt": "2026-11-11T18:49:05.197Z",
+        "building": {
+            "id": 1,
+            "name": "New Building",
+            "otherName": "Annex",
+            "floors": 2,
+            "lanReady": true,
+            "createdAt": "2026-11-07T15:05:05.526Z",
+            "updatedAt": "2026-11-07T15:05:05.526Z"
+        },
+        "schedules": [
+            {
+                "id": 26,
+                "day": "MONDAY",
+                "startTime": "07:00",
+                "endTime": "10:00"
+            },
+            {
+                "id": 37,
+                "day": "WEDNESDAY",
+                "startTime": "16:00",
+                "endTime": "19:00"
+            },
+            {
+                "id": 51,
+                "day": "SATURDAY",
+                "startTime": "07:00",
+                "endTime": "10:00"
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "name": "Room 207",
+        "classification": "LECTURE_ROOM",
+        "floor": 2,
+        "capacity": 40,
+        "hasTelevision": true,
+        "hasProjector": false,
+        "hasProjectorRemote": false,
+        "status": "READY",
+        "buildingId": 1,
+        "createdAt": "2026-11-11T18:49:24.503Z",
+        "updatedAt": "2026-11-11T18:49:24.503Z",
+        "building": {
+            "id": 1,
+            "name": "New Building",
+            "otherName": "Annex",
+            "floors": 2,
+            "lanReady": true,
+            "createdAt": "2026-11-07T15:05:05.526Z",
+            "updatedAt": "2026-11-07T15:05:05.526Z"
+        },
+        "schedules": []
+    },
+    {
+        "id": 7,
+        "name": "Room 214",
+        "classification": "LECTURE_ROOM",
+        "floor": 2,
+        "capacity": 40,
+        "hasTelevision": true,
+        "hasProjector": true,
+        "hasProjectorRemote": false,
+        "status": "READY",
+        "buildingId": 1,
+        "createdAt": "2026-11-22T02:50:00.130Z",
+        "updatedAt": "2026-11-22T02:50:00.130Z",
+        "building": {
+            "id": 1,
+            "name": "New Building",
+            "otherName": "Annex",
+            "floors": 2,
+            "lanReady": true,
+            "createdAt": "2026-11-07T15:05:05.526Z",
+            "updatedAt": "2026-11-07T15:05:05.526Z"
+        },
+        "schedules": []
+    },
+    {
+        "id": 8,
+        "name": "\"script>alert('hacked')</script>",
+        "classification": "COMPUTER_LAB",
+        "floor": 1,
+        "capacity": 40,
+        "hasTelevision": false,
+        "hasProjector": false,
+        "hasProjectorRemote": false,
+        "status": "READY",
+        "buildingId": 1,
+        "createdAt": "2026-11-22T03:24:31.987Z",
+        "updatedAt": "2026-11-22T03:25:54.095Z",
+        "building": {
+            "id": 1,
+            "name": "New Building",
+            "otherName": "Annex",
+            "floors": 2,
+            "lanReady": true,
+            "createdAt": "2026-11-07T15:05:05.526Z",
+            "updatedAt": "2026-11-07T15:05:05.526Z"
+        },
+        "schedules": []
+    }
+]

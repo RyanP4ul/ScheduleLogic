@@ -1,0 +1,883 @@
+
+/* ============================================================
+   PAGE
+============================================================ */
+
+.room-management-page {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 32px;
+    box-sizing: border-box;
+    min-width: 0;
+    color: var(--color-text);
+}
+
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.room-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 28px;
+    min-width: 0;
+}
+
+.room-page-header h1 {
+    margin: 0 0 8px;
+    color: var(--color-text-heading);
+    font-size: 30px;
+    line-height: 1.25;
+}
+
+.room-page-header p {
+    margin: 0;
+    max-width: 650px;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+}
+
+.room-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+
+/* ============================================================
+   ROOM STATISTICS
+============================================================ */
+
+.room-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.room-stat-card {
+    min-width: 0;
+    box-sizing: border-box;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow-card);
+}
+
+.room-stat-card span {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    margin-bottom: 8px;
+}
+
+.room-stat-card strong {
+    font-size: 28px;
+    color: var(--color-text-heading);
+    line-height: 1.2;
+}
+
+
+/* ============================================================
+   SEARCH AND FILTERS
+============================================================ */
+
+.room-search-filter-card {
+    display: grid;
+    grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(140px, 1fr)) auto;
+    align-items: center;
+    gap: 12px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    min-width: 0;
+    box-shadow: var(--shadow-card);
+}
+
+.room-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    box-sizing: border-box;
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--radius-small);
+    padding: 0 12px;
+    background: var(--color-input-background);
+    color: var(--color-text-muted);
+}
+
+.room-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 11px 0;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+}
+
+.room-search input::placeholder {
+    color: var(--color-placeholder);
+}
+
+.room-search-filter-card select,
+.room-form-grid select,
+.room-form-grid input:not([type="checkbox"]) {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--radius-small);
+    padding: 11px 12px;
+    background: var(--color-input-background);
+    color: var(--color-text);
+    font: inherit;
+}
+
+.room-search-filter-card select:focus,
+.room-search input:focus,
+.room-form-grid select:focus,
+.room-form-grid input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(255, 200, 0, 0.16);
+}
+
+
+/* ============================================================
+   ROOM CARD GRID
+============================================================ */
+
+.room-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+    min-width: 0;
+}
+
+
+/* ============================================================
+   ROOM CARDS
+============================================================ */
+
+.room-card {
+    min-width: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.room-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card);
+}
+
+.room-card:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+
+/* ============================================================
+   ROOM IMAGE
+============================================================ */
+
+.room-card-image {
+    height: 153px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--color-surface-tertiary);
+}
+
+.room-card-image img {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.room-card-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, 0.55),
+            transparent 60%);
+    pointer-events: none;
+}
+
+
+/* ============================================================
+   BUILDING AND FLOOR LABEL
+============================================================ */
+
+.room-card-image>span {
+    position: absolute;
+    right: 10px;
+    bottom: 12px;
+    z-index: 2;
+    max-width: calc(100% - 28px);
+    padding: 6px 11px;
+    border-radius: var(--radius-small);
+    background: #06294f;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* ============================================================
+   STATUS BADGES
+============================================================ */
+
+.room-status-badge {
+    position: absolute;
+    top: 12px;
+    left: 10px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: var(--color-success-background);
+    color: var(--color-success);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+}
+
+.room-status-badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--color-success);
+}
+
+.room-status-badge.in_use {
+    background: var(--color-danger-background);
+    color: var(--color-danger);
+}
+
+.room-status-badge.in_use::before {
+    background: var(--color-danger);
+}
+
+.room-status-badge.maintenance {
+    background: var(--color-warning-background);
+    color: var(--color-warning);
+}
+
+.room-status-badge.maintenance::before {
+    background: var(--color-warning);
+}
+
+.room-status-badge.reserved {
+    background: var(--color-surface-tertiary);
+    color: var(--color-text-secondary);
+}
+
+.room-status-badge.reserved::before {
+    background: var(--color-text-secondary);
+}
+
+
+/* ============================================================
+   ROOM DETAILS
+============================================================ */
+
+.room-card-content {
+    min-height: 67px;
+    padding: 17px 20px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.room-card-content>div:first-child {
+    min-width: 0;
+}
+
+.room-card-content h3 {
+    margin: 0 0 5px;
+    color: var(--color-text-heading);
+    overflow-wrap: anywhere;
+}
+
+.room-card-content p {
+    margin: 0 0 6px;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.room-card-content small {
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+}
+
+.room-capacity {
+    flex-shrink: 0;
+    text-align: right;
+}
+
+.room-capacity strong {
+    display: block;
+    font-size: 20px;
+    color: var(--color-text-heading);
+}
+
+.room-capacity span {
+    font-size: 9px;
+    color: var(--color-text-muted);
+}
+
+
+/* ============================================================
+   ROOM LEDGER
+============================================================ */
+
+.room-ledger {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    overflow: hidden;
+    min-width: 0;
+}
+
+.room-ledger-header {
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.room-ledger-header h2 {
+    margin: 0;
+    color: var(--color-text-heading);
+    font-size: 20px;
+}
+
+.room-ledger-header span {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.room-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.room-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.room-table th {
+    text-align: left;
+    padding: 13px 17px;
+    background: #06294f;
+    color: #ffffff;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.room-table td {
+    padding: 15px 17px;
+    border-bottom: 1px solid var(--color-border-light);
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.room-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.room-table td strong {
+    color: var(--color-text-heading);
+}
+
+.room-table-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    background: var(--color-success-background);
+    color: var(--color-success);
+}
+
+.room-table-status.in_use {
+    background: var(--color-danger-background);
+    color: var(--color-danger);
+}
+
+.room-table-status.maintenance {
+    background: var(--color-warning-background);
+    color: var(--color-warning);
+}
+
+.room-table-status.reserved {
+    background: var(--color-surface-tertiary);
+    color: var(--color-text-secondary);
+}
+
+.table-icon-button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: var(--color-text-heading);
+    padding: 6px;
+    border-radius: var(--radius-small);
+}
+
+.table-icon-button:hover {
+    background: var(--color-surface-hover);
+}
+
+.room-empty,
+.page-loading {
+    padding: 50px 24px;
+    text-align: center;
+    color: var(--color-text-muted);
+}
+
+
+/* ============================================================
+   ROOM MODAL
+============================================================ */
+
+.room-modal {
+    width: min(680px, 94vw);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    overflow: hidden;
+    box-shadow: var(--shadow-modal);
+}
+
+/* Keep the form within the modal's available height */
+.room-modal form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.room-modal .modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+.room-modal .modal-header h2 {
+    margin: 0;
+    color: var(--color-text-heading);
+    font-size: 20px;
+}
+
+.room-modal .modal-close {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: var(--color-text-muted);
+    padding: 6px;
+    border-radius: var(--radius-small);
+}
+
+.room-modal .modal-close:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+}
+
+.room-modal .modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+    overscroll-behavior: contain;
+}
+
+.room-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+}
+
+.room-modal .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.room-modal .form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.02em;
+}
+
+.room-checkboxes {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 24px;
+}
+
+.room-checkboxes label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 20px;
+    margin: 0;
+    cursor: pointer;
+    color: var(--color-text-secondary);
+}
+
+.room-checkboxes input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex-shrink: 0;
+    cursor: pointer;
+    accent-color: var(--color-primary);
+}
+
+.room-checkboxes span {
+    line-height: 1.4;
+}
+
+.room-modal .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 24px;
+    border-top: 1px solid var(--color-border);
+    flex-shrink: 0;
+    background: var(--color-surface);
+}
+
+
+/* ============================================================
+   MODAL OVERLAY
+============================================================ */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: var(--color-overlay);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   MODAL BUTTONS
+============================================================ */
+
+.room-modal .modal-cancel,
+.room-modal .modal-submit,
+.room-management-page .primary-button,
+.room-management-page .secondary-button {
+    border-radius: var(--radius-small);
+    padding: 11px 18px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.room-modal .modal-cancel,
+.room-management-page .secondary-button {
+    background: var(--color-surface);
+    border: 1px solid var(--color-input-border);
+    color: var(--color-text-heading);
+}
+
+.room-modal .modal-cancel:hover,
+.room-management-page .secondary-button:hover {
+    background: var(--color-surface-hover);
+}
+
+.room-modal .modal-submit,
+.room-management-page .primary-button {
+    background: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    color: #06294f;
+}
+
+.room-modal .modal-submit:hover,
+.room-management-page .primary-button:hover {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+
+/* ============================================================
+   FORM ERRORS
+============================================================ */
+
+.room-modal .form-error,
+.room-management-page .page-error {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: var(--radius-small);
+    background: var(--color-danger-background);
+    color: var(--color-danger);
+}
+
+
+/* =========================================
+   ROOM VIEW TOGGLE
+========================================= */
+
+.room-view-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 3px;
+    width: fit-content;
+    padding: 3px;
+    background: var(--color-surface-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    flex-shrink: 0;
+}
+
+.room-view-toggle button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.room-view-toggle button:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+}
+
+.room-view-toggle button.active {
+    background: var(--color-surface);
+    color: var(--color-text-heading);
+    border-color: var(--color-border);
+    box-shadow: var(--shadow-card);
+}
+
+.room-view-toggle button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+
+/* ============================================================
+   RESPONSIVE: LARGE TABLETS
+============================================================ */
+
+@media (max-width: 1100px) {
+    .room-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .room-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .room-search-filter-card {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE: TABLETS
+============================================================ */
+
+@media (max-width: 800px) {
+    .room-management-page {
+        padding: 24px;
+    }
+
+    .room-page-header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .room-header-actions {
+        width: 100%;
+    }
+
+    .room-header-actions button {
+        flex: 1 1 auto;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE: MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+    .room-management-page {
+        padding: 20px;
+    }
+
+    .room-page-header h1 {
+        font-size: 25px;
+    }
+
+    .room-header-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .room-header-actions button {
+        width: 100%;
+    }
+
+    .room-card-grid,
+    .room-stats,
+    .room-search-filter-card,
+    .room-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .room-stat-card {
+        padding: 16px;
+    }
+
+    .room-card-grid {
+        gap: 16px;
+    }
+
+    .room-ledger-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        padding: 16px;
+    }
+
+    .room-modal {
+        width: 100%;
+        max-height: 92vh;
+    }
+
+    .room-modal .modal-header,
+    .room-modal .modal-body,
+    .room-modal .modal-footer {
+        padding: 16px;
+    }
+
+    .room-modal .modal-footer {
+        flex-direction: column-reverse;
+    }
+
+    .room-modal .modal-footer button {
+        width: 100%;
+    }
+
+    .room-checkboxes {
+        padding-top: 0;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE: SMALL MOBILE
+============================================================ */
+
+@media (max-width: 420px) {
+    .room-management-page {
+        padding: 14px;
+    }
+
+    .room-page-header h1 {
+        font-size: 23px;
+    }
+
+    .room-search-filter-card {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .room-stat-card strong {
+        font-size: 24px;
+    }
+
+    .room-card-content {
+        padding: 14px;
+        align-items: flex-start;
+    }
+
+    .room-capacity strong {
+        font-size: 18px;
+    }
+
+    .room-card-image {
+        height: 140px;
+    }
+
+    .modal-overlay {
+        padding: 10px;
+    }
+}

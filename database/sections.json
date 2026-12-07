@@ -1,0 +1,161 @@
+[
+    {
+        "id": 1,
+        "name": "BSIT - 1A",
+        "yearLevel": 1,
+        "status": "ACTIVE",
+        "programId": 1,
+        "curriculumId": 1,
+        "academicPeriodId": 1,
+        "createdAt": "2026-11-09T16:43:46.069Z",
+        "updatedAt": "2026-11-23T13:05:47.199Z",
+        "program": {
+            "id": 1,
+            "name": "Bachelor of Science in Information Technology",
+            "code": "BSIT",
+            "department": "ICT and Engineering",
+            "status": "ACTIVE",
+            "createdAt": "2026-11-07T14:40:27.284Z",
+            "updatedAt": "2026-11-21T17:01:55.247Z"
+        },
+        "curriculum": {
+            "id": 1,
+            "displayId": "CUR-0001",
+            "versionName": "24-01",
+            "schoolYear": "2030-2031",
+            "programId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-07T14:48:07.321Z",
+            "updatedAt": "2026-11-07T14:48:07.321Z",
+            "academicPeriod": {
+                "id": 1,
+                "schoolYear": "2030-2031",
+                "semester": "FIRST",
+                "remarks": null,
+                "status": "ACTIVE",
+                "archivedAt": null,
+                "createdAt": "2026-11-07T14:39:39.103Z",
+                "updatedAt": "2026-11-23T13:05:47.202Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE",
+            "archivedAt": null,
+            "createdAt": "2026-11-07T14:39:39.103Z",
+            "updatedAt": "2026-11-23T13:05:47.202Z"
+        },
+        "_count": {
+            "schedules": 13
+        }
+    },
+    {
+        "id": 2,
+        "name": "BMMA - 1A",
+        "yearLevel": 1,
+        "status": "ACTIVE",
+        "programId": 5,
+        "curriculumId": 2,
+        "academicPeriodId": 1,
+        "createdAt": "2026-11-09T16:45:39.971Z",
+        "updatedAt": "2026-11-23T13:05:47.199Z",
+        "program": {
+            "id": 5,
+            "name": "Bachelor of Multimedia Arts",
+            "code": "BMMA",
+            "department": "ICT and Engineering",
+            "status": "ACTIVE",
+            "createdAt": "2026-11-07T14:47:47.430Z",
+            "updatedAt": "2026-11-07T14:47:47.430Z"
+        },
+        "curriculum": {
+            "id": 2,
+            "displayId": "CUR-0002",
+            "versionName": "BMMA-22-01",
+            "schoolYear": "2030-2031",
+            "programId": 5,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-08T05:19:20.405Z",
+            "updatedAt": "2026-11-08T05:19:20.405Z",
+            "academicPeriod": {
+                "id": 1,
+                "schoolYear": "2030-2031",
+                "semester": "FIRST",
+                "remarks": null,
+                "status": "ACTIVE",
+                "archivedAt": null,
+                "createdAt": "2026-11-07T14:39:39.103Z",
+                "updatedAt": "2026-11-23T13:05:47.202Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE",
+            "archivedAt": null,
+            "createdAt": "2026-11-07T14:39:39.103Z",
+            "updatedAt": "2026-11-23T13:05:47.202Z"
+        },
+        "_count": {
+            "schedules": 1
+        }
+    },
+    {
+        "id": 3,
+        "name": "BSIT - 1C",
+        "yearLevel": 1,
+        "status": "ACTIVE",
+        "programId": 1,
+        "curriculumId": 1,
+        "academicPeriodId": 1,
+        "createdAt": "2026-11-22T02:59:16.380Z",
+        "updatedAt": "2026-11-23T13:05:47.199Z",
+        "program": {
+            "id": 1,
+            "name": "Bachelor of Science in Information Technology",
+            "code": "BSIT",
+            "department": "ICT and Engineering",
+            "status": "ACTIVE",
+            "createdAt": "2026-11-07T14:40:27.284Z",
+            "updatedAt": "2026-11-21T17:01:55.247Z"
+        },
+        "curriculum": {
+            "id": 1,
+            "displayId": "CUR-0001",
+            "versionName": "24-01",
+            "schoolYear": "2030-2031",
+            "programId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-07T14:48:07.321Z",
+            "updatedAt": "2026-11-07T14:48:07.321Z",
+            "academicPeriod": {
+                "id": 1,
+                "schoolYear": "2030-2031",
+                "semester": "FIRST",
+                "remarks": null,
+                "status": "ACTIVE",
+                "archivedAt": null,
+                "createdAt": "2026-11-07T14:39:39.103Z",
+                "updatedAt": "2026-11-23T13:05:47.202Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE",
+            "archivedAt": null,
+            "createdAt": "2026-11-07T14:39:39.103Z",
+            "updatedAt": "2026-11-23T13:05:47.202Z"
+        },
+        "_count": {
+            "schedules": 12
+        }
+    }
+]

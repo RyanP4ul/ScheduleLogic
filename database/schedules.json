@@ -1,0 +1,3460 @@
+[
+    {
+        "id": 33,
+        "courseId": 1,
+        "facultyId": 7,
+        "sectionId": 1,
+        "roomId": 4,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "MONDAY",
+        "component": "LECTURE",
+        "startTime": "07:00",
+        "endTime": "10:00",
+        "createdAt": "2026-11-23T13:11:29.058Z",
+        "updatedAt": "2026-11-23T13:11:29.058Z",
+        "course": {
+            "id": 1,
+            "code": "CITE1004",
+            "name": "Introduction to Computing",
+            "department": "ICT AND ENGINEERING",
+            "category": "MAJOR",
+            "lectureHours": 3,
+            "laboratoryHours": 3,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:13:00.970Z",
+            "updatedAt": "2026-11-08T05:13:00.970Z"
+        },
+        "faculty": {
+            "id": 7,
+            "name": "Patrick Harold Dave",
+            "email": "faculty5@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "PART_TIME",
+            "programId": 1
+        },
+        "section": {
+            "id": 1,
+            "name": "BSIT - 1A",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-09T16:43:46.069Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 33,
+                "sectionId": 1,
+                "createdAt": "2026-11-23T13:11:29.058Z",
+                "section": {
+                    "id": 1,
+                    "name": "BSIT - 1A",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-09T16:43:46.069Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 4,
+            "name": "Room 110",
+            "classification": "LECTURE_ROOM",
+            "floor": 1,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": false,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-11T18:48:52.347Z",
+            "updatedAt": "2026-11-11T18:48:52.347Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 26,
+        "courseId": 4,
+        "facultyId": 5,
+        "sectionId": 2,
+        "roomId": 5,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "MONDAY",
+        "component": "LECTURE",
+        "startTime": "07:00",
+        "endTime": "10:00",
+        "createdAt": "2026-11-21T14:20:24.169Z",
+        "updatedAt": "2026-11-21T14:20:24.169Z",
+        "course": {
+            "id": 4,
+            "code": "STIC1002",
+            "name": "Euthenics 1",
+            "department": "GENERAL EDUCATION",
+            "category": "GE",
+            "lectureHours": 3,
+            "laboratoryHours": 0,
+            "units": 1,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:14:30.730Z",
+            "updatedAt": "2026-11-08T05:19:41.424Z"
+        },
+        "faculty": {
+            "id": 5,
+            "name": "Mark Albert Natividad",
+            "email": "faculty8@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "PART_TIME",
+            "programId": 3
+        },
+        "section": {
+            "id": 2,
+            "name": "BMMA - 1A",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 5,
+            "curriculumId": 2,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-09T16:45:39.971Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 5,
+                "name": "Bachelor of Multimedia Arts",
+                "code": "BMMA",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:47:47.430Z",
+                "updatedAt": "2026-11-07T14:47:47.430Z"
+            },
+            "curriculum": {
+                "id": 2,
+                "displayId": "CUR-0002",
+                "versionName": "BMMA-22-01",
+                "schoolYear": "2030-2031",
+                "programId": 5,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-08T05:19:20.405Z",
+                "updatedAt": "2026-11-08T05:19:20.405Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 26,
+                "sectionId": 2,
+                "createdAt": "2026-11-21T14:20:24.169Z",
+                "section": {
+                    "id": 2,
+                    "name": "BMMA - 1A",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 5,
+                    "curriculumId": 2,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-09T16:45:39.971Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 5,
+                        "name": "Bachelor of Multimedia Arts",
+                        "code": "BMMA",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:47:47.430Z",
+                        "updatedAt": "2026-11-07T14:47:47.430Z"
+                    },
+                    "curriculum": {
+                        "id": 2,
+                        "displayId": "CUR-0002",
+                        "versionName": "BMMA-22-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 5,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-08T05:19:20.405Z",
+                        "updatedAt": "2026-11-08T05:19:20.405Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 5,
+            "name": "Room 111",
+            "classification": "LECTURE_ROOM",
+            "floor": 1,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": false,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-11T18:49:05.197Z",
+            "updatedAt": "2026-11-11T18:49:05.197Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 31,
+        "courseId": 2,
+        "facultyId": 14,
+        "sectionId": 3,
+        "roomId": 1,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "MONDAY",
+        "component": "LECTURE",
+        "startTime": "07:00",
+        "endTime": "10:00",
+        "createdAt": "2026-11-22T03:18:03.608Z",
+        "updatedAt": "2026-11-22T03:18:03.608Z",
+        "course": {
+            "id": 2,
+            "code": "CITE1003",
+            "name": "Computer Programming 1",
+            "department": "ICT AND ENGINEERING",
+            "category": "MAJOR",
+            "lectureHours": 3,
+            "laboratoryHours": 3,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:13:23.652Z",
+            "updatedAt": "2026-11-11T18:21:12.357Z"
+        },
+        "faculty": {
+            "id": 14,
+            "name": "John Vincent Malquisto_",
+            "email": "jvmalquisto@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "PART_TIME",
+            "programId": 1
+        },
+        "section": {
+            "id": 3,
+            "name": "BSIT - 1C",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-22T02:59:16.380Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 31,
+                "sectionId": 3,
+                "createdAt": "2026-11-22T03:18:03.608Z",
+                "section": {
+                    "id": 3,
+                    "name": "BSIT - 1C",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-22T02:59:16.380Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 1,
+            "name": "Room 204",
+            "classification": "LECTURE_ROOM",
+            "floor": 2,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": true,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-07T15:05:49.902Z",
+            "updatedAt": "2026-11-12T04:24:28.122Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 44,
+        "courseId": 1,
+        "facultyId": 2,
+        "sectionId": 3,
+        "roomId": 2,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "MONDAY",
+        "component": "LABORATORY",
+        "startTime": "10:00",
+        "endTime": "13:00",
+        "createdAt": "2026-11-23T13:11:30.387Z",
+        "updatedAt": "2026-11-23T13:11:30.387Z",
+        "course": {
+            "id": 1,
+            "code": "CITE1004",
+            "name": "Introduction to Computing",
+            "department": "ICT AND ENGINEERING",
+            "category": "MAJOR",
+            "lectureHours": 3,
+            "laboratoryHours": 3,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:13:00.970Z",
+            "updatedAt": "2026-11-08T05:13:00.970Z"
+        },
+        "faculty": {
+            "id": 2,
+            "name": "Al Kenneth Bataller",
+            "email": "faculty1@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "PART_TIME",
+            "programId": 1
+        },
+        "section": {
+            "id": 3,
+            "name": "BSIT - 1C",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-22T02:59:16.380Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 44,
+                "sectionId": 3,
+                "createdAt": "2026-11-23T13:11:30.387Z",
+                "section": {
+                    "id": 3,
+                    "name": "BSIT - 1C",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-22T02:59:16.380Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 2,
+            "name": "Computer Lab D",
+            "classification": "COMPUTER_LAB",
+            "floor": 2,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": true,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-07T15:06:54.970Z",
+            "updatedAt": "2026-11-21T04:09:04.457Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 34,
+        "courseId": 1,
+        "facultyId": 7,
+        "sectionId": 1,
+        "roomId": 3,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "MONDAY",
+        "component": "LABORATORY",
+        "startTime": "10:00",
+        "endTime": "13:00",
+        "createdAt": "2026-11-23T13:11:29.263Z",
+        "updatedAt": "2026-11-23T13:11:29.263Z",
+        "course": {
+            "id": 1,
+            "code": "CITE1004",
+            "name": "Introduction to Computing",
+            "department": "ICT AND ENGINEERING",
+            "category": "MAJOR",
+            "lectureHours": 3,
+            "laboratoryHours": 3,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:13:00.970Z",
+            "updatedAt": "2026-11-08T05:13:00.970Z"
+        },
+        "faculty": {
+            "id": 7,
+            "name": "Patrick Harold Dave",
+            "email": "faculty5@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "PART_TIME",
+            "programId": 1
+        },
+        "section": {
+            "id": 1,
+            "name": "BSIT - 1A",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-09T16:43:46.069Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 34,
+                "sectionId": 1,
+                "createdAt": "2026-11-23T13:11:29.263Z",
+                "section": {
+                    "id": 1,
+                    "name": "BSIT - 1A",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-09T16:43:46.069Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 3,
+            "name": "Computer Lab E",
+            "classification": "COMPUTER_LAB",
+            "floor": 2,
+            "capacity": 40,
+            "hasTelevision": false,
+            "hasProjector": true,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-09T16:39:45.525Z",
+            "updatedAt": "2026-11-09T16:39:45.525Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 42,
+        "courseId": 10,
+        "facultyId": 8,
+        "sectionId": 1,
+        "roomId": 4,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "MONDAY",
+        "component": "LECTURE",
+        "startTime": "13:00",
+        "endTime": "16:00",
+        "createdAt": "2026-11-23T13:11:30.360Z",
+        "updatedAt": "2026-11-23T13:11:30.360Z",
+        "course": {
+            "id": 10,
+            "code": "IT2203",
+            "name": "Network Technology 1",
+            "department": "ICT AND ENGINEERING",
+            "category": "MAJOR",
+            "lectureHours": 3,
+            "laboratoryHours": 2,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-21T12:30:26.230Z",
+            "updatedAt": "2026-11-21T12:30:26.230Z"
+        },
+        "faculty": {
+            "id": 8,
+            "name": "Alejandro Burgos Jr.",
+            "email": "faculty6@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "PART_TIME",
+            "programId": 1
+        },
+        "section": {
+            "id": 1,
+            "name": "BSIT - 1A",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-09T16:43:46.069Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 42,
+                "sectionId": 1,
+                "createdAt": "2026-11-23T13:11:30.360Z",
+                "section": {
+                    "id": 1,
+                    "name": "BSIT - 1A",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-09T16:43:46.069Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 4,
+            "name": "Room 110",
+            "classification": "LECTURE_ROOM",
+            "floor": 1,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": false,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-11T18:48:52.347Z",
+            "updatedAt": "2026-11-11T18:48:52.347Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 39,
+        "courseId": 8,
+        "facultyId": 10,
+        "sectionId": 1,
+        "roomId": 4,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "MONDAY",
+        "component": "LECTURE",
+        "startTime": "16:00",
+        "endTime": "19:00",
+        "createdAt": "2026-11-23T13:11:29.864Z",
+        "updatedAt": "2026-11-23T13:11:29.864Z",
+        "course": {
+            "id": 8,
+            "code": "GEDC1041",
+            "name": "Philippine Popular Culture",
+            "department": "GENERAL EDUCATION",
+            "category": "GE",
+            "lectureHours": 3,
+            "laboratoryHours": 0,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:17:39.113Z",
+            "updatedAt": "2026-11-08T05:17:39.113Z"
+        },
+        "faculty": {
+            "id": 10,
+            "name": "Lawrence Lamac",
+            "email": "delacruzvivianaira11@gmail.com",
+            "role": "FACULTY",
+            "classification": "FULL_TIME",
+            "programId": 2
+        },
+        "section": {
+            "id": 1,
+            "name": "BSIT - 1A",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-09T16:43:46.069Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 39,
+                "sectionId": 1,
+                "createdAt": "2026-11-23T13:11:29.864Z",
+                "section": {
+                    "id": 1,
+                    "name": "BSIT - 1A",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-09T16:43:46.069Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 4,
+            "name": "Room 110",
+            "classification": "LECTURE_ROOM",
+            "floor": 1,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": false,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-11T18:48:52.347Z",
+            "updatedAt": "2026-11-11T18:48:52.347Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 43,
+        "courseId": 10,
+        "facultyId": 8,
+        "sectionId": 1,
+        "roomId": 3,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "MONDAY",
+        "component": "LABORATORY",
+        "startTime": "19:00",
+        "endTime": "21:00",
+        "createdAt": "2026-11-23T13:11:30.372Z",
+        "updatedAt": "2026-11-23T13:11:30.372Z",
+        "course": {
+            "id": 10,
+            "code": "IT2203",
+            "name": "Network Technology 1",
+            "department": "ICT AND ENGINEERING",
+            "category": "MAJOR",
+            "lectureHours": 3,
+            "laboratoryHours": 2,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-21T12:30:26.230Z",
+            "updatedAt": "2026-11-21T12:30:26.230Z"
+        },
+        "faculty": {
+            "id": 8,
+            "name": "Alejandro Burgos Jr.",
+            "email": "faculty6@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "PART_TIME",
+            "programId": 1
+        },
+        "section": {
+            "id": 1,
+            "name": "BSIT - 1A",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-09T16:43:46.069Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 43,
+                "sectionId": 1,
+                "createdAt": "2026-11-23T13:11:30.372Z",
+                "section": {
+                    "id": 1,
+                    "name": "BSIT - 1A",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-09T16:43:46.069Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 3,
+            "name": "Computer Lab E",
+            "classification": "COMPUTER_LAB",
+            "floor": 2,
+            "capacity": 40,
+            "hasTelevision": false,
+            "hasProjector": true,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-09T16:39:45.525Z",
+            "updatedAt": "2026-11-09T16:39:45.525Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 32,
+        "courseId": 2,
+        "facultyId": 14,
+        "sectionId": 3,
+        "roomId": 3,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "TUESDAY",
+        "component": "LABORATORY",
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "createdAt": "2026-11-22T03:31:53.143Z",
+        "updatedAt": "2026-11-22T03:31:53.143Z",
+        "course": {
+            "id": 2,
+            "code": "CITE1003",
+            "name": "Computer Programming 1",
+            "department": "ICT AND ENGINEERING",
+            "category": "MAJOR",
+            "lectureHours": 3,
+            "laboratoryHours": 3,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:13:23.652Z",
+            "updatedAt": "2026-11-11T18:21:12.357Z"
+        },
+        "faculty": {
+            "id": 14,
+            "name": "John Vincent Malquisto_",
+            "email": "jvmalquisto@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "PART_TIME",
+            "programId": 1
+        },
+        "section": {
+            "id": 3,
+            "name": "BSIT - 1C",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-22T02:59:16.380Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 32,
+                "sectionId": 3,
+                "createdAt": "2026-11-22T03:31:53.143Z",
+                "section": {
+                    "id": 3,
+                    "name": "BSIT - 1C",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-22T02:59:16.380Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 3,
+            "name": "Computer Lab E",
+            "classification": "COMPUTER_LAB",
+            "floor": 2,
+            "capacity": 40,
+            "hasTelevision": false,
+            "hasProjector": true,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-09T16:39:45.525Z",
+            "updatedAt": "2026-11-09T16:39:45.525Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 35,
+        "courseId": 5,
+        "facultyId": 5,
+        "sectionId": 1,
+        "roomId": 4,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "TUESDAY",
+        "component": "LECTURE",
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "createdAt": "2026-11-23T13:11:29.275Z",
+        "updatedAt": "2026-11-23T13:11:29.275Z",
+        "course": {
+            "id": 5,
+            "code": "GEDC1016",
+            "name": "Purposive Communication",
+            "department": "GENERAL EDUCATION",
+            "category": "GE",
+            "lectureHours": 3,
+            "laboratoryHours": 0,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:14:59.791Z",
+            "updatedAt": "2026-11-08T05:14:59.791Z"
+        },
+        "faculty": {
+            "id": 5,
+            "name": "Mark Albert Natividad",
+            "email": "faculty8@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "PART_TIME",
+            "programId": 3
+        },
+        "section": {
+            "id": 1,
+            "name": "BSIT - 1A",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-09T16:43:46.069Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 35,
+                "sectionId": 1,
+                "createdAt": "2026-11-23T13:11:29.275Z",
+                "section": {
+                    "id": 1,
+                    "name": "BSIT - 1A",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-09T16:43:46.069Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 4,
+            "name": "Room 110",
+            "classification": "LECTURE_ROOM",
+            "floor": 1,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": false,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-11T18:48:52.347Z",
+            "updatedAt": "2026-11-11T18:48:52.347Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 36,
+        "courseId": 3,
+        "facultyId": 5,
+        "sectionId": 1,
+        "roomId": 4,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "TUESDAY",
+        "component": "LECTURE",
+        "startTime": "11:00",
+        "endTime": "14:00",
+        "createdAt": "2026-11-23T13:11:29.355Z",
+        "updatedAt": "2026-11-23T13:11:29.355Z",
+        "course": {
+            "id": 3,
+            "code": "GEDC1002",
+            "name": "The Contemporary World",
+            "department": "GENERAL EDUCATION",
+            "category": "GE",
+            "lectureHours": 3,
+            "laboratoryHours": 0,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:14:06.042Z",
+            "updatedAt": "2026-11-08T05:15:25.196Z"
+        },
+        "faculty": {
+            "id": 5,
+            "name": "Mark Albert Natividad",
+            "email": "faculty8@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "PART_TIME",
+            "programId": 3
+        },
+        "section": {
+            "id": 1,
+            "name": "BSIT - 1A",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-09T16:43:46.069Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 36,
+                "sectionId": 1,
+                "createdAt": "2026-11-23T13:11:29.355Z",
+                "section": {
+                    "id": 1,
+                    "name": "BSIT - 1A",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-09T16:43:46.069Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 4,
+            "name": "Room 110",
+            "classification": "LECTURE_ROOM",
+            "floor": 1,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": false,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-11T18:48:52.347Z",
+            "updatedAt": "2026-11-11T18:48:52.347Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 29,
+        "courseId": 1,
+        "facultyId": 2,
+        "sectionId": 3,
+        "roomId": 1,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "TUESDAY",
+        "component": "LECTURE",
+        "startTime": "11:00",
+        "endTime": "15:00",
+        "createdAt": "2026-11-22T03:04:17.408Z",
+        "updatedAt": "2026-11-22T03:04:17.408Z",
+        "course": {
+            "id": 1,
+            "code": "CITE1004",
+            "name": "Introduction to Computing",
+            "department": "ICT AND ENGINEERING",
+            "category": "MAJOR",
+            "lectureHours": 3,
+            "laboratoryHours": 3,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:13:00.970Z",
+            "updatedAt": "2026-11-08T05:13:00.970Z"
+        },
+        "faculty": {
+            "id": 2,
+            "name": "Al Kenneth Bataller",
+            "email": "faculty1@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "PART_TIME",
+            "programId": 1
+        },
+        "section": {
+            "id": 3,
+            "name": "BSIT - 1C",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-22T02:59:16.380Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 29,
+                "sectionId": 3,
+                "createdAt": "2026-11-22T03:04:17.408Z",
+                "section": {
+                    "id": 3,
+                    "name": "BSIT - 1C",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-22T02:59:16.380Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 1,
+            "name": "Room 204",
+            "classification": "LECTURE_ROOM",
+            "floor": 2,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": true,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-07T15:05:49.902Z",
+            "updatedAt": "2026-11-12T04:24:28.122Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 38,
+        "courseId": 7,
+        "facultyId": 3,
+        "sectionId": 1,
+        "roomId": 4,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "WEDNESDAY",
+        "component": "LECTURE",
+        "startTime": "09:00",
+        "endTime": "12:00",
+        "createdAt": "2026-11-23T13:11:29.759Z",
+        "updatedAt": "2026-11-23T13:11:29.759Z",
+        "course": {
+            "id": 7,
+            "code": "PHED1005",
+            "name": "P.E./PATHFIT 1. Movement Competency Training",
+            "department": "GENERAL EDUCATION",
+            "category": "GE",
+            "lectureHours": 3,
+            "laboratoryHours": 0,
+            "units": 2,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:16:54.263Z",
+            "updatedAt": "2026-11-08T05:16:54.263Z"
+        },
+        "faculty": {
+            "id": 3,
+            "name": "Andrea Ponteres",
+            "email": "faculty2@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "FULL_TIME",
+            "programId": 5
+        },
+        "section": {
+            "id": 1,
+            "name": "BSIT - 1A",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-09T16:43:46.069Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 38,
+                "sectionId": 1,
+                "createdAt": "2026-11-23T13:11:29.759Z",
+                "section": {
+                    "id": 1,
+                    "name": "BSIT - 1A",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-09T16:43:46.069Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 4,
+            "name": "Room 110",
+            "classification": "LECTURE_ROOM",
+            "floor": 1,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": false,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-11T18:48:52.347Z",
+            "updatedAt": "2026-11-11T18:48:52.347Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 37,
+        "courseId": 6,
+        "facultyId": 5,
+        "sectionId": 1,
+        "roomId": 5,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "WEDNESDAY",
+        "component": "LECTURE",
+        "startTime": "16:00",
+        "endTime": "19:00",
+        "createdAt": "2026-11-23T13:11:29.458Z",
+        "updatedAt": "2026-11-23T13:11:29.458Z",
+        "course": {
+            "id": 6,
+            "code": "NSTP1008",
+            "name": "National Service Training Program 1",
+            "department": "GENERAL EDUCATION",
+            "category": "GE",
+            "lectureHours": 3,
+            "laboratoryHours": 0,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:16:18.075Z",
+            "updatedAt": "2026-11-08T05:16:18.075Z"
+        },
+        "faculty": {
+            "id": 5,
+            "name": "Mark Albert Natividad",
+            "email": "faculty8@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "PART_TIME",
+            "programId": 3
+        },
+        "section": {
+            "id": 1,
+            "name": "BSIT - 1A",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-09T16:43:46.069Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 37,
+                "sectionId": 1,
+                "createdAt": "2026-11-23T13:11:29.458Z",
+                "section": {
+                    "id": 1,
+                    "name": "BSIT - 1A",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-09T16:43:46.069Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 5,
+            "name": "Room 111",
+            "classification": "LECTURE_ROOM",
+            "floor": 1,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": false,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-11T18:49:05.197Z",
+            "updatedAt": "2026-11-11T18:49:05.197Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 30,
+        "courseId": 2,
+        "facultyId": 6,
+        "sectionId": 3,
+        "roomId": 4,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "WEDNESDAY",
+        "component": "LECTURE",
+        "startTime": "17:00",
+        "endTime": "19:00",
+        "createdAt": "2026-11-22T03:09:32.636Z",
+        "updatedAt": "2026-11-22T03:09:32.636Z",
+        "course": {
+            "id": 2,
+            "code": "CITE1003",
+            "name": "Computer Programming 1",
+            "department": "ICT AND ENGINEERING",
+            "category": "MAJOR",
+            "lectureHours": 3,
+            "laboratoryHours": 3,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:13:23.652Z",
+            "updatedAt": "2026-11-11T18:21:12.357Z"
+        },
+        "faculty": {
+            "id": 6,
+            "name": "Jose Crisanto Austria",
+            "email": "faculty4@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "PART_TIME",
+            "programId": 1
+        },
+        "section": {
+            "id": 3,
+            "name": "BSIT - 1C",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-22T02:59:16.380Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 30,
+                "sectionId": 3,
+                "createdAt": "2026-11-22T03:09:32.636Z",
+                "section": {
+                    "id": 3,
+                    "name": "BSIT - 1C",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-22T02:59:16.380Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 4,
+            "name": "Room 110",
+            "classification": "LECTURE_ROOM",
+            "floor": 1,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": false,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-11T18:48:52.347Z",
+            "updatedAt": "2026-11-11T18:48:52.347Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 40,
+        "courseId": 9,
+        "facultyId": 3,
+        "sectionId": 1,
+        "roomId": 4,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "THURSDAY",
+        "component": "LECTURE",
+        "startTime": "07:00",
+        "endTime": "10:00",
+        "createdAt": "2026-11-23T13:11:30.054Z",
+        "updatedAt": "2026-11-23T13:11:30.054Z",
+        "course": {
+            "id": 9,
+            "code": "GEDC1008",
+            "name": "Understanding the Self",
+            "department": "GENERAL EDUCATION",
+            "category": "GE",
+            "lectureHours": 3,
+            "laboratoryHours": 0,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:17:58.026Z",
+            "updatedAt": "2026-11-08T05:17:58.026Z"
+        },
+        "faculty": {
+            "id": 3,
+            "name": "Andrea Ponteres",
+            "email": "faculty2@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "FULL_TIME",
+            "programId": 5
+        },
+        "section": {
+            "id": 1,
+            "name": "BSIT - 1A",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-09T16:43:46.069Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 40,
+                "sectionId": 1,
+                "createdAt": "2026-11-23T13:11:30.054Z",
+                "section": {
+                    "id": 1,
+                    "name": "BSIT - 1A",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-09T16:43:46.069Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 4,
+            "name": "Room 110",
+            "classification": "LECTURE_ROOM",
+            "floor": 1,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": false,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-11T18:48:52.347Z",
+            "updatedAt": "2026-11-11T18:48:52.347Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 41,
+        "courseId": 4,
+        "facultyId": 3,
+        "sectionId": 1,
+        "roomId": 4,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "THURSDAY",
+        "component": "LECTURE",
+        "startTime": "10:00",
+        "endTime": "13:00",
+        "createdAt": "2026-11-23T13:11:30.255Z",
+        "updatedAt": "2026-11-23T13:11:30.255Z",
+        "course": {
+            "id": 4,
+            "code": "STIC1002",
+            "name": "Euthenics 1",
+            "department": "GENERAL EDUCATION",
+            "category": "GE",
+            "lectureHours": 3,
+            "laboratoryHours": 0,
+            "units": 1,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:14:30.730Z",
+            "updatedAt": "2026-11-08T05:19:41.424Z"
+        },
+        "faculty": {
+            "id": 3,
+            "name": "Andrea Ponteres",
+            "email": "faculty2@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "FULL_TIME",
+            "programId": 5
+        },
+        "section": {
+            "id": 1,
+            "name": "BSIT - 1A",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-09T16:43:46.069Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 41,
+                "sectionId": 1,
+                "createdAt": "2026-11-23T13:11:30.255Z",
+                "section": {
+                    "id": 1,
+                    "name": "BSIT - 1A",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-09T16:43:46.069Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 4,
+            "name": "Room 110",
+            "classification": "LECTURE_ROOM",
+            "floor": 1,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": false,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-11T18:48:52.347Z",
+            "updatedAt": "2026-11-11T18:48:52.347Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 28,
+        "courseId": 2,
+        "facultyId": 2,
+        "sectionId": 3,
+        "roomId": 2,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "THURSDAY",
+        "component": "LECTURE_AND_LAB",
+        "startTime": "10:00",
+        "endTime": "15:00",
+        "createdAt": "2026-11-22T03:01:26.062Z",
+        "updatedAt": "2026-11-22T03:01:26.062Z",
+        "course": {
+            "id": 2,
+            "code": "CITE1003",
+            "name": "Computer Programming 1",
+            "department": "ICT AND ENGINEERING",
+            "category": "MAJOR",
+            "lectureHours": 3,
+            "laboratoryHours": 3,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:13:23.652Z",
+            "updatedAt": "2026-11-11T18:21:12.357Z"
+        },
+        "faculty": {
+            "id": 2,
+            "name": "Al Kenneth Bataller",
+            "email": "faculty1@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "PART_TIME",
+            "programId": 1
+        },
+        "section": {
+            "id": 3,
+            "name": "BSIT - 1C",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-22T02:59:16.380Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 28,
+                "sectionId": 3,
+                "createdAt": "2026-11-22T03:01:26.062Z",
+                "section": {
+                    "id": 3,
+                    "name": "BSIT - 1C",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-22T02:59:16.380Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 2,
+            "name": "Computer Lab D",
+            "classification": "COMPUTER_LAB",
+            "floor": 2,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": true,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-07T15:06:54.970Z",
+            "updatedAt": "2026-11-21T04:09:04.457Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 45,
+        "courseId": 5,
+        "facultyId": 3,
+        "sectionId": 3,
+        "roomId": 4,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "THURSDAY",
+        "component": "LECTURE",
+        "startTime": "15:00",
+        "endTime": "18:00",
+        "createdAt": "2026-11-23T13:11:30.463Z",
+        "updatedAt": "2026-11-23T13:11:30.463Z",
+        "course": {
+            "id": 5,
+            "code": "GEDC1016",
+            "name": "Purposive Communication",
+            "department": "GENERAL EDUCATION",
+            "category": "GE",
+            "lectureHours": 3,
+            "laboratoryHours": 0,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:14:59.791Z",
+            "updatedAt": "2026-11-08T05:14:59.791Z"
+        },
+        "faculty": {
+            "id": 3,
+            "name": "Andrea Ponteres",
+            "email": "faculty2@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "FULL_TIME",
+            "programId": 5
+        },
+        "section": {
+            "id": 3,
+            "name": "BSIT - 1C",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-22T02:59:16.380Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 45,
+                "sectionId": 3,
+                "createdAt": "2026-11-23T13:11:30.463Z",
+                "section": {
+                    "id": 3,
+                    "name": "BSIT - 1C",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-22T02:59:16.380Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 4,
+            "name": "Room 110",
+            "classification": "LECTURE_ROOM",
+            "floor": 1,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": false,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-11T18:48:52.347Z",
+            "updatedAt": "2026-11-11T18:48:52.347Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 46,
+        "courseId": 3,
+        "facultyId": 3,
+        "sectionId": 3,
+        "roomId": 4,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "FRIDAY",
+        "component": "LECTURE",
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "createdAt": "2026-11-23T13:11:30.475Z",
+        "updatedAt": "2026-11-23T13:11:30.475Z",
+        "course": {
+            "id": 3,
+            "code": "GEDC1002",
+            "name": "The Contemporary World",
+            "department": "GENERAL EDUCATION",
+            "category": "GE",
+            "lectureHours": 3,
+            "laboratoryHours": 0,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:14:06.042Z",
+            "updatedAt": "2026-11-08T05:15:25.196Z"
+        },
+        "faculty": {
+            "id": 3,
+            "name": "Andrea Ponteres",
+            "email": "faculty2@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "FULL_TIME",
+            "programId": 5
+        },
+        "section": {
+            "id": 3,
+            "name": "BSIT - 1C",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-22T02:59:16.380Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 46,
+                "sectionId": 3,
+                "createdAt": "2026-11-23T13:11:30.475Z",
+                "section": {
+                    "id": 3,
+                    "name": "BSIT - 1C",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-22T02:59:16.380Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 4,
+            "name": "Room 110",
+            "classification": "LECTURE_ROOM",
+            "floor": 1,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": false,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-11T18:48:52.347Z",
+            "updatedAt": "2026-11-11T18:48:52.347Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 47,
+        "courseId": 6,
+        "facultyId": 3,
+        "sectionId": 3,
+        "roomId": 4,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "FRIDAY",
+        "component": "LECTURE",
+        "startTime": "11:00",
+        "endTime": "14:00",
+        "createdAt": "2026-11-23T13:11:30.488Z",
+        "updatedAt": "2026-11-23T13:11:30.488Z",
+        "course": {
+            "id": 6,
+            "code": "NSTP1008",
+            "name": "National Service Training Program 1",
+            "department": "GENERAL EDUCATION",
+            "category": "GE",
+            "lectureHours": 3,
+            "laboratoryHours": 0,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:16:18.075Z",
+            "updatedAt": "2026-11-08T05:16:18.075Z"
+        },
+        "faculty": {
+            "id": 3,
+            "name": "Andrea Ponteres",
+            "email": "faculty2@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "FULL_TIME",
+            "programId": 5
+        },
+        "section": {
+            "id": 3,
+            "name": "BSIT - 1C",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-22T02:59:16.380Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 47,
+                "sectionId": 3,
+                "createdAt": "2026-11-23T13:11:30.488Z",
+                "section": {
+                    "id": 3,
+                    "name": "BSIT - 1C",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-22T02:59:16.380Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 4,
+            "name": "Room 110",
+            "classification": "LECTURE_ROOM",
+            "floor": 1,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": false,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-11T18:48:52.347Z",
+            "updatedAt": "2026-11-11T18:48:52.347Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 48,
+        "courseId": 7,
+        "facultyId": 3,
+        "sectionId": 3,
+        "roomId": 4,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "FRIDAY",
+        "component": "LECTURE",
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "createdAt": "2026-11-23T13:11:30.500Z",
+        "updatedAt": "2026-11-23T13:11:30.500Z",
+        "course": {
+            "id": 7,
+            "code": "PHED1005",
+            "name": "P.E./PATHFIT 1. Movement Competency Training",
+            "department": "GENERAL EDUCATION",
+            "category": "GE",
+            "lectureHours": 3,
+            "laboratoryHours": 0,
+            "units": 2,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:16:54.263Z",
+            "updatedAt": "2026-11-08T05:16:54.263Z"
+        },
+        "faculty": {
+            "id": 3,
+            "name": "Andrea Ponteres",
+            "email": "faculty2@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "FULL_TIME",
+            "programId": 5
+        },
+        "section": {
+            "id": 3,
+            "name": "BSIT - 1C",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-22T02:59:16.380Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 48,
+                "sectionId": 3,
+                "createdAt": "2026-11-23T13:11:30.500Z",
+                "section": {
+                    "id": 3,
+                    "name": "BSIT - 1C",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-22T02:59:16.380Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 4,
+            "name": "Room 110",
+            "classification": "LECTURE_ROOM",
+            "floor": 1,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": false,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-11T18:48:52.347Z",
+            "updatedAt": "2026-11-11T18:48:52.347Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 49,
+        "courseId": 8,
+        "facultyId": 3,
+        "sectionId": 3,
+        "roomId": 4,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "FRIDAY",
+        "component": "LECTURE",
+        "startTime": "17:00",
+        "endTime": "20:00",
+        "createdAt": "2026-11-23T13:11:30.512Z",
+        "updatedAt": "2026-11-23T13:11:30.512Z",
+        "course": {
+            "id": 8,
+            "code": "GEDC1041",
+            "name": "Philippine Popular Culture",
+            "department": "GENERAL EDUCATION",
+            "category": "GE",
+            "lectureHours": 3,
+            "laboratoryHours": 0,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:17:39.113Z",
+            "updatedAt": "2026-11-08T05:17:39.113Z"
+        },
+        "faculty": {
+            "id": 3,
+            "name": "Andrea Ponteres",
+            "email": "faculty2@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "FULL_TIME",
+            "programId": 5
+        },
+        "section": {
+            "id": 3,
+            "name": "BSIT - 1C",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-22T02:59:16.380Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 49,
+                "sectionId": 3,
+                "createdAt": "2026-11-23T13:11:30.512Z",
+                "section": {
+                    "id": 3,
+                    "name": "BSIT - 1C",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-22T02:59:16.380Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 4,
+            "name": "Room 110",
+            "classification": "LECTURE_ROOM",
+            "floor": 1,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": false,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-11T18:48:52.347Z",
+            "updatedAt": "2026-11-11T18:48:52.347Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 51,
+        "courseId": 2,
+        "facultyId": 9,
+        "sectionId": 1,
+        "roomId": 5,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "SATURDAY",
+        "component": "LECTURE",
+        "startTime": "07:00",
+        "endTime": "10:00",
+        "createdAt": "2026-11-24T02:47:01.085Z",
+        "updatedAt": "2026-11-24T02:47:01.085Z",
+        "course": {
+            "id": 2,
+            "code": "CITE1003",
+            "name": "Computer Programming 1",
+            "department": "ICT AND ENGINEERING",
+            "category": "MAJOR",
+            "lectureHours": 3,
+            "laboratoryHours": 3,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:13:23.652Z",
+            "updatedAt": "2026-11-11T18:21:12.357Z"
+        },
+        "faculty": {
+            "id": 9,
+            "name": "Maria Claret Delos Santos",
+            "email": "faculty7@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "PART_TIME",
+            "programId": 1
+        },
+        "section": {
+            "id": 1,
+            "name": "BSIT - 1A",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-09T16:43:46.069Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 51,
+                "sectionId": 1,
+                "createdAt": "2026-11-24T02:47:01.085Z",
+                "section": {
+                    "id": 1,
+                    "name": "BSIT - 1A",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-09T16:43:46.069Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 5,
+            "name": "Room 111",
+            "classification": "LECTURE_ROOM",
+            "floor": 1,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": false,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-11T18:49:05.197Z",
+            "updatedAt": "2026-11-11T18:49:05.197Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 50,
+        "courseId": 9,
+        "facultyId": 3,
+        "sectionId": 3,
+        "roomId": 4,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "SATURDAY",
+        "component": "LECTURE",
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "createdAt": "2026-11-23T13:11:30.526Z",
+        "updatedAt": "2026-11-23T13:11:30.526Z",
+        "course": {
+            "id": 9,
+            "code": "GEDC1008",
+            "name": "Understanding the Self",
+            "department": "GENERAL EDUCATION",
+            "category": "GE",
+            "lectureHours": 3,
+            "laboratoryHours": 0,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:17:58.026Z",
+            "updatedAt": "2026-11-08T05:17:58.026Z"
+        },
+        "faculty": {
+            "id": 3,
+            "name": "Andrea Ponteres",
+            "email": "faculty2@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "FULL_TIME",
+            "programId": 5
+        },
+        "section": {
+            "id": 3,
+            "name": "BSIT - 1C",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-22T02:59:16.380Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 50,
+                "sectionId": 3,
+                "createdAt": "2026-11-23T13:11:30.526Z",
+                "section": {
+                    "id": 3,
+                    "name": "BSIT - 1C",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-22T02:59:16.380Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 4,
+            "name": "Room 110",
+            "classification": "LECTURE_ROOM",
+            "floor": 1,
+            "capacity": 40,
+            "hasTelevision": true,
+            "hasProjector": false,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-11T18:48:52.347Z",
+            "updatedAt": "2026-11-11T18:48:52.347Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    },
+    {
+        "id": 52,
+        "courseId": 2,
+        "facultyId": 9,
+        "sectionId": 1,
+        "roomId": 3,
+        "academicPeriodId": 1,
+        "semester": "FIRST",
+        "day": "SATURDAY",
+        "component": "LABORATORY",
+        "startTime": "10:00",
+        "endTime": "13:00",
+        "createdAt": "2026-11-24T02:47:01.106Z",
+        "updatedAt": "2026-11-24T02:47:01.106Z",
+        "course": {
+            "id": 2,
+            "code": "CITE1003",
+            "name": "Computer Programming 1",
+            "department": "ICT AND ENGINEERING",
+            "category": "MAJOR",
+            "lectureHours": 3,
+            "laboratoryHours": 3,
+            "units": 3,
+            "status": "ACTIVE",
+            "createdAt": "2026-11-08T05:13:23.652Z",
+            "updatedAt": "2026-11-11T18:21:12.357Z"
+        },
+        "faculty": {
+            "id": 9,
+            "name": "Maria Claret Delos Santos",
+            "email": "faculty7@schedulogic.com",
+            "role": "FACULTY",
+            "classification": "PART_TIME",
+            "programId": 1
+        },
+        "section": {
+            "id": 1,
+            "name": "BSIT - 1A",
+            "yearLevel": 1,
+            "status": "ACTIVE",
+            "programId": 1,
+            "curriculumId": 1,
+            "academicPeriodId": 1,
+            "createdAt": "2026-11-09T16:43:46.069Z",
+            "updatedAt": "2026-11-23T13:05:47.199Z",
+            "program": {
+                "id": 1,
+                "name": "Bachelor of Science in Information Technology",
+                "code": "BSIT",
+                "department": "ICT and Engineering",
+                "status": "ACTIVE",
+                "createdAt": "2026-11-07T14:40:27.284Z",
+                "updatedAt": "2026-11-21T17:01:55.247Z"
+            },
+            "curriculum": {
+                "id": 1,
+                "displayId": "CUR-0001",
+                "versionName": "24-01",
+                "schoolYear": "2030-2031",
+                "programId": 1,
+                "academicPeriodId": 1,
+                "createdAt": "2026-11-07T14:48:07.321Z",
+                "updatedAt": "2026-11-07T14:48:07.321Z"
+            }
+        },
+        "mergedSections": [
+            {
+                "scheduleId": 52,
+                "sectionId": 1,
+                "createdAt": "2026-11-24T02:47:01.106Z",
+                "section": {
+                    "id": 1,
+                    "name": "BSIT - 1A",
+                    "yearLevel": 1,
+                    "status": "ACTIVE",
+                    "programId": 1,
+                    "curriculumId": 1,
+                    "academicPeriodId": 1,
+                    "createdAt": "2026-11-09T16:43:46.069Z",
+                    "updatedAt": "2026-11-23T13:05:47.199Z",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "department": "ICT and Engineering",
+                        "status": "ACTIVE",
+                        "createdAt": "2026-11-07T14:40:27.284Z",
+                        "updatedAt": "2026-11-21T17:01:55.247Z"
+                    },
+                    "curriculum": {
+                        "id": 1,
+                        "displayId": "CUR-0001",
+                        "versionName": "24-01",
+                        "schoolYear": "2030-2031",
+                        "programId": 1,
+                        "academicPeriodId": 1,
+                        "createdAt": "2026-11-07T14:48:07.321Z",
+                        "updatedAt": "2026-11-07T14:48:07.321Z"
+                    }
+                }
+            }
+        ],
+        "room": {
+            "id": 3,
+            "name": "Computer Lab E",
+            "classification": "COMPUTER_LAB",
+            "floor": 2,
+            "capacity": 40,
+            "hasTelevision": false,
+            "hasProjector": true,
+            "hasProjectorRemote": false,
+            "status": "READY",
+            "buildingId": 1,
+            "createdAt": "2026-11-09T16:39:45.525Z",
+            "updatedAt": "2026-11-09T16:39:45.525Z",
+            "building": {
+                "id": 1,
+                "name": "New Building",
+                "otherName": "Annex",
+                "floors": 2,
+                "lanReady": true,
+                "createdAt": "2026-11-07T15:05:05.526Z",
+                "updatedAt": "2026-11-07T15:05:05.526Z"
+            }
+        },
+        "academicPeriod": {
+            "id": 1,
+            "schoolYear": "2030-2031",
+            "semester": "FIRST",
+            "remarks": null,
+            "status": "ACTIVE"
+        }
+    }
+]

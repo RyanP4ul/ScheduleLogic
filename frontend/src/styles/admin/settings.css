@@ -1,0 +1,752 @@
+
+/* ============================================================
+   PAGE
+============================================================ */
+
+.settings-page {
+    width: 100%;
+    max-width: 1600px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 30px 42px 42px;
+    color: var(--color-text);
+    box-sizing: border-box;
+    background: var(--color-background);
+    min-height: 100%;
+}
+
+.settings-page *,
+.settings-page *::before,
+.settings-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.settings-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 22px;
+}
+
+.settings-page-header h1 {
+    margin: 0;
+    color: var(--color-text-heading);
+    font-size: clamp(25px, 2vw, 32px);
+    font-weight: 750;
+    letter-spacing: -0.7px;
+    line-height: 1.2;
+}
+
+.settings-page-header p {
+    margin: 10px 0 0;
+    color: var(--color-text-muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.settings-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+
+.settings-button {
+    min-height: 40px;
+    box-sizing: border-box;
+    border-radius: var(--radius-small);
+    padding: 0 16px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--font-family);
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.18s ease,
+        opacity 0.18s ease;
+}
+
+.settings-button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.settings-button-secondary {
+    color: var(--color-text);
+    background: var(--color-surface-tertiary);
+    border: 1px solid var(--color-border);
+}
+
+.settings-button-secondary:hover:not(:disabled) {
+    background: var(--color-surface-hover);
+    border-color: var(--color-border-strong);
+}
+
+.settings-button-primary {
+    color: #06294f;
+    background: var(--color-primary);
+    border: 1px solid var(--color-primary);
+}
+
+.settings-button-primary:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+.settings-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ============================================================
+   GENERAL SETTINGS GRID
+============================================================ */
+
+.settings-general-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 38px);
+    align-items: start;
+}
+
+.settings-section {
+    min-width: 0;
+}
+
+.settings-section h2 {
+    margin: 0 0 24px;
+    color: var(--color-text-heading);
+    font-size: 22px;
+    line-height: 1.25;
+    font-weight: 720;
+    letter-spacing: -0.2px;
+}
+
+
+/* ============================================================
+   SETTINGS FIELDS
+============================================================ */
+
+.settings-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0 0 15px;
+}
+
+.settings-field > span {
+    color: var(--color-text-muted);
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
+}
+
+.settings-field input,
+.settings-field select {
+    width: 100%;
+    min-width: 0;
+    height: 39px;
+    box-sizing: border-box;
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--radius-small);
+    padding: 0 12px;
+    color: var(--color-text);
+    background: var(--color-input-background);
+    font-family: var(--font-family);
+    font-size: 13px;
+    outline: none;
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.settings-field input::placeholder {
+    color: var(--color-placeholder);
+}
+
+.settings-field input:focus,
+.settings-field select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.16);
+}
+
+.settings-field input:disabled,
+.settings-field select:disabled {
+    background: var(--color-surface-tertiary);
+    color: var(--color-text-subtle);
+    cursor: not-allowed;
+}
+
+.settings-field small {
+    color: var(--color-text-subtle);
+    font-size: 10px;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+
+/* ============================================================
+   SETTINGS TOGGLE
+============================================================ */
+
+.settings-toggle-row {
+    min-width: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    min-height: 52px;
+    margin-bottom: 8px;
+}
+
+.settings-toggle-row > div {
+    min-width: 0;
+}
+
+.settings-toggle-row strong {
+    display: block;
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.35;
+}
+
+.settings-toggle-row p {
+    margin: 3px 0 0;
+    color: var(--color-text-muted);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.settings-switch {
+    position: relative;
+    flex: 0 0 43px;
+    width: 43px;
+    height: 24px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-border-strong);
+    padding: 3px;
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+}
+
+.settings-switch span {
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+    transition: transform 0.18s ease;
+}
+
+.settings-switch.on {
+    background: var(--color-primary);
+}
+
+.settings-switch.on span {
+    transform: translateX(19px);
+}
+
+.settings-switch:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   PREFERENCES
+============================================================ */
+
+.preferences-section .settings-field {
+    margin-top: 17px;
+    margin-bottom: 14px;
+}
+
+
+/* ============================================================
+   SECTION DESCRIPTION
+============================================================ */
+
+.settings-section-description {
+    margin: -2px 0 22px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   BRANDING / LOGO UPLOAD
+============================================================ */
+
+.settings-logo-upload {
+    min-width: 0;
+    min-height: 230px;
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-medium);
+    padding: 30px 18px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: var(--color-surface-secondary);
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease;
+}
+
+.settings-logo-upload:hover {
+    border-color: var(--color-border-strong);
+    background: var(--color-surface-tertiary);
+}
+
+.settings-logo-preview {
+    min-width: 0;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.settings-logo-mark {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-small);
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+    background: #06294f;
+}
+
+.settings-logo-preview img {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    object-fit: contain;
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+}
+
+.settings-logo-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.settings-logo-copy strong {
+    color: var(--color-text);
+    font-size: 22px;
+    line-height: 1.1;
+    letter-spacing: -0.8px;
+}
+
+.settings-logo-copy span {
+    max-width: 175px;
+    margin-top: 5px;
+    color: var(--color-text-muted);
+    font-size: 9px;
+    line-height: 1.45;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.settings-logo-button {
+    color: #06294f;
+    background: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    min-height: 37px;
+    font-weight: 600;
+}
+
+.settings-logo-button:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+.settings-logo-upload small {
+    margin-top: 16px;
+    color: var(--color-text-subtle);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   BOTTOM SETTINGS GRID
+============================================================ */
+
+.settings-bottom-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 38px;
+    border-top: 1px solid var(--color-border-light);
+    margin-top: 27px;
+    padding-top: 25px;
+}
+
+.settings-bottom-grid .settings-section h2 {
+    margin-bottom: 16px;
+}
+
+.settings-session-field {
+    max-width: 300px;
+}
+
+.settings-session-field input {
+    max-width: 190px;
+}
+
+
+/* ============================================================
+   BOTTOM NOTE
+============================================================ */
+
+.settings-bottom-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 24px 0 0;
+    color: var(--color-text-muted);
+}
+
+.settings-bottom-note svg {
+    flex: 0 0 auto;
+    color: var(--color-text-subtle);
+}
+
+.settings-bottom-note strong {
+    display: block;
+    color: var(--color-text);
+    font-size: 13px;
+}
+
+.settings-bottom-note p {
+    max-width: 420px;
+    margin: 6px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   SAVE MESSAGE
+============================================================ */
+
+.settings-save-message {
+    margin-top: 18px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-success);
+    border-radius: var(--radius-small);
+    background: var(--color-success-background);
+    color: var(--color-success);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   LOADING
+============================================================ */
+
+.settings-loading {
+    padding: 32px 0;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+
+/* ============================================================
+   THEME
+============================================================ */
+
+.settings-theme-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.settings-theme-option {
+    width: 110px;
+    min-height: 64px;
+    box-sizing: border-box;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.settings-theme-option:hover {
+    border-color: var(--color-border-strong);
+    background: var(--color-surface-hover);
+}
+
+.settings-theme-option.active {
+    border-color: var(--color-primary);
+    background: var(--color-surface-secondary);
+    box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.settings-theme-icon {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-small);
+    color: #06294f;
+    background: var(--color-primary);
+}
+
+.settings-theme-option strong {
+    color: var(--color-text);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   THEME SECTION POSITION
+============================================================ */
+
+.theme-section {
+    grid-column: 3;
+}
+
+
+/* ============================================================
+   FOCUS STATES
+============================================================ */
+
+.settings-page button:focus-visible,
+.settings-page input:focus-visible,
+.settings-page select:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.settings-switch:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+
+/* ============================================================
+   RESPONSIVE: LARGE DESKTOP / SMALL LAPTOP
+============================================================ */
+
+@media (max-width: 1200px) {
+
+    .settings-page {
+        padding: 26px 28px 36px;
+    }
+
+    .settings-general-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .branding-section {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 28px;
+        align-items: start;
+    }
+
+    .branding-section > h2,
+    .branding-section > .settings-section-description {
+        grid-column: 1 / -1;
+    }
+
+    .theme-section {
+        grid-column: 1 / -1;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE: TABLETS
+============================================================ */
+
+@media (max-width: 760px) {
+
+    .settings-page {
+        padding: 22px 16px 30px;
+    }
+
+    .settings-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .settings-header-actions {
+        width: 100%;
+    }
+
+    .settings-header-actions .settings-button {
+        flex: 1;
+        padding: 0 10px;
+    }
+
+    .settings-general-grid,
+    .settings-bottom-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
+    }
+
+    .branding-section {
+        display: block;
+        grid-column: auto;
+    }
+
+    .theme-section {
+        grid-column: auto;
+    }
+
+    .settings-section h2 {
+        margin-bottom: 18px;
+    }
+
+    .settings-logo-upload {
+        min-height: 215px;
+    }
+
+    .settings-bottom-grid {
+        margin-top: 24px;
+        padding-top: 24px;
+    }
+
+    .settings-bottom-note {
+        padding-top: 0;
+    }
+
+}
+
+
+/* ============================================================
+   RESPONSIVE: MOBILE
+============================================================ */
+
+@media (max-width: 480px) {
+
+    .settings-page {
+        padding: 18px 14px 26px;
+    }
+
+    .settings-page-header h1 {
+        font-size: 25px;
+    }
+
+    .settings-page-header p {
+        font-size: 13px;
+    }
+
+    .settings-header-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .settings-header-actions .settings-button {
+        width: 100%;
+        flex: none;
+    }
+
+    .settings-section h2 {
+        font-size: 20px;
+    }
+
+    .settings-logo-upload {
+        min-height: 200px;
+        padding: 24px 12px 18px;
+    }
+
+    .settings-logo-preview {
+        gap: 9px;
+        margin-bottom: 20px;
+    }
+
+    .settings-logo-copy strong {
+        font-size: 19px;
+    }
+
+    .settings-logo-copy span {
+        font-size: 8px;
+    }
+
+    .settings-theme-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .settings-theme-option {
+        width: 100%;
+    }
+
+    .settings-session-field {
+        max-width: 100%;
+    }
+
+    .settings-session-field input {
+        max-width: 100%;
+    }
+
+    .settings-bottom-note {
+        gap: 9px;
+    }
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .settings-button,
+    .settings-field input,
+    .settings-field select,
+    .settings-switch,
+    .settings-switch span,
+    .settings-logo-upload,
+    .settings-theme-option {
+        transition: none;
+    }
+
+}

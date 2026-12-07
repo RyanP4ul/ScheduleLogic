@@ -1,0 +1,42 @@
+[
+    {
+        "id": 2,
+        "schoolYear": "2035-2036",
+        "semester": "FIRST",
+        "remarks": null,
+        "status": "ARCHIVED",
+        "archivedAt": "2026-11-21T13:26:17.752Z",
+        "createdAt": "2026-11-09T16:23:49.347Z",
+        "updatedAt": "2026-11-21T13:26:17.753Z"
+    },
+    {
+        "id": 1,
+        "schoolYear": "2030-2031",
+        "semester": "FIRST",
+        "remarks": null,
+        "status": "ACTIVE",
+        "archivedAt": null,
+        "createdAt": "2026-11-07T14:39:39.103Z",
+        "updatedAt": "2026-11-23T13:05:47.202Z"
+    },
+    {
+        "id": 3,
+        "schoolYear": "2028-2029",
+        "semester": "FIRST",
+        "remarks": null,
+        "status": "ARCHIVED",
+        "archivedAt": "2026-11-22T02:46:00.329Z",
+        "createdAt": "2026-11-09T16:34:17.058Z",
+        "updatedAt": "2026-11-22T02:46:00.330Z"
+    },
+    {
+        "id": 4,
+        "schoolYear": "2026-2027",
+        "semester": "SECOND",
+        "remarks": null,
+        "status": "ACTIVE",
+        "archivedAt": null,
+        "createdAt": "2026-11-22T04:18:43.736Z",
+        "updatedAt": "2026-11-22T04:18:43.736Z"
+    }
+]

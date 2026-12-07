@@ -1,0 +1,686 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+
+  url = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+
+  PROGRAM_HEAD
+
+  FACULTY
+}
+
+enum FacultyClassification {
+  FULL_TIME
+
+  PART_TIME
+}
+
+enum Semester {
+  FIRST
+
+  SECOND
+
+  SUMMER
+}
+
+enum AcademicPeriodStatus {
+  ACTIVE
+
+  ARCHIVED
+}
+
+enum Day {
+  MONDAY
+
+  TUESDAY
+
+  WEDNESDAY
+
+  THURSDAY
+
+  FRIDAY
+
+  SATURDAY
+}
+
+enum RoomClassification {
+  LECTURE_ROOM
+  COMPUTER_LAB
+  PHYSICS_ROOM
+  KITCHEN
+}
+
+enum RoomStatus {
+  READY
+
+  IN_USE
+
+  MAINTENANCE
+
+  RESERVED
+}
+
+enum ProgramStatus {
+  ACTIVE
+
+  ARCHIVED
+}
+
+enum SectionStatus {
+  ACTIVE
+
+  ARCHIVED
+}
+
+enum CourseCategory {
+  MAJOR
+
+  GE
+
+  OTHER
+}
+
+enum CourseStatus {
+  ACTIVE
+
+  ARCHIVED
+}
+
+enum ArchiveCategory {
+  REPORT
+
+  MASTER_SCHEDULE
+
+  AUDIT_LOG
+
+  SEMESTER
+}
+
+enum ArchiveStatus {
+  ARCHIVED
+
+  RESTORED
+}
+
+enum AuditAction {
+  LOGIN
+
+  CREATE
+
+  UPDATE
+
+  DELETE
+
+  ARCHIVE
+
+  RESTORE
+}
+
+enum AuditModule {
+  SYSTEM
+
+  USER_MANAGEMENT
+
+  FACULTY_HUB
+
+  CURRICULUM
+
+  PROGRAMS
+
+  SUBJECTS
+
+  ROOM_MANAGEMENT
+
+  SCHEDULE
+
+  MASTER_SCHEDULE
+
+  REPORTS
+
+  ARCHIVES
+
+  SETTINGS
+}
+
+enum AnalyticsEventType {
+  PAGE_VIEW
+  EXPORT
+}
+
+enum ExportFormat {
+  PDF
+  XLSX
+  CSV
+}
+
+enum AIMessageRole {
+  USER
+  ASSISTANT
+}
+
+enum ScheduleComponent {
+  LECTURE
+  LABORATORY
+  LECTURE_AND_LAB
+}
+
+model User {
+  id Int @id @default(autoincrement())
+
+  // Public/display ID
+  // Example: FAC-0001
+  displayId String? @unique
+
+  name String
+
+  email String @unique
+
+  password String
+
+  mustChangePassword Boolean @default(false)
+
+  sessionVersion Int @default(0)
+
+  role Role
+
+  classification FacultyClassification @default(FULL_TIME)
+
+  department String?
+
+  programId Int?
+
+  program Program? @relation(fields: [programId], references: [id])
+
+  notificationsReceived Notification[] @relation("NotificationRecipient")
+  notificationsCreated  Notification[] @relation("NotificationActor")
+
+  schedules Schedule[]
+
+  availabilities FacultyAvailability[]
+
+  auditLogs AuditLog[]
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  analyticsEvents AnalyticsEvent[]
+
+  aiConversations AIConversation[]
+}
+
+model Notification {
+  id Int @id @default(autoincrement())
+
+  recipientId Int
+  recipient   User @relation("NotificationRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+
+  actorId Int?
+  actor   User? @relation("NotificationActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  type    String @default("FACULTY_AVAILABILITY_CHANGED")
+  title   String
+  message String
+
+  isAcknowledged Boolean   @default(false)
+  acknowledgedAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  @@index([recipientId, isAcknowledged, createdAt])
+}
+
+model FacultyAvailability {
+  id Int @id @default(autoincrement())
+
+  facultyId Int
+
+  faculty User @relation(fields: [facultyId], references: [id], onDelete: Cascade)
+
+  day Day
+
+  startTime String
+
+  endTime String
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  @@unique([facultyId, day])
+}
+
+model Program {
+  id Int @id @default(autoincrement())
+
+  name String
+
+  code String @unique
+
+  department String
+
+  status ProgramStatus @default(ACTIVE)
+
+  users User[]
+
+  curricula Curriculum[]
+
+  sections Section[]
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+}
+
+model Curriculum {
+  id Int @id @default(autoincrement())
+
+  // Public/display ID
+  // Example: CUR-0001
+  displayId String @unique
+
+  versionName String
+  schoolYear  String
+
+  programId Int
+  program   Program @relation(fields: [programId], references: [id])
+
+  academicPeriodId Int?
+  academicPeriod   AcademicPeriod? @relation(fields: [academicPeriodId], references: [id])
+
+  curriculumCourses CurriculumCourse[]
+  sections          Section[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AcademicPeriod {
+  id Int @id @default(autoincrement())
+
+  schoolYear String
+
+  semester Semester
+
+  remarks String?
+
+  status AcademicPeriodStatus @default(ACTIVE)
+
+  archivedAt DateTime?
+
+  curriculums Curriculum[]
+
+  sections Section[]
+
+  schedules Schedule[]
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  @@unique([schoolYear, semester])
+}
+
+model CurriculumCourse {
+  id Int @id @default(autoincrement())
+
+  curriculumId Int
+
+  curriculum Curriculum @relation(fields: [curriculumId], references: [id], onDelete: Cascade)
+
+  courseId Int
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  yearLevel Int
+
+  semester Semester
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  @@unique([curriculumId, courseId])
+}
+
+model Course {
+  id Int @id @default(autoincrement())
+
+  code String
+
+  name String
+
+  department String
+
+  category CourseCategory @default(MAJOR)
+
+  lectureHours Int @default(0)
+
+  laboratoryHours Int @default(0)
+
+  units Int
+
+  status CourseStatus @default(ACTIVE)
+
+  curriculumCourses CurriculumCourse[]
+
+  prerequisites Course[] @relation("CoursePrerequisites")
+
+  prerequisiteFor Course[] @relation("CoursePrerequisites")
+
+  schedules Schedule[]
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  @@unique([code])
+}
+
+model Section {
+  id Int @id @default(autoincrement())
+
+  name String
+
+  yearLevel Int
+
+  status SectionStatus @default(ACTIVE)
+
+  programId Int
+
+  program Program @relation(fields: [programId], references: [id])
+
+  curriculumId Int
+
+  curriculum Curriculum @relation(fields: [curriculumId], references: [id])
+
+  academicPeriodId Int
+
+  academicPeriod AcademicPeriod @relation(fields: [academicPeriodId], references: [id])
+
+  schedules       Schedule[]
+  mergedSchedules ScheduleSection[]
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  @@unique([name, academicPeriodId])
+}
+
+// ============================================================
+// BUILDING
+// ============================================================
+
+model Building {
+  id Int @id @default(autoincrement())
+
+  name String @unique
+
+  otherName String?
+
+  floors Int
+
+  lanReady Boolean @default(false)
+
+  rooms Room[]
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+}
+
+// ============================================================
+// ROOM
+// ============================================================
+
+model Room {
+  id Int @id @default(autoincrement())
+
+  name String @unique
+
+  classification RoomClassification
+
+  floor Int
+
+  capacity Int
+
+  hasTelevision Boolean @default(false)
+
+  hasProjector Boolean @default(false)
+
+  hasProjectorRemote Boolean @default(false)
+
+  status RoomStatus @default(READY)
+
+  buildingId Int
+
+  building Building @relation(fields: [buildingId], references: [id], onDelete: Cascade)
+
+  schedules Schedule[]
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+}
+
+// ============================================================
+// SCHEDULE
+// ============================================================
+
+model Schedule {
+  id Int @id @default(autoincrement())
+
+  courseId Int
+
+  course Course @relation(fields: [courseId], references: [id])
+
+  facultyId Int
+
+  faculty User @relation(fields: [facultyId], references: [id])
+
+  sectionId Int
+
+  section Section @relation(fields: [sectionId], references: [id])
+
+  mergedSections ScheduleSection[]
+
+  roomId Int
+
+  room Room @relation(fields: [roomId], references: [id])
+
+  academicPeriodId Int
+
+  academicPeriod AcademicPeriod @relation(fields: [academicPeriodId], references: [id])
+
+  semester Semester
+
+  day Day
+
+  component ScheduleComponent @default(LECTURE)
+
+  startTime String
+
+  endTime String
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+}
+
+// ============================================================
+// SCHEDULE SECTIONS (MERGED SECTIONS)
+// ============================================================
+
+model ScheduleSection {
+  scheduleId Int
+  schedule   Schedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+
+  sectionId Int
+  section   Section @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@id([scheduleId, sectionId])
+  @@index([sectionId])
+}
+
+// ============================================================
+// ARCHIVE
+// ============================================================
+
+model Archive {
+  id Int @id @default(autoincrement())
+
+  referenceId String @unique
+
+  description String
+
+  fileName String
+
+  category ArchiveCategory
+
+  academicYear String
+
+  semester Semester
+
+  fileSize Int?
+
+  filePath String?
+
+  status ArchiveStatus @default(ARCHIVED)
+
+  archivedAt DateTime @default(now())
+
+  restoredAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  @@index([category])
+  @@index([academicYear])
+  @@index([semester])
+  @@index([status])
+}
+
+model AuditLog {
+  id Int @id @default(autoincrement())
+
+  userId Int?
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  action AuditAction
+
+  module AuditModule
+
+  description String
+
+  academicYear String?
+
+  ipAddress String?
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([action])
+  @@index([module])
+  @@index([academicYear])
+  @@index([createdAt])
+}
+
+model AnalyticsEvent {
+  id Int @id @default(autoincrement())
+
+  userId Int?
+  user   User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  eventType AnalyticsEventType
+
+  module String?
+  route  String?
+
+  exportFormat ExportFormat?
+  reportType   String?
+
+  createdAt DateTime @default(now())
+
+  @@index([eventType])
+  @@index([module])
+  @@index([createdAt])
+}
+
+// ============================================================
+// SYSTEM SETTINGS
+// ============================================================
+
+model SystemSettings {
+  id Int @id @default(1)
+
+  institutionName String @default("STI College Balagtas")
+  shortName       String @default("STI Balagtas")
+  address         String @default("Borol 1st, Balagtas, Bulacan")
+  email           String @default("info.balagtas@sti.edu")
+  phone           String @default("(044) 761-2681")
+
+  enableAI                      Boolean @default(true)
+  autoBackup                    Boolean @default(true)
+  maintenanceMode               Boolean @default(false)
+  blockWednesdayEvent           Boolean @default(true)
+  allowFacultyAvailabilityEdits Boolean @default(true)
+
+  dateFormat     String @default("MMMM DD, YYYY")
+  timeFormat     String @default("12-hour")
+  itemsPerPage   Int    @default(25)
+  sessionTimeout Int    @default(60)
+  themeColor     String @default("#2563eb")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ============================================================
+// AI CHAT HISTORY
+// ============================================================
+
+model AIConversation {
+  id Int @id @default(autoincrement())
+
+  userId Int
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  title String @default("New Chat")
+
+  messages AIMessage[]
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, updatedAt])
+}
+
+model AIMessage {
+  id Int @id @default(autoincrement())
+
+  conversationId Int
+
+  conversation AIConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  role AIMessageRole
+
+  content String @db.Text
+
+  createdAt DateTime @default(now())
+
+  @@index([conversationId, createdAt])
+}

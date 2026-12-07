@@ -1,0 +1,974 @@
+/* ============================================================
+   PAGE
+   ============================================================ */
+
+.ph-schedule-page {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 32px;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ph-schedule-page *,
+.ph-schedule-page *::before,
+.ph-schedule-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.ph-schedule-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.ph-schedule-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text-heading);
+}
+
+.ph-schedule-title-row h1 {
+    margin: 0;
+    color: var(--color-text-heading);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.ph-schedule-subtitle {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    margin-top: 9px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.ph-schedule-subtitle strong {
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   HEADER ACTIONS
+   ============================================================ */
+
+.ph-schedule-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.ph-schedule-header-actions button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        transform 0.15s ease,
+        opacity 0.15s ease;
+}
+
+.ph-schedule-header-actions button:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.ph-schedule-header-actions button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.ph-schedule-header-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.ph-schedule-print-button {
+    background: var(--color-primary);
+    color: var(--color-text-heading);
+}
+
+.ph-schedule-print-button:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+}
+
+
+/* ============================================================
+   ERROR
+   ============================================================ */
+
+.ph-schedule-error {
+    margin-bottom: 18px;
+    padding: 12px 16px;
+    background: var(--color-danger-background);
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    color: var(--color-danger);
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   FILTER CARD
+   ============================================================ */
+
+.ph-schedule-filter-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 13px;
+    margin-bottom: 8px;
+    background: var(--color-surface-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+}
+
+
+/* ============================================================
+   VIEW TABS
+   ============================================================ */
+
+.ph-schedule-view-tabs {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: var(--color-surface-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+}
+
+.ph-schedule-view-tabs button {
+    min-height: 38px;
+    min-width: 100px;
+    padding: 0 18px;
+    border: none;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.ph-schedule-view-tabs button:hover:not(.active):not(:disabled) {
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+}
+
+/* Keep STI branding consistent in both themes */
+.ph-schedule-view-tabs button.active {
+    background: #06284e;
+    color: #ffffff;
+}
+
+.ph-schedule-view-tabs button:disabled {
+    color: var(--color-text-muted);
+    cursor: default;
+    opacity: 0.9;
+}
+
+
+/* ============================================================
+   FILTERS
+   ============================================================ */
+
+.ph-schedule-filter {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    margin-left: auto;
+}
+
+.ph-schedule-filter label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 165px;
+    color: var(--color-text-muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.ph-schedule-filter select,
+.ph-schedule-readonly-field {
+    width: 100%;
+    min-height: 38px;
+    padding: 0 10px;
+    border: 1px solid var(--color-input-border);
+    border-radius: 6px;
+    outline: none;
+    background: var(--color-input-background);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.ph-schedule-readonly-field {
+    display: flex;
+    align-items: center;
+    background: var(--color-surface-tertiary);
+    color: var(--color-text);
+    font-weight: 700;
+    cursor: default;
+}
+
+.ph-schedule-filter select {
+    cursor: pointer;
+}
+
+.ph-schedule-filter select:hover {
+    border-color: var(--color-border-strong);
+}
+
+.ph-schedule-filter select:focus {
+    border-color: var(--color-navy);
+    box-shadow: 0 0 0 2px color-mix(
+        in srgb,
+        var(--color-navy) 12%,
+        transparent
+    );
+}
+
+.ph-schedule-filter select:disabled {
+    background: var(--color-surface-tertiary);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   MASTER SCHEDULE CARD
+   ============================================================ */
+
+.ph-master-schedule-card {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 0 0 7px 7px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+}
+
+.ph-master-schedule-card::-webkit-scrollbar,
+.ph-schedule-table-wrapper::-webkit-scrollbar {
+    height: 8px;
+}
+
+.ph-master-schedule-card::-webkit-scrollbar-thumb,
+.ph-schedule-table-wrapper::-webkit-scrollbar-thumb {
+    background: var(--color-border-strong);
+    border-radius: 10px;
+}
+
+
+/* ============================================================
+   MASTER SCHEDULE GRID
+   ============================================================ */
+
+.ph-master-schedule {
+    display: grid;
+    grid-template-columns: 78px repeat(6, minmax(145px, 1fr));
+    position: relative;
+    min-width: 1000px;
+    background: var(--color-surface);
+}
+
+
+/* ============================================================
+   TIME / DAY HEADER
+   ============================================================ */
+
+.ph-schedule-time-header,
+.ph-schedule-day-header {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #06284e;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.ph-schedule-time-header {
+    background: var(--color-surface-secondary);
+    color: var(--color-text-muted);
+    border-right: 1px solid var(--color-border);
+}
+
+
+/* ============================================================
+   TIME COLUMN
+   ============================================================ */
+
+.ph-schedule-time-column {
+    position: relative;
+    height: 840px;
+    background: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+}
+
+.ph-schedule-time-label {
+    height: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: var(--color-text-muted);
+    font-size: 8px;
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   DAY COLUMN
+   ============================================================ */
+
+.ph-schedule-day-column {
+    position: relative;
+    height: 840px;
+    overflow: hidden;
+    background: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+}
+
+.ph-schedule-day-column:last-child {
+    border-right: none;
+}
+
+
+/* ============================================================
+   HOUR GRID
+   ============================================================ */
+
+.ph-schedule-hour-line {
+    height: 15px;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.ph-schedule-hour-line.half-hour {
+    border-bottom-color: var(--color-border);
+}
+
+.ph-schedule-hour-line.full-hour {
+    border-bottom: 1px solid var(--color-border-strong);
+}
+
+
+/* ============================================================
+   EVENT
+   ============================================================ */
+
+.ph-schedule-event {
+    position: absolute;
+    left: 5px;
+    right: 5px;
+    overflow: hidden;
+    padding: 5px 7px;
+    border-left: 3px solid;
+    border-radius: 2px;
+    z-index: 3;
+    transition:
+        box-shadow 0.15s ease,
+        transform 0.15s ease;
+}
+
+.ph-schedule-event:hover {
+    z-index: 5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ============================================================
+   LECTURE
+   ============================================================ */
+
+.ph-schedule-event.lecture {
+    background: color-mix(
+        in srgb,
+        #4388e8 13%,
+        var(--color-surface)
+    );
+    border-left-color: #4388e8;
+    color: var(--color-text);
+}
+
+
+/* ============================================================
+   LABORATORY
+   ============================================================ */
+
+.ph-schedule-event.laboratory {
+    background: color-mix(
+        in srgb,
+        #e8a800 15%,
+        var(--color-surface)
+    );
+    border-left-color: #e8a800;
+    color: var(--color-text);
+}
+
+
+/* ============================================================
+   EVENT CONTENT
+   ============================================================ */
+
+.ph-schedule-event-section {
+    overflow: hidden;
+    font-size: 11px;
+    line-height: 1.1;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ph-schedule-event-course {
+    margin-top: 2px;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 1.08;
+    font-weight: 800;
+    text-overflow: ellipsis;
+}
+
+.ph-schedule-event-details {
+    display: block;
+    margin-top: 5px;
+    overflow: hidden;
+    font-size: 8px;
+    line-height: 1.25;
+    opacity: 0.8;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ph-schedule-event-time {
+    margin-top: 3px;
+    overflow: hidden;
+    font-size: 8px;
+    line-height: 1.2;
+    opacity: 0.8;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   TABLE VIEW
+   ============================================================ */
+
+.ph-schedule-table-wrapper {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+}
+
+.ph-schedule-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    table-layout: auto;
+    font-size: 12px;
+}
+
+.ph-schedule-table thead {
+    background: #06284e;
+    color: #ffffff;
+}
+
+.ph-schedule-table th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ph-schedule-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--color-border-light);
+    color: var(--color-text-secondary);
+    vertical-align: middle;
+}
+
+.ph-schedule-table tbody tr {
+    background: var(--color-surface);
+    transition: background-color 0.15s ease;
+}
+
+.ph-schedule-table tbody tr:hover {
+    background: var(--color-surface-hover);
+}
+
+.ph-schedule-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.ph-schedule-table td:first-child {
+    color: var(--color-text-heading);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ph-schedule-table td:nth-child(2) {
+    white-space: nowrap;
+}
+
+.ph-schedule-table td:nth-child(3) {
+    color: var(--color-text-heading);
+    font-weight: 700;
+}
+
+.ph-schedule-table td:nth-child(4) {
+    font-weight: 600;
+}
+
+.ph-schedule-table td:last-child {
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   LOADING
+   ============================================================ */
+
+.ph-schedule-loading {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.ph-loading-spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: ph-schedule-spin 0.8s linear infinite;
+}
+
+@keyframes ph-schedule-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ============================================================
+   PROMPT
+   ============================================================ */
+
+.ph-schedule-prompt {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.ph-schedule-prompt svg {
+    margin-bottom: 10px;
+    color: var(--color-text-subtle);
+}
+
+.ph-schedule-prompt h3 {
+    margin: 0 0 6px;
+    color: var(--color-text-heading);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.ph-schedule-prompt p {
+    max-width: 400px;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   EMPTY MESSAGE
+   ============================================================ */
+
+.ph-schedule-empty-message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 11px 14px;
+    background: var(--color-surface-secondary);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.ph-schedule-empty-message svg {
+    color: var(--color-text-subtle);
+}
+
+
+/* ============================================================
+   LEGEND
+   ============================================================ */
+
+.ph-schedule-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    margin-top: 16px;
+    font-size: 10px;
+    color: var(--color-text-muted);
+}
+
+.ph-schedule-legend > div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ph-legend-color {
+    width: 10px;
+    height: 10px;
+    display: inline-block;
+    border-radius: 2px;
+}
+
+.ph-legend-color.lecture {
+    background: #4388e8;
+}
+
+.ph-legend-color.laboratory {
+    background: #e8a800;
+}
+
+.ph-schedule-last-updated {
+    margin-left: auto;
+    padding: 7px 10px;
+    background: var(--color-surface-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    color: var(--color-text-muted);
+    font-size: 8px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   RESPONSIVE - TABLET / SMALL LAPTOP
+   ============================================================ */
+
+@media (max-width: 1100px) {
+    .ph-schedule-page {
+        padding: 26px;
+    }
+
+    .ph-schedule-header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .ph-schedule-header-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .ph-schedule-header-actions button {
+        flex: 1;
+        min-width: 150px;
+    }
+
+    .ph-schedule-filter-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ph-schedule-filter {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-left: 0;
+    }
+
+    .ph-schedule-filter label {
+        min-width: 0;
+    }
+
+    .ph-schedule-view-tabs {
+        align-self: flex-start;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE - TABLET
+   ============================================================ */
+
+@media (max-width: 750px) {
+    .ph-schedule-page {
+        padding: 20px;
+    }
+
+    .ph-schedule-title-row h1 {
+        font-size: 24px;
+    }
+
+    .ph-schedule-subtitle {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .ph-schedule-filter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ph-schedule-view-tabs {
+        width: 100%;
+    }
+
+    .ph-schedule-view-tabs button {
+        flex: 1;
+        min-width: 0;
+        padding: 0 8px;
+    }
+
+    .ph-schedule-legend {
+        align-items: flex-start;
+    }
+
+    .ph-schedule-last-updated {
+        width: 100%;
+        margin-left: 0;
+        text-align: center;
+    }
+
+    .ph-schedule-header-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ph-schedule-header-actions button {
+        width: 100%;
+    }
+
+    .ph-schedule-ledger-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE - MOBILE
+   ============================================================ */
+
+@media (max-width: 480px) {
+    .ph-schedule-page {
+        padding: 16px 12px 24px;
+    }
+
+    .ph-schedule-header {
+        gap: 15px;
+        margin-bottom: 18px;
+    }
+
+    .ph-schedule-title-row {
+        align-items: flex-start;
+    }
+
+    .ph-schedule-title-row h1 {
+        font-size: 21px;
+    }
+
+    .ph-schedule-subtitle {
+        font-size: 12px;
+    }
+
+    .ph-schedule-header-actions button {
+        min-height: 42px;
+    }
+
+    .ph-schedule-filter-card {
+        padding: 10px;
+    }
+
+    .ph-schedule-filter {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .ph-schedule-view-tabs button {
+        height: 36px;
+        font-size: 10px;
+    }
+
+    .ph-schedule-prompt {
+        min-height: 300px;
+        padding: 24px 16px;
+    }
+
+    .ph-schedule-loading {
+        min-height: 300px;
+    }
+}
+
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+
+@media print {
+    @page {
+        size: landscape;
+        margin: 10mm;
+    }
+
+    body {
+        background: white !important;
+        color: #07152f !important;
+    }
+
+    .ph-schedule-page {
+        width: 100%;
+        min-width: 0;
+        padding: 0;
+        background: white !important;
+        color: #07152f !important;
+    }
+
+    .ph-schedule-header {
+        margin-bottom: 15px;
+    }
+
+    .ph-schedule-title-row h1 {
+        color: #06284e !important;
+    }
+
+    .ph-schedule-title-row svg {
+        display: none;
+    }
+
+    .ph-schedule-header-actions,
+    .ph-schedule-filter-card,
+    .ph-schedule-legend,
+    .ph-schedule-empty-message,
+    .ph-schedule-error {
+        display: none !important;
+    }
+
+    .ph-master-schedule-card {
+        width: 100%;
+        overflow: visible;
+        border: none;
+    }
+
+    .ph-master-schedule {
+        width: 100%;
+        min-width: 0;
+        grid-template-columns: 60px repeat(6, minmax(0, 1fr));
+        background: white !important;
+    }
+
+    .ph-schedule-day-column,
+    .ph-schedule-time-column {
+        height: 840px;
+        background: white !important;
+    }
+
+    .ph-schedule-event {
+        box-shadow: none !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .ph-schedule-event-course {
+        font-size: 11px;
+    }
+
+    .ph-schedule-event-section {
+        font-size: 9px;
+    }
+
+    .ph-schedule-event-details,
+    .ph-schedule-event-time {
+        font-size: 7px;
+    }
+
+    .ph-schedule-table-wrapper {
+        overflow: visible;
+        border: none;
+    }
+
+    .ph-schedule-table {
+        min-width: 0;
+        font-size: 9px;
+    }
+
+    .ph-schedule-table th,
+    .ph-schedule-table td {
+        padding: 7px 8px;
+    }
+
+    .ph-schedule-table thead {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}

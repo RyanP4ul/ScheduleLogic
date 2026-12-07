@@ -1,0 +1,749 @@
+* {
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   PAGE
+============================================================ */
+
+.faculty-schedule-page {
+    width: 100%;
+    min-height: 100%;
+    padding: 32px;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family);
+}
+
+/* ============================================================
+   PAGE HEADER
+============================================================ */
+
+.faculty-content-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.faculty-content-header h1 {
+    margin: 0;
+    font-size: 23px;
+    line-height: 1.2;
+    font-weight: 750;
+    color: var(--color-text-heading);
+    white-space: nowrap;
+}
+
+.faculty-content-header h1 span {
+    font-weight: 700;
+}
+
+.faculty-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.academic-year-button,
+.print-schedule-button {
+    height: 36px;
+    border-radius: 5px;
+    padding: 0 14px;
+    font-size: 12px;
+    font-weight: 650;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.academic-year-button {
+    background: var(--color-surface-secondary);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+}
+
+.academic-year-button:hover {
+    background: var(--color-surface-hover);
+}
+
+.print-schedule-button {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-text);
+}
+
+.print-schedule-button:hover {
+    background: var(--color-surface-hover);
+}
+
+/* ============================================================
+   SCHEDULE LAYOUT
+============================================================ */
+
+.faculty-schedule-layout {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 272px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+/* ============================================================
+   INFORMATION COLUMN
+============================================================ */
+
+.faculty-info-column {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.faculty-info-card {
+    width: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    padding: 22px 24px 20px;
+    background: var(--color-surface);
+}
+
+.faculty-info-card h2 {
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.2;
+    letter-spacing: 0.2px;
+    font-weight: 800;
+    color: var(--color-text-heading);
+}
+
+.faculty-info-divider {
+    height: 1px;
+    background: var(--color-border);
+    margin: 10px 0 20px;
+}
+
+.faculty-info-field {
+    margin-bottom: 20px;
+}
+
+.faculty-info-field:last-of-type {
+    margin-bottom: 0;
+}
+
+.faculty-info-field>span,
+.faculty-legend-title {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 8px;
+    line-height: 1.2;
+    font-weight: 800;
+    color: var(--color-text-muted);
+    letter-spacing: 0.1px;
+}
+
+.faculty-info-field strong {
+    display: block;
+    font-size: 14px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+/* ============================================================
+   LOAD
+============================================================ */
+
+.faculty-load {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.faculty-load>strong {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.faculty-load-bar {
+    height: 7px;
+    flex: 1;
+    min-width: 45px;
+    background: var(--color-surface-tertiary);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.faculty-load-fill {
+    height: 100%;
+    background: var(--color-primary);
+    border-radius: inherit;
+}
+
+/* ============================================================
+   LEGEND
+============================================================ */
+
+.faculty-legend {
+    margin-top: 28px;
+}
+
+.faculty-legend-title {
+    margin-bottom: 11px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+    font-size: 11px;
+    line-height: 1.2;
+    color: var(--color-text-secondary);
+}
+
+.legend-item:last-child {
+    margin-bottom: 0;
+}
+
+.legend-box {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    border-radius: 2px;
+    border: 1px solid var(--color-border-strong);
+}
+
+/* ============================================================
+   SCHEDULE LEGEND
+============================================================ */
+
+.legend-box.general,
+.legend-box.lecture {
+    background: #e2ebfc;
+    border-color: #183b69;
+}
+
+.legend-box.major,
+.legend-box.laboratory {
+    background: #ffca05;
+    border-color: #d8ab00;
+}
+
+/* ============================================================
+   SESSION AVAILABILITY
+============================================================ */
+
+.session-card {
+    width: 100%;
+    min-height: 101px;
+    position: relative;
+    padding: 20px;
+    border-radius: 7px;
+    background: #06294f;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.session-card h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.session-card p {
+    margin: 0;
+    max-width: 185px;
+    color: #a9c1dc;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.session-decoration {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    width: 38px;
+    height: 50px;
+    opacity: 0.4;
+}
+
+.session-decoration::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 29px;
+    height: 48px;
+    border-left: 8px solid #1c5387;
+    border-top: 8px solid #1c5387;
+}
+
+.session-decoration span {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    bottom: 1px;
+    border-radius: 50%;
+    background: #4176a8;
+}
+
+.session-decoration span:nth-child(1) {
+    right: 22px;
+}
+
+.session-decoration span:nth-child(2) {
+    right: 11px;
+}
+
+.session-decoration span:nth-child(3) {
+    right: 0;
+}
+
+/* ============================================================
+   CALENDAR CARD
+============================================================ */
+
+.calendar-card {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--color-surface);
+}
+
+/* ============================================================
+   CALENDAR HEADER
+============================================================ */
+
+.calendar-header {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 82px repeat(6, minmax(0, 1fr));
+    height: 54px;
+    background: #06294f;
+    color: #ffffff;
+}
+
+.calendar-time-header,
+.calendar-day-header {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+.calendar-time-header {
+    justify-content: flex-start;
+    padding-left: 25px;
+}
+
+.calendar-day-header:last-child {
+    border-right: 0;
+}
+
+.calendar-day-header.today {
+    color: var(--color-primary);
+}
+
+/* ============================================================
+   CALENDAR BODY
+============================================================ */
+
+.calendar-body {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr);
+    height: 714px;
+}
+
+.calendar-time-column {
+    position: relative;
+    border-right: 1px solid var(--color-border);
+    background: var(--color-surface);
+}
+
+.calendar-time-label {
+    height: 12.75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 8px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+/* Emphasize every full hour */
+.calendar-time-label:nth-child(4n + 1) {
+    font-weight: 800;
+    color: var(--color-text);
+}
+
+.calendar-time-label:nth-child(1),
+.calendar-time-label:nth-child(2),
+.calendar-time-label:nth-child(3),
+.calendar-time-label:nth-child(5),
+.calendar-time-label:nth-child(6),
+.calendar-time-label:nth-child(7),
+.calendar-time-label:nth-child(8),
+.calendar-time-label:nth-child(9),
+.calendar-time-label:nth-child(10),
+.calendar-time-label:nth-child(11) {
+    color: var(--color-text);
+}
+
+/* ============================================================
+   DAY COLUMNS
+============================================================ */
+
+.calendar-columns {
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    position: relative;
+}
+
+.calendar-day-column {
+    position: relative;
+    min-width: 0;
+    height: 714px;
+    border-right: 1px solid var(--color-border-light);
+    overflow: visible;
+}
+
+.calendar-day-column:last-child {
+    border-right: 0;
+}
+
+.calendar-slot {
+    /*
+       15 minutes = 12.75px.
+       Therefore 60 minutes = 51px.
+    */
+    height: 12.75px;
+    border-bottom: 1px solid var(--color-border-light);
+    background: var(--color-surface);
+}
+
+/* Slightly stronger line every 30 minutes */
+.calendar-slot:nth-child(2n) {
+    border-bottom-color: var(--color-border);
+}
+
+/* Stronger line every full hour */
+.calendar-slot:nth-child(4n) {
+    border-bottom-color: var(--color-border-strong);
+}
+
+/* ============================================================
+   SCHEDULE EVENTS
+============================================================ */
+
+.schedule-event {
+    position: absolute;
+    left: 7px;
+    right: 7px;
+    min-height: 42px;
+    padding: 9px 9px;
+    border-radius: 3px;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    line-height: 1.15;
+}
+
+.schedule-event strong {
+    margin-bottom: 3px;
+    font-size: 11px;
+    line-height: 1.15;
+    font-weight: 800;
+}
+
+.schedule-event span {
+    margin-bottom: 3px;
+    font-size: 9px;
+    line-height: 1.15;
+}
+
+.schedule-event small {
+    font-size: 8px;
+    line-height: 1.2;
+}
+
+/* ============================================================
+   LECTURE - BLUE
+============================================================ */
+
+.schedule-event.lecture {
+    background: #e2ebfc;
+    border: 2px solid #183b69;
+    color: #1a2a40;
+}
+
+/* ============================================================
+   LABORATORY - YELLOW
+============================================================ */
+
+.schedule-event.laboratory {
+    background: #ffca05;
+    border: 1px solid #d8ab00;
+    color: #07152f;
+}
+
+/* ============================================================
+   TODAY'S CLASSES
+============================================================ */
+
+.today-class-item {
+    border-left: 4px solid transparent;
+}
+
+.today-class-item.lecture {
+    border-left-color: #183b69;
+}
+
+.today-class-item.laboratory {
+    border-left-color: #d8ab00;
+}
+
+/* ============================================================
+   LOADING
+============================================================ */
+
+.faculty-schedule-loading {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--color-text-muted);
+}
+
+.faculty-loading-spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--color-border-light);
+    border-top-color: var(--color-navy);
+    border-radius: 50%;
+    animation: faculty-spin 0.8s linear infinite;
+}
+
+@keyframes faculty-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================================
+   ERROR
+============================================================ */
+
+.faculty-schedule-error {
+    max-width: 500px;
+    margin: 100px auto;
+    padding: 30px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-danger-background);
+}
+
+.faculty-schedule-error h2 {
+    margin: 0 0 8px;
+    color: var(--color-danger);
+}
+
+.faculty-schedule-error p {
+    margin: 0;
+    color: var(--color-text-secondary);
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 1300px) {
+    .faculty-schedule-page {
+        padding: 26px;
+    }
+
+    .faculty-schedule-layout {
+        grid-template-columns: 250px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .calendar-header {
+        grid-template-columns: 76px repeat(6, minmax(0, 1fr));
+    }
+
+    .calendar-body {
+        grid-template-columns: 76px minmax(0, 1fr);
+    }
+
+    .calendar-time-header {
+        padding-left: 20px;
+    }
+
+    .schedule-event {
+        left: 5px;
+        right: 5px;
+        padding: 8px 7px;
+    }
+}
+
+@media (max-width: 1050px) {
+    .faculty-content-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .faculty-header-actions {
+        width: 100%;
+    }
+
+    .faculty-schedule-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .faculty-info-column {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .calendar-card {
+        width: 100%;
+    }
+}
+
+@media (max-width: 760px) {
+    .faculty-schedule-page {
+        padding: 20px;
+    }
+
+    .faculty-content-header {
+        margin-bottom: 22px;
+    }
+
+    .faculty-content-header h1 {
+        white-space: normal;
+        font-size: 20px;
+    }
+
+    .faculty-header-actions {
+        flex-wrap: wrap;
+    }
+
+    .academic-year-button,
+    .print-schedule-button {
+        flex: 1;
+        min-width: 150px;
+    }
+
+    .faculty-info-column {
+        grid-template-columns: 1fr;
+    }
+
+    /*
+       Keep the calendar horizontally scrollable on smaller
+       screens instead of destroying the six-day layout.
+    */
+
+    .calendar-card {
+        overflow-x: auto;
+    }
+
+    .calendar-header,
+    .calendar-body {
+        min-width: 760px;
+    }
+
+    .today-class-item {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 500px) {
+    .faculty-schedule-page {
+        padding: 15px;
+    }
+
+    .faculty-header-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .academic-year-button,
+    .print-schedule-button {
+        width: 100%;
+        flex: none;
+    }
+
+    .faculty-info-card {
+        padding: 20px;
+    }
+
+    .today-classes-header {
+        padding: 14px 16px;
+    }
+
+    .today-class-item {
+        padding: 14px 16px;
+    }
+}
+
+/* ============================================================
+   PRINT
+============================================================ */
+
+@media print {
+    .faculty-schedule-page {
+        padding: 0;
+        background: #ffffff;
+        color: #07152f;
+    }
+
+    .faculty-content-header {
+        margin-bottom: 20px;
+    }
+
+    .faculty-header-actions,
+    .today-classes-card {
+        display: none !important;
+    }
+
+    .faculty-schedule-layout {
+        grid-template-columns: 230px 1fr;
+        gap: 20px;
+    }
+
+    .calendar-card {
+        min-width: 0;
+    }
+
+    .session-card {
+        break-inside: avoid;
+    }
+
+    .faculty-info-card {
+        break-inside: avoid;
+    }
+}

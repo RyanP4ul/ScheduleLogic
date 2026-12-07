@@ -1,0 +1,86 @@
+[
+    {
+        "id": 1,
+        "name": "Bachelor of Science in Information Technology",
+        "code": "BSIT",
+        "department": "ICT and Engineering",
+        "status": "ACTIVE",
+        "createdAt": "2026-11-07T14:40:27.284Z",
+        "updatedAt": "2026-11-21T17:01:55.247Z",
+        "_count": {
+            "curricula": 4,
+            "sections": 2,
+            "users": 9
+        }
+    },
+    {
+        "id": 2,
+        "name": "Bachelor of Science in Psychology",
+        "code": "BSPSYCH",
+        "department": "General Education",
+        "status": "ACTIVE",
+        "createdAt": "2026-11-07T14:46:42.857Z",
+        "updatedAt": "2026-11-18T15:35:27.010Z",
+        "_count": {
+            "curricula": 0,
+            "sections": 0,
+            "users": 1
+        }
+    },
+    {
+        "id": 3,
+        "name": "BS in Computer Science",
+        "code": "BSCS",
+        "department": "ICT and Engineering",
+        "status": "ACTIVE",
+        "createdAt": "2026-11-07T14:47:03.369Z",
+        "updatedAt": "2026-11-18T15:35:41.075Z",
+        "_count": {
+            "curricula": 1,
+            "sections": 0,
+            "users": 1
+        }
+    },
+    {
+        "id": 4,
+        "name": "BS in Computer Engineering",
+        "code": "BSCPE",
+        "department": "ICT and Engineering",
+        "status": "ACTIVE",
+        "createdAt": "2026-11-07T14:47:23.430Z",
+        "updatedAt": "2026-11-18T16:31:36.695Z",
+        "_count": {
+            "curricula": 0,
+            "sections": 0,
+            "users": 1
+        }
+    },
+    {
+        "id": 5,
+        "name": "Bachelor of Multimedia Arts",
+        "code": "BMMA",
+        "department": "ICT and Engineering",
+        "status": "ACTIVE",
+        "createdAt": "2026-11-07T14:47:47.430Z",
+        "updatedAt": "2026-11-07T14:47:47.430Z",
+        "_count": {
+            "curricula": 2,
+            "sections": 1,
+            "users": 1
+        }
+    },
+    {
+        "id": 6,
+        "name": "\"script>alert(\"hacked\")</script>",
+        "code": "BSEE",
+        "department": "Business Management",
+        "status": "ACTIVE",
+        "createdAt": "2026-11-22T03:37:38.801Z",
+        "updatedAt": "2026-11-22T03:37:48.765Z",
+        "_count": {
+            "curricula": 0,
+            "sections": 0,
+            "users": 0
+        }
+    }
+]

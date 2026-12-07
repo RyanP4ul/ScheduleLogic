@@ -1,0 +1,403 @@
+[
+    {
+        "id": 2,
+        "code": "CITE1003",
+        "name": "Computer Programming 1",
+        "department": "ICT AND ENGINEERING",
+        "category": "MAJOR",
+        "lectureHours": 3,
+        "laboratoryHours": 3,
+        "units": 3,
+        "status": "ACTIVE",
+        "createdAt": "2026-11-08T05:13:23.652Z",
+        "updatedAt": "2026-11-11T18:21:12.357Z",
+        "curriculumCourses": [
+            {
+                "id": 14,
+                "curriculumId": 1,
+                "courseId": 2,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-11T18:21:12.367Z",
+                "updatedAt": "2026-11-11T18:21:12.367Z",
+                "curriculum": {
+                    "id": 1,
+                    "displayId": "CUR-0001",
+                    "versionName": "24-01",
+                    "schoolYear": "2030-2031",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "status": "ACTIVE"
+                    }
+                }
+            }
+        ],
+        "prerequisites": [],
+        "prerequisiteFor": []
+    },
+    {
+        "id": 1,
+        "code": "CITE1004",
+        "name": "Introduction to Computing",
+        "department": "ICT AND ENGINEERING",
+        "category": "MAJOR",
+        "lectureHours": 3,
+        "laboratoryHours": 3,
+        "units": 3,
+        "status": "ACTIVE",
+        "createdAt": "2026-11-08T05:13:00.970Z",
+        "updatedAt": "2026-11-08T05:13:00.970Z",
+        "curriculumCourses": [
+            {
+                "id": 1,
+                "curriculumId": 1,
+                "courseId": 1,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-08T05:13:00.970Z",
+                "updatedAt": "2026-11-08T05:13:00.970Z",
+                "curriculum": {
+                    "id": 1,
+                    "displayId": "CUR-0001",
+                    "versionName": "24-01",
+                    "schoolYear": "2030-2031",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "status": "ACTIVE"
+                    }
+                }
+            }
+        ],
+        "prerequisites": [],
+        "prerequisiteFor": []
+    },
+    {
+        "id": 3,
+        "code": "GEDC1002",
+        "name": "The Contemporary World",
+        "department": "GENERAL EDUCATION",
+        "category": "GE",
+        "lectureHours": 3,
+        "laboratoryHours": 0,
+        "units": 3,
+        "status": "ACTIVE",
+        "createdAt": "2026-11-08T05:14:06.042Z",
+        "updatedAt": "2026-11-08T05:15:25.196Z",
+        "curriculumCourses": [
+            {
+                "id": 6,
+                "curriculumId": 1,
+                "courseId": 3,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-08T05:15:25.205Z",
+                "updatedAt": "2026-11-08T05:15:25.205Z",
+                "curriculum": {
+                    "id": 1,
+                    "displayId": "CUR-0001",
+                    "versionName": "24-01",
+                    "schoolYear": "2030-2031",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "status": "ACTIVE"
+                    }
+                }
+            }
+        ],
+        "prerequisites": [],
+        "prerequisiteFor": []
+    },
+    {
+        "id": 9,
+        "code": "GEDC1008",
+        "name": "Understanding the Self",
+        "department": "GENERAL EDUCATION",
+        "category": "GE",
+        "lectureHours": 3,
+        "laboratoryHours": 0,
+        "units": 3,
+        "status": "ACTIVE",
+        "createdAt": "2026-11-08T05:17:58.026Z",
+        "updatedAt": "2026-11-08T05:17:58.026Z",
+        "curriculumCourses": [
+            {
+                "id": 11,
+                "curriculumId": 1,
+                "courseId": 9,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-08T05:17:58.026Z",
+                "updatedAt": "2026-11-08T05:17:58.026Z",
+                "curriculum": {
+                    "id": 1,
+                    "displayId": "CUR-0001",
+                    "versionName": "24-01",
+                    "schoolYear": "2030-2031",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "status": "ACTIVE"
+                    }
+                }
+            }
+        ],
+        "prerequisites": [],
+        "prerequisiteFor": []
+    },
+    {
+        "id": 5,
+        "code": "GEDC1016",
+        "name": "Purposive Communication",
+        "department": "GENERAL EDUCATION",
+        "category": "GE",
+        "lectureHours": 3,
+        "laboratoryHours": 0,
+        "units": 3,
+        "status": "ACTIVE",
+        "createdAt": "2026-11-08T05:14:59.791Z",
+        "updatedAt": "2026-11-08T05:14:59.791Z",
+        "curriculumCourses": [
+            {
+                "id": 5,
+                "curriculumId": 1,
+                "courseId": 5,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-08T05:14:59.791Z",
+                "updatedAt": "2026-11-08T05:14:59.791Z",
+                "curriculum": {
+                    "id": 1,
+                    "displayId": "CUR-0001",
+                    "versionName": "24-01",
+                    "schoolYear": "2030-2031",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "status": "ACTIVE"
+                    }
+                }
+            }
+        ],
+        "prerequisites": [],
+        "prerequisiteFor": []
+    },
+    {
+        "id": 8,
+        "code": "GEDC1041",
+        "name": "Philippine Popular Culture",
+        "department": "GENERAL EDUCATION",
+        "category": "GE",
+        "lectureHours": 3,
+        "laboratoryHours": 0,
+        "units": 3,
+        "status": "ACTIVE",
+        "createdAt": "2026-11-08T05:17:39.113Z",
+        "updatedAt": "2026-11-08T05:17:39.113Z",
+        "curriculumCourses": [
+            {
+                "id": 10,
+                "curriculumId": 1,
+                "courseId": 8,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-08T05:17:39.113Z",
+                "updatedAt": "2026-11-08T05:17:39.113Z",
+                "curriculum": {
+                    "id": 1,
+                    "displayId": "CUR-0001",
+                    "versionName": "24-01",
+                    "schoolYear": "2030-2031",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "status": "ACTIVE"
+                    }
+                }
+            }
+        ],
+        "prerequisites": [],
+        "prerequisiteFor": []
+    },
+    {
+        "id": 10,
+        "code": "IT2203",
+        "name": "Network Technology 1",
+        "department": "ICT AND ENGINEERING",
+        "category": "MAJOR",
+        "lectureHours": 3,
+        "laboratoryHours": 2,
+        "units": 3,
+        "status": "ACTIVE",
+        "createdAt": "2026-11-21T12:30:26.230Z",
+        "updatedAt": "2026-11-21T12:30:26.230Z",
+        "curriculumCourses": [
+            {
+                "id": 15,
+                "curriculumId": 1,
+                "courseId": 10,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-21T12:30:26.230Z",
+                "updatedAt": "2026-11-21T12:30:26.230Z",
+                "curriculum": {
+                    "id": 1,
+                    "displayId": "CUR-0001",
+                    "versionName": "24-01",
+                    "schoolYear": "2030-2031",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "status": "ACTIVE"
+                    }
+                }
+            }
+        ],
+        "prerequisites": [],
+        "prerequisiteFor": []
+    },
+    {
+        "id": 6,
+        "code": "NSTP1008",
+        "name": "National Service Training Program 1",
+        "department": "GENERAL EDUCATION",
+        "category": "GE",
+        "lectureHours": 3,
+        "laboratoryHours": 0,
+        "units": 3,
+        "status": "ACTIVE",
+        "createdAt": "2026-11-08T05:16:18.075Z",
+        "updatedAt": "2026-11-08T05:16:18.075Z",
+        "curriculumCourses": [
+            {
+                "id": 8,
+                "curriculumId": 1,
+                "courseId": 6,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-08T05:16:18.075Z",
+                "updatedAt": "2026-11-08T05:16:18.075Z",
+                "curriculum": {
+                    "id": 1,
+                    "displayId": "CUR-0001",
+                    "versionName": "24-01",
+                    "schoolYear": "2030-2031",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "status": "ACTIVE"
+                    }
+                }
+            }
+        ],
+        "prerequisites": [],
+        "prerequisiteFor": []
+    },
+    {
+        "id": 7,
+        "code": "PHED1005",
+        "name": "P.E./PATHFIT 1. Movement Competency Training",
+        "department": "GENERAL EDUCATION",
+        "category": "GE",
+        "lectureHours": 3,
+        "laboratoryHours": 0,
+        "units": 2,
+        "status": "ACTIVE",
+        "createdAt": "2026-11-08T05:16:54.263Z",
+        "updatedAt": "2026-11-08T05:16:54.263Z",
+        "curriculumCourses": [
+            {
+                "id": 9,
+                "curriculumId": 1,
+                "courseId": 7,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-08T05:16:54.263Z",
+                "updatedAt": "2026-11-08T05:16:54.263Z",
+                "curriculum": {
+                    "id": 1,
+                    "displayId": "CUR-0001",
+                    "versionName": "24-01",
+                    "schoolYear": "2030-2031",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "status": "ACTIVE"
+                    }
+                }
+            }
+        ],
+        "prerequisites": [],
+        "prerequisiteFor": []
+    },
+    {
+        "id": 4,
+        "code": "STIC1002",
+        "name": "Euthenics 1",
+        "department": "GENERAL EDUCATION",
+        "category": "GE",
+        "lectureHours": 3,
+        "laboratoryHours": 0,
+        "units": 1,
+        "status": "ACTIVE",
+        "createdAt": "2026-11-08T05:14:30.730Z",
+        "updatedAt": "2026-11-08T05:19:41.424Z",
+        "curriculumCourses": [
+            {
+                "id": 12,
+                "curriculumId": 1,
+                "courseId": 4,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-08T05:19:41.431Z",
+                "updatedAt": "2026-11-08T05:19:41.431Z",
+                "curriculum": {
+                    "id": 1,
+                    "displayId": "CUR-0001",
+                    "versionName": "24-01",
+                    "schoolYear": "2030-2031",
+                    "program": {
+                        "id": 1,
+                        "name": "Bachelor of Science in Information Technology",
+                        "code": "BSIT",
+                        "status": "ACTIVE"
+                    }
+                }
+            },
+            {
+                "id": 13,
+                "curriculumId": 2,
+                "courseId": 4,
+                "yearLevel": 1,
+                "semester": "FIRST",
+                "createdAt": "2026-11-08T05:19:41.431Z",
+                "updatedAt": "2026-11-08T05:19:41.431Z",
+                "curriculum": {
+                    "id": 2,
+                    "displayId": "CUR-0002",
+                    "versionName": "BMMA-22-01",
+                    "schoolYear": "2030-2031",
+                    "program": {
+                        "id": 5,
+                        "name": "Bachelor of Multimedia Arts",
+                        "code": "BMMA",
+                        "status": "ACTIVE"
+                    }
+                }
+            }
+        ],
+        "prerequisites": [],
+        "prerequisiteFor": []
+    }
+]

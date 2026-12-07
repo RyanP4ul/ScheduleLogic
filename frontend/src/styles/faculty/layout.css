@@ -1,0 +1,533 @@
+
+/* ============================================================
+   FACULTY LAYOUT
+============================================================ */
+
+.faculty-layout {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+
+/* ============================================================
+   TOPBAR
+============================================================ */
+
+.faculty-topbar {
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    box-sizing: border-box;
+    flex-shrink: 0;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+/* Brand */
+
+.faculty-brand {
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    color: var(--color-text-heading);
+}
+
+
+/* Right side */
+
+.faculty-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+/* ============================================================
+   TOPBAR BUTTONS
+============================================================ */
+
+.faculty-icon-button {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+    border-radius: 50%;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.faculty-icon-button:hover {
+    background: var(--color-surface-hover);
+}
+
+
+/* ============================================================
+   FACULTY PROFILE
+============================================================ */
+
+.faculty-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: 2px;
+}
+
+
+/* Avatar */
+
+.faculty-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-surface-tertiary);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-heading);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+/* Profile information */
+
+.faculty-profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 125px;
+}
+
+.faculty-profile-name {
+    font-size: 11px;
+    line-height: 1.2;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--color-text);
+}
+
+.faculty-profile-role {
+    font-size: 10px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+}
+
+
+/* ============================================================
+   BODY
+============================================================ */
+
+.faculty-body {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   SIDEBAR
+============================================================ */
+
+.faculty-sidebar {
+    width: 255px;
+    min-width: 255px;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    background: #063b70;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   SCHOOL INFORMATION
+============================================================ */
+
+.faculty-school {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 24px 18px 28px;
+    flex-shrink: 0;
+}
+
+
+/* STI logo */
+
+.faculty-school-logo {
+    width: 56px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: transparent;
+    border-radius: 7px;
+}
+
+.faculty-school-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: inherit;
+}
+
+.faculty-school-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.faculty-school-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: #ffd400;
+    white-space: nowrap;
+}
+
+.faculty-school-subtitle {
+    font-size: 13px;
+    color: #aabed6;
+}
+
+
+/* Clickable school header */
+
+button.faculty-school {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+button.faculty-school:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+
+.faculty-navigation {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+    min-height: 0;
+    padding: 22px 14px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+
+/* Nav item */
+
+.faculty-nav-item {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0 13px;
+    box-sizing: border-box;
+    border-radius: 7px;
+    text-decoration: none;
+    color: #aebfd4;
+    font-size: 14px;
+    font-weight: 500;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.faculty-nav-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+
+/* Active */
+
+.faculty-nav-item.active,
+.faculty-nav-item.active:hover {
+    background: var(--color-primary);
+    color: #092447;
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   SIDEBAR BOTTOM
+============================================================ */
+
+.faculty-sidebar-bottom {
+    margin-top: auto;
+    padding: 16px 14px 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    flex-shrink: 0;
+}
+
+
+/* Logout */
+
+.faculty-logout-button {
+    width: 100%;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0 15px;
+    border: none;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #aebfd4;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.faculty-logout-button:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+
+/* ============================================================
+   MAIN CONTENT
+============================================================ */
+
+.faculty-main {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: var(--color-background);
+    color: var(--color-text);
+    transition: background-color 0.2s ease;
+}
+
+
+/* ============================================================
+   TOPBAR DROPDOWNS
+============================================================ */
+
+.faculty-dropdown-wrapper {
+    position: relative;
+}
+
+.faculty-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 300px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-card);
+    z-index: 1000;
+    overflow: hidden;
+    color: var(--color-text);
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.faculty-dropdown-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-heading);
+}
+
+.faculty-dropdown-header strong {
+    font-size: 14px;
+}
+
+.faculty-dropdown-header span {
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.faculty-dropdown-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 24px 16px;
+    text-align: center;
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.faculty-dropdown-empty strong {
+    color: var(--color-text);
+    font-size: 14px;
+}
+
+.faculty-dropdown-empty span {
+    line-height: 1.5;
+}
+
+.faculty-help-content {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.faculty-help-item {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--color-border-light);
+    background: var(--color-surface);
+}
+
+.faculty-help-item:last-child {
+    border-bottom: none;
+}
+
+.faculty-help-item strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: var(--color-text-heading);
+}
+
+.faculty-help-item p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+}
+
+
+/* ============================================================
+   CLICKABLE BRAND
+============================================================ */
+
+button.faculty-brand {
+    padding: 0;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+button.faculty-brand:hover {
+    background: transparent;
+    color: var(--color-text-heading);
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 900px) {
+    .faculty-sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .faculty-brand {
+        font-size: 34px;
+    }
+
+    .faculty-profile-info {
+        display: none;
+    }
+}
+
+
+@media (max-width: 700px) {
+    .faculty-sidebar {
+        width: 72px;
+        min-width: 72px;
+    }
+
+    .faculty-school {
+        justify-content: center;
+        padding: 20px 8px;
+    }
+
+    .faculty-school-info {
+        display: none;
+    }
+
+    .faculty-school-logo {
+        width: 48px;
+        height: 46px;
+    }
+
+    .faculty-nav-item {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .faculty-nav-item span {
+        display: none;
+    }
+
+    .faculty-logout-button {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .faculty-logout-button span {
+        display: none;
+    }
+
+    .faculty-topbar {
+        padding: 0 16px;
+    }
+
+    .faculty-topbar-right {
+        gap: 12px;
+    }
+
+    .faculty-brand {
+        font-size: 28px;
+    }
+}

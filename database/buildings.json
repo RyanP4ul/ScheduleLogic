@@ -1,0 +1,128 @@
+[
+    {
+        "id": 1,
+        "name": "New Building",
+        "otherName": "Annex",
+        "floors": 2,
+        "lanReady": true,
+        "createdAt": "2026-11-07T15:05:05.526Z",
+        "updatedAt": "2026-11-07T15:05:05.526Z",
+        "rooms": [
+            {
+                "id": 1,
+                "name": "Room 204",
+                "classification": "LECTURE_ROOM",
+                "floor": 2,
+                "capacity": 40,
+                "hasTelevision": true,
+                "hasProjector": true,
+                "hasProjectorRemote": false,
+                "status": "READY",
+                "buildingId": 1,
+                "createdAt": "2026-11-07T15:05:49.902Z",
+                "updatedAt": "2026-11-12T04:24:28.122Z"
+            },
+            {
+                "id": 2,
+                "name": "Computer Lab D",
+                "classification": "COMPUTER_LAB",
+                "floor": 2,
+                "capacity": 40,
+                "hasTelevision": true,
+                "hasProjector": true,
+                "hasProjectorRemote": false,
+                "status": "READY",
+                "buildingId": 1,
+                "createdAt": "2026-11-07T15:06:54.970Z",
+                "updatedAt": "2026-11-21T04:09:04.457Z"
+            },
+            {
+                "id": 3,
+                "name": "Computer Lab E",
+                "classification": "COMPUTER_LAB",
+                "floor": 2,
+                "capacity": 40,
+                "hasTelevision": false,
+                "hasProjector": true,
+                "hasProjectorRemote": false,
+                "status": "READY",
+                "buildingId": 1,
+                "createdAt": "2026-11-09T16:39:45.525Z",
+                "updatedAt": "2026-11-09T16:39:45.525Z"
+            },
+            {
+                "id": 4,
+                "name": "Room 110",
+                "classification": "LECTURE_ROOM",
+                "floor": 1,
+                "capacity": 40,
+                "hasTelevision": true,
+                "hasProjector": false,
+                "hasProjectorRemote": false,
+                "status": "READY",
+                "buildingId": 1,
+                "createdAt": "2026-11-11T18:48:52.347Z",
+                "updatedAt": "2026-11-11T18:48:52.347Z"
+            },
+            {
+                "id": 5,
+                "name": "Room 111",
+                "classification": "LECTURE_ROOM",
+                "floor": 1,
+                "capacity": 40,
+                "hasTelevision": true,
+                "hasProjector": false,
+                "hasProjectorRemote": false,
+                "status": "READY",
+                "buildingId": 1,
+                "createdAt": "2026-11-11T18:49:05.197Z",
+                "updatedAt": "2026-11-11T18:49:05.197Z"
+            },
+            {
+                "id": 6,
+                "name": "Room 207",
+                "classification": "LECTURE_ROOM",
+                "floor": 2,
+                "capacity": 40,
+                "hasTelevision": true,
+                "hasProjector": false,
+                "hasProjectorRemote": false,
+                "status": "READY",
+                "buildingId": 1,
+                "createdAt": "2026-11-11T18:49:24.503Z",
+                "updatedAt": "2026-11-11T18:49:24.503Z"
+            },
+            {
+                "id": 7,
+                "name": "Room 214",
+                "classification": "LECTURE_ROOM",
+                "floor": 2,
+                "capacity": 40,
+                "hasTelevision": true,
+                "hasProjector": true,
+                "hasProjectorRemote": false,
+                "status": "READY",
+                "buildingId": 1,
+                "createdAt": "2026-11-22T02:50:00.130Z",
+                "updatedAt": "2026-11-22T02:50:00.130Z"
+            },
+            {
+                "id": 8,
+                "name": "\"script>alert('hacked')</script>",
+                "classification": "COMPUTER_LAB",
+                "floor": 1,
+                "capacity": 40,
+                "hasTelevision": false,
+                "hasProjector": false,
+                "hasProjectorRemote": false,
+                "status": "READY",
+                "buildingId": 1,
+                "createdAt": "2026-11-22T03:24:31.987Z",
+                "updatedAt": "2026-11-22T03:25:54.095Z"
+            }
+        ],
+        "_count": {
+            "rooms": 8
+        }
+    }
+]

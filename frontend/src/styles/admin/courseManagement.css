@@ -1,0 +1,1281 @@
+
+/* ============================================================
+   COURSE MANAGEMENT PAGE
+============================================================ */
+
+.course-management-page {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 32px;
+    box-sizing: border-box;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family);
+}
+
+.course-management-page *,
+.course-management-page *::before,
+.course-management-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.course-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.course-page-header > div:first-child {
+    min-width: 0;
+}
+
+.course-page-header h1 {
+    margin: 0;
+    color: var(--color-text-heading);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.course-page-header p {
+    margin: 6px 0 0;
+    color: var(--color-text-muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   HEADER ACTIONS
+============================================================ */
+
+.course-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.course-header-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+
+/* ============================================================
+   SEARCH
+============================================================ */
+
+.course-search-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+}
+
+.course-search-card svg {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+}
+
+.course-search-card span {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+}
+
+.course-search-card input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    background: transparent;
+    color: var(--color-text);
+}
+
+.course-search-card input::placeholder {
+    color: var(--color-placeholder);
+}
+
+
+/* ============================================================
+   VIEW TOGGLE
+============================================================ */
+
+.course-view-toggle {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--color-border);
+    overflow-x: auto;
+}
+
+.course-view-toggle button {
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    padding: 11px 16px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+}
+
+.course-view-toggle button:hover {
+    color: var(--color-text);
+}
+
+.course-view-toggle button.active {
+    color: var(--color-text-heading);
+    border-bottom-color: var(--color-primary);
+}
+
+
+/* ============================================================
+   ERROR
+============================================================ */
+
+.page-error {
+    padding: 12px 15px;
+    margin-bottom: 16px;
+    background: var(--color-danger-background);
+    border: 1px solid var(--color-danger);
+    border-radius: var(--radius-small);
+    color: var(--color-danger);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   LOADING
+============================================================ */
+
+.page-loading {
+    padding: 50px 20px;
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+
+/* ============================================================
+   TABLE CARD
+============================================================ */
+
+.course-table-card {
+    width: 100%;
+    min-width: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   TABLE WRAPPER
+============================================================ */
+
+.course-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+
+/* ============================================================
+   TABLE
+============================================================ */
+
+.course-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.course-table thead {
+    background: var(--color-surface-secondary);
+}
+
+.course-table th {
+    text-align: left;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}
+
+.course-table td {
+    padding: 15px 16px;
+    border-bottom: 1px solid var(--color-border-light);
+    color: var(--color-text-secondary);
+    vertical-align: middle;
+}
+
+.course-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.course-table tbody tr:hover {
+    background: var(--color-surface-hover);
+}
+
+.course-table td strong {
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+
+/* ============================================================
+   CATEGORY
+============================================================ */
+
+.course-category {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.course-category.major {
+    background: var(--color-surface-tertiary);
+    color: var(--color-text-heading);
+}
+
+.course-category.ge {
+    background: var(--color-warning-background);
+    color: var(--color-warning);
+}
+
+.course-category.other {
+    background: var(--color-surface-tertiary);
+    color: var(--color-text-muted);
+}
+
+
+/* ============================================================
+   STATUS
+============================================================ */
+
+.course-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.course-status.active {
+    background: var(--color-success-background);
+    color: var(--color-success);
+}
+
+.course-status.archived {
+    background: var(--color-surface-tertiary);
+    color: var(--color-text-muted);
+}
+
+
+/* ============================================================
+   EMPTY
+============================================================ */
+
+.course-empty {
+    text-align: center;
+    padding: 50px !important;
+    color: var(--color-text-muted) !important;
+}
+
+
+/* ============================================================
+   TABLE FOOTER
+============================================================ */
+
+.course-table-footer {
+    padding: 13px 16px;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface-secondary);
+    color: var(--color-text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   ACTION BUTTON
+============================================================ */
+
+.course-action-wrapper {
+    position: relative;
+    display: inline-flex;
+}
+
+.table-icon-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.table-icon-button:hover {
+    background: var(--color-surface-hover);
+    border-color: var(--color-border-strong);
+}
+
+
+/* ============================================================
+   ACTION MENU
+============================================================ */
+
+.course-action-menu {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    width: 190px;
+    max-width: calc(100vw - 30px);
+    padding: 7px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-card);
+    z-index: 50;
+}
+
+.course-action-menu > span {
+    display: block;
+    padding: 7px 9px;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--color-text-subtle);
+    letter-spacing: .04em;
+}
+
+.course-action-menu button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--color-text-secondary);
+    text-align: left;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.course-action-menu button:hover {
+    background: var(--color-surface-hover);
+}
+
+.course-action-menu button.danger {
+    color: var(--color-danger);
+}
+
+.course-action-menu button.danger:hover {
+    background: var(--color-danger-background);
+}
+
+
+/* ============================================================
+   MODAL OVERLAY
+============================================================ */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--color-overlay);
+    z-index: 1000;
+}
+
+
+/* ============================================================
+   COURSE MODAL
+============================================================ */
+
+.course-modal {
+    width: min(850px, 94vw);
+    max-height: 90vh;
+    max-height: 90dvh;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-modal);
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   MODAL FORM
+============================================================ */
+
+.course-modal-form {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   MODAL HEADER
+============================================================ */
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+    flex-shrink: 0;
+}
+
+.modal-header > div {
+    min-width: 0;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--color-text-heading);
+    overflow-wrap: anywhere;
+}
+
+.modal-header p {
+    margin: 5px 0 0;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   CLOSE BUTTON
+============================================================ */
+
+.modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: var(--radius-small);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+}
+
+.modal-close:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   MODAL BODY
+============================================================ */
+
+.course-modal-body {
+    flex: 1;
+    min-height: 0;
+    padding: 24px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+
+/* ============================================================
+   CUSTOM SCROLLBAR
+============================================================ */
+
+.course-modal-body {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) var(--color-surface-secondary);
+}
+
+.course-modal-body::-webkit-scrollbar {
+    width: 7px;
+}
+
+.course-modal-body::-webkit-scrollbar-track {
+    background: var(--color-surface-secondary);
+}
+
+.course-modal-body::-webkit-scrollbar-thumb {
+    background: var(--color-border-strong);
+    border-radius: 10px;
+}
+
+.course-modal-body::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-subtle);
+}
+
+
+/* ============================================================
+   FORM GRID
+============================================================ */
+
+.course-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+
+/* ============================================================
+   FORM GROUP
+============================================================ */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.form-group label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+    letter-spacing: .04em;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 0 11px;
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--radius-small);
+    background: var(--color-input-background);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition:
+        border-color .15s ease,
+        box-shadow .15s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(255, 200, 0, 0.16);
+}
+
+.form-group input::placeholder {
+    color: var(--color-placeholder);
+}
+
+.form-group input:disabled,
+.form-group select:disabled {
+    background: var(--color-surface-tertiary);
+    color: var(--color-text-subtle);
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   PREREQUISITE GROUP
+============================================================ */
+
+.course-prerequisite-group {
+    grid-column: 1 / -1;
+}
+
+
+/* ============================================================
+   PREREQUISITE SEARCH
+============================================================ */
+
+.prerequisite-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--color-input-border);
+    border-radius: 7px;
+    background: var(--color-input-background);
+    margin-top: 5px;
+}
+
+.prerequisite-search:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(255, 200, 0, 0.16);
+}
+
+.prerequisite-search svg {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+}
+
+.prerequisite-search input {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    background: transparent;
+    color: var(--color-text);
+    box-shadow: none;
+}
+
+.prerequisite-search input:focus {
+    border: none;
+    box-shadow: none;
+}
+
+
+/* ============================================================
+   SEARCH RESULTS
+============================================================ */
+
+.prerequisite-results {
+    margin-top: 6px;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    background: var(--color-surface);
+    overflow: hidden;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+
+/* ============================================================
+   SEARCH RESULT
+============================================================ */
+
+.prerequisite-result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.prerequisite-result:last-child {
+    border-bottom: none;
+}
+
+.prerequisite-result:hover {
+    background: var(--color-surface-hover);
+}
+
+.prerequisite-result-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.prerequisite-result-info strong {
+    font-size: 13px;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.prerequisite-result-info span {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   ADD PREREQUISITE BUTTON
+============================================================ */
+
+.prerequisite-add-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-shrink: 0;
+    border: none;
+    padding: 7px 11px;
+    border-radius: 6px;
+    background: var(--color-primary);
+    color: #082b54;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.prerequisite-add-button:hover {
+    background: var(--color-primary-hover);
+}
+
+.prerequisite-add-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   EMPTY SEARCH RESULT
+============================================================ */
+
+.prerequisite-empty {
+    padding: 14px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+
+/* ============================================================
+   SELECTED PREREQUISITES
+============================================================ */
+
+.selected-prerequisites {
+    margin-top: 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--color-surface-secondary);
+}
+
+
+/* ============================================================
+   SELECTED HEADER
+============================================================ */
+
+.selected-prerequisites-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    background: var(--color-surface-tertiary);
+    border-bottom: 1px solid var(--color-border);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-text-muted);
+}
+
+.selected-prerequisites-header span:last-child {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: #082b54;
+    font-size: 10px;
+}
+
+
+/* ============================================================
+   SELECTED EMPTY
+============================================================ */
+
+.selected-prerequisites-empty {
+    padding: 14px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--color-text-subtle);
+}
+
+
+/* ============================================================
+   SELECTED LIST
+============================================================ */
+
+.selected-prerequisite-list {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ============================================================
+   SELECTED ITEM
+============================================================ */
+
+.selected-prerequisite-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.selected-prerequisite-item:last-child {
+    border-bottom: none;
+}
+
+.selected-prerequisite-item > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.selected-prerequisite-item strong {
+    font-size: 13px;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.selected-prerequisite-item span {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   REMOVE BUTTON
+============================================================ */
+
+.prerequisite-remove-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 31px;
+    height: 31px;
+    border: none;
+    border-radius: 6px;
+    background: var(--color-danger-background);
+    color: var(--color-danger);
+    cursor: pointer;
+}
+
+.prerequisite-remove-button:hover {
+    filter: brightness(0.95);
+}
+
+.prerequisite-remove-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   PREREQUISITE HELP TEXT
+============================================================ */
+
+.course-prerequisite-group small {
+    display: block;
+    margin-top: 7px;
+    color: var(--color-text-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   FORM ERROR
+============================================================ */
+
+.form-error {
+    margin-top: 17px;
+    padding: 11px 13px;
+    border: 1px solid var(--color-danger);
+    border-radius: 6px;
+    background: var(--color-danger-background);
+    color: var(--color-danger);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   MODAL FOOTER
+============================================================ */
+
+.modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 15px 22px;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface-secondary);
+    flex-shrink: 0;
+}
+
+
+/* ============================================================
+   FOOTER BUTTONS
+============================================================ */
+
+.modal-cancel,
+.modal-submit {
+    min-height: 38px;
+    padding: 0 17px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.modal-cancel {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+}
+
+.modal-cancel:hover {
+    background: var(--color-surface-hover);
+}
+
+.modal-submit {
+    border: 1px solid var(--color-primary);
+    background: var(--color-primary);
+    color: #082b54;
+}
+
+.modal-submit:hover {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+.modal-submit:disabled,
+.modal-cancel:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   FOCUS STATES
+============================================================ */
+
+.course-management-page button:focus-visible,
+.course-modal button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+
+/* ============================================================
+   RESPONSIVE — TABLET
+============================================================ */
+
+@media (max-width: 1000px) {
+    .course-management-page {
+        padding: 26px 22px;
+    }
+
+    .course-page-header {
+        align-items: flex-start;
+    }
+
+    .course-header-actions {
+        justify-content: flex-end;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE — SMALL TABLET
+============================================================ */
+
+@media (max-width: 800px) {
+    .course-management-page {
+        padding: 22px 18px;
+    }
+
+    .course-page-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .course-header-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .course-header-actions button {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .course-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .course-prerequisite-group {
+        grid-column: auto;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE — MOBILE
+============================================================ */
+
+@media (max-width: 700px) {
+    .course-management-page {
+        padding: 20px 15px 30px;
+    }
+
+    .course-page-header h1 {
+        font-size: 22px;
+    }
+
+    .course-page-header p {
+        font-size: 13px;
+    }
+
+    .course-header-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .course-header-actions button {
+        width: 100%;
+        flex: none;
+    }
+
+    .course-search-card {
+        gap: 9px;
+        padding: 12px;
+    }
+
+    .course-search-card span {
+        font-size: 11px;
+    }
+
+    .course-search-card input {
+        font-size: 13px;
+    }
+
+    .course-view-toggle button {
+        padding: 10px 13px;
+        font-size: 12px;
+    }
+
+    .course-table {
+        min-width: 800px;
+    }
+
+    .course-table th,
+    .course-table td {
+        padding: 12px;
+    }
+
+    .course-table-footer {
+        padding: 12px;
+    }
+
+    .modal-overlay {
+        align-items: center;
+        padding: 12px;
+    }
+
+    .course-modal {
+        width: 100%;
+        max-width: 100%;
+        max-height: 94vh;
+        max-height: 94dvh;
+        border-radius: var(--radius-medium);
+    }
+
+    .course-modal-body {
+        padding: 18px;
+    }
+
+    .modal-header {
+        padding: 16px 18px;
+    }
+
+    .modal-header h2 {
+        font-size: 17px;
+    }
+
+    .modal-footer {
+        padding: 13px 18px;
+    }
+
+    .prerequisite-result {
+        align-items: flex-start;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE — SMALL MOBILE
+============================================================ */
+
+@media (max-width: 480px) {
+    .course-management-page {
+        padding: 17px 12px 25px;
+    }
+
+    .course-page-header h1 {
+        font-size: 20px;
+    }
+
+    .course-search-card {
+        flex-wrap: wrap;
+    }
+
+    .course-search-card input {
+        flex-basis: 100%;
+        width: 100%;
+    }
+
+    .course-table {
+        min-width: 760px;
+    }
+
+    .course-empty {
+        padding: 35px 15px !important;
+    }
+
+    .course-modal-body {
+        padding: 15px;
+    }
+
+    .modal-header {
+        padding: 14px 15px;
+    }
+
+    .modal-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        padding: 12px 15px;
+    }
+
+    .modal-cancel,
+    .modal-submit {
+        width: 100%;
+    }
+
+    .prerequisite-result {
+        gap: 9px;
+        padding: 10px;
+    }
+
+    .prerequisite-add-button {
+        padding: 7px 9px;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE — VERY SMALL MOBILE
+============================================================ */
+
+@media (max-width: 360px) {
+    .course-management-page {
+        padding: 15px 9px 22px;
+    }
+
+    .course-page-header h1 {
+        font-size: 19px;
+    }
+
+    .course-search-card {
+        gap: 7px;
+        padding: 10px;
+    }
+
+    .course-view-toggle button {
+        padding: 9px 10px;
+        font-size: 11px;
+    }
+
+    .course-modal {
+        max-height: 96vh;
+        max-height: 96dvh;
+    }
+
+    .course-modal-body {
+        padding: 12px;
+    }
+
+    .prerequisite-result {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .prerequisite-add-button {
+        width: 100%;
+    }
+}

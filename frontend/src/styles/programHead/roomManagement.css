@@ -1,0 +1,986 @@
+
+/* ============================================================
+   PROGRAM HEAD ROOM PAGE
+============================================================ */
+
+.program-head-room-page {
+    width: 100%;
+    max-width: 1400px;
+    min-width: 0;
+    min-height: 100%;
+    margin: 0 auto;
+    padding: 34px 48px 50px;
+
+    box-sizing: border-box;
+
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family);
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.program-head-room-page *,
+.program-head-room-page *::before,
+.program-head-room-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.program-head-room-header {
+    margin-bottom: 30px;
+}
+
+.program-head-room-header h1 {
+    margin: 0 0 9px;
+
+    color: var(--color-text-heading);
+
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.25;
+}
+
+.program-head-room-header p {
+    max-width: 720px;
+    margin: 0;
+
+    color: var(--color-text-secondary);
+
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+
+/* ============================================================
+   FILTERS
+============================================================ */
+
+
+.program-head-room-filters {
+    display: grid;
+    grid-template-columns:
+        minmax(220px, 2fr)
+        repeat(3, minmax(140px, 1fr))
+        auto;
+
+    align-items: end;
+    gap: 14px;
+
+    width: 100%;
+    margin-bottom: 36px;
+    padding: 20px;
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-card);
+}
+
+.program-head-room-search {
+    display: flex;
+    align-items: center;
+    align-self: end;
+    gap: 9px;
+
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 0 12px;
+
+    color: var(--color-text-muted);
+    background: var(--color-input-background);
+
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--radius-small);
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.program-head-room-search:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px color-mix(
+        in srgb,
+        var(--color-primary) 20%,
+        transparent
+    );
+}
+
+.program-head-room-search svg {
+    flex-shrink: 0;
+}
+
+.program-head-room-search input {
+    width: 100%;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: var(--color-text);
+
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.program-head-room-search input::placeholder {
+    color: var(--color-placeholder);
+}
+
+.program-head-room-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    min-width: 0;
+}
+
+.program-head-room-filter label {
+    color: var(--color-text-muted);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.program-head-room-filter select {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 0 12px;
+
+    color: var(--color-text);
+    background: var(--color-input-background);
+
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--radius-small);
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.program-head-room-filter select:hover {
+    border-color: var(--color-border-strong);
+}
+
+.program-head-room-filter select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px color-mix(
+        in srgb,
+        var(--color-primary) 20%,
+        transparent
+    );
+}
+
+.program-head-room-filter select option {
+    color: var(--color-text);
+    background: var(--color-surface);
+}
+
+
+/* ============================================================
+   ERROR / LOADING
+============================================================ */
+
+.program-head-room-error {
+    margin-bottom: 25px;
+    padding: 13px 15px;
+
+    color: var(--color-danger);
+    background: var(--color-danger-background);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.program-head-room-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 280px;
+    padding: 50px 20px;
+
+    color: var(--color-text-muted);
+
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* ============================================================
+   ROOM CARDS GRID
+============================================================ */
+
+.program-head-room-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+    margin-bottom: 52px;
+}
+
+.program-head-room-card {
+    min-width: 0;
+    overflow: hidden;
+
+    background: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+
+    box-shadow: var(--shadow-card);
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.program-head-room-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-border-strong);
+}
+
+
+/* ============================================================
+   ROOM CARD IMAGE
+============================================================ */
+
+.program-head-room-image {
+    position: relative;
+
+    height: 188px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: var(--color-surface-tertiary);
+}
+
+.program-head-room-image img {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.program-head-room-image::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: linear-gradient(
+        to top,
+        rgba(3, 24, 47, 0.55),
+        transparent 65%
+    );
+
+    pointer-events: none;
+}
+
+
+/* ============================================================
+   ROOM STATUS BADGES
+============================================================ */
+
+.program-head-room-status {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 2;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    max-width: calc(100% - 30px);
+    padding: 7px 12px;
+
+    color: var(--color-success);
+    background: var(--color-success-background);
+
+    border-radius: 18px;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.program-head-room-status span {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: var(--color-success);
+}
+
+.program-head-room-status.occupied {
+    color: var(--color-danger);
+    background: var(--color-danger-background);
+}
+
+.program-head-room-status.occupied span {
+    background: var(--color-danger);
+}
+
+.program-head-room-status.maintenance {
+    color: var(--color-warning);
+    background: var(--color-warning-background);
+}
+
+.program-head-room-status.maintenance span {
+    background: var(--color-warning);
+}
+
+.program-head-room-status.reserved {
+    color: var(--color-navy);
+    background: var(--color-surface-tertiary);
+}
+
+.program-head-room-status.reserved span {
+    background: var(--color-navy);
+}
+
+
+/* ============================================================
+   ROOM LOCATION BADGE
+============================================================ */
+
+.program-head-room-location {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 2;
+
+    max-width: calc(100% - 28px);
+    padding: 8px 13px;
+
+    color: #ffffff;
+    background: #092b52;
+
+    border-radius: 15px;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   CARD CONTENT
+============================================================ */
+
+.program-head-room-card-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    min-height: 88px;
+    padding: 17px 20px;
+}
+
+.program-head-room-card-content > div:first-child {
+    min-width: 0;
+}
+
+.program-head-room-card-content h3 {
+    margin: 0 0 5px;
+
+    color: var(--color-text-heading);
+
+    font-size: 18px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.program-head-room-card-content p {
+    margin: 0 0 5px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   ROOM FACILITIES
+============================================================ */
+
+.program-head-room-facilities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    margin-top: 10px;
+}
+
+.program-head-room-facilities span {
+    padding: 5px 8px;
+
+    color: var(--color-navy);
+    background: color-mix(
+        in srgb,
+        var(--color-navy) 12%,
+        var(--color-surface)
+    );
+
+    border-radius: var(--radius-small);
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.program-head-room-facilities .no-facilities {
+    padding: 0;
+
+    color: var(--color-text-subtle);
+    background: transparent;
+
+    font-weight: 400;
+}
+
+
+/* ============================================================
+   ROOM CAPACITY
+============================================================ */
+
+.program-head-room-capacity {
+    flex-shrink: 0;
+    min-width: 55px;
+
+    text-align: right;
+}
+
+.program-head-room-capacity strong {
+    display: block;
+
+    color: var(--color-text-heading);
+
+    font-size: 20px;
+    line-height: 1.1;
+}
+
+.program-head-room-capacity span {
+    color: var(--color-text-muted);
+
+    font-size: 8px;
+    font-weight: 600;
+}
+
+
+/* ============================================================
+   ROOM LEDGER
+============================================================ */
+
+.program-head-room-ledger {
+    min-width: 0;
+    overflow: hidden;
+
+    background: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+
+    box-shadow: var(--shadow-card);
+}
+
+.program-head-room-ledger-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+
+    padding: 20px;
+}
+
+.program-head-room-ledger-header > div:first-child {
+    min-width: 0;
+}
+
+.program-head-room-ledger-header h2 {
+    margin: 0 0 5px;
+
+    color: var(--color-text-heading);
+
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.program-head-room-ledger-header p {
+    margin: 0;
+
+    color: var(--color-text-muted);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.program-head-room-ledger-count {
+    flex-shrink: 0;
+
+    color: var(--color-text-muted);
+
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   TABLE
+============================================================ */
+
+.program-head-room-table-wrapper {
+    width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.program-head-room-table {
+    width: 100%;
+    min-width: 700px;
+
+    border-collapse: collapse;
+}
+
+.program-head-room-table th {
+    padding: 13px 18px;
+
+    color: #ffffff;
+    background: #06284e;
+
+    text-align: left;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+
+    white-space: nowrap;
+}
+
+.program-head-room-table td {
+    padding: 15px 18px;
+
+    color: var(--color-text-secondary);
+
+    border-bottom: 1px solid var(--color-border-light);
+
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.program-head-room-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.program-head-room-table tbody tr:nth-child(even) {
+    background: var(--color-surface-secondary);
+}
+
+.program-head-room-table tbody tr:hover {
+    background: var(--color-surface-hover);
+}
+
+.program-head-room-table td strong {
+    color: var(--color-text-heading);
+}
+
+.program-head-room-location-cell,
+.program-head-room-capacity-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.program-head-room-location-cell svg,
+.program-head-room-capacity-cell svg {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+}
+
+
+/* ============================================================
+   TABLE STATUS
+============================================================ */
+
+.program-head-room-table-status {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 9px;
+
+    color: var(--color-success);
+    background: var(--color-success-background);
+
+    border-radius: 10px;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.program-head-room-table-status.occupied {
+    color: var(--color-danger);
+    background: var(--color-danger-background);
+}
+
+.program-head-room-table-status.maintenance {
+    color: var(--color-warning);
+    background: var(--color-warning-background);
+}
+
+.program-head-room-table-status.reserved {
+    color: var(--color-navy);
+    background: var(--color-surface-tertiary);
+}
+
+
+/* ============================================================
+   EMPTY STATE
+============================================================ */
+
+.program-head-room-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 220px;
+    padding: 40px 20px;
+
+    color: var(--color-text-muted);
+
+    text-align: center;
+}
+
+.program-head-room-empty svg {
+    margin-bottom: 10px;
+    color: var(--color-text-subtle);
+}
+
+.program-head-room-empty h3 {
+    margin: 0 0 5px;
+
+    color: var(--color-text-heading);
+
+    font-size: 17px;
+}
+
+.program-head-room-empty p {
+    max-width: 400px;
+    margin: 0;
+
+    color: var(--color-text-muted);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   ROOM VIEW TOGGLE
+   ============================================================ */
+
+.program-head-room-view-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 3px;
+    width: fit-content;
+    padding: 3px;
+
+    background: var(--color-surface-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+
+    flex-shrink: 0;
+}
+
+.program-head-room-view-toggle button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 34px;
+    padding: 0;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+
+    background: transparent;
+    color: var(--color-text-muted);
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.program-head-room-view-toggle button:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+}
+
+.program-head-room-view-toggle button.active {
+    background: var(--color-surface);
+    color: var(--color-text-heading);
+    border-color: var(--color-border);
+    box-shadow: var(--shadow-card);
+}
+
+.program-head-room-view-toggle button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+
+/* ============================================================
+   RESPONSIVE: LAPTOP
+============================================================ */
+
+@media (max-width: 1200px) {
+    .program-head-room-page {
+        padding: 30px 28px 42px;
+    }
+
+    .program-head-room-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .program-head-room-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE: TABLET
+============================================================ */
+
+@media (max-width: 800px) {
+    .program-head-room-page {
+        padding: 24px 20px 36px;
+    }
+
+    .program-head-room-header {
+        margin-bottom: 24px;
+    }
+
+    .program-head-room-header h1 {
+        font-size: 27px;
+    }
+
+    .program-head-room-filters {
+        gap: 14px;
+        padding: 16px;
+        margin-bottom: 28px;
+    }
+
+    .program-head-room-card-grid {
+        gap: 16px;
+        margin-bottom: 36px;
+    }
+
+    .program-head-room-image {
+        height: 175px;
+    }
+
+    .program-head-room-card-content {
+        padding: 15px;
+    }
+
+    .program-head-room-ledger-header {
+        align-items: flex-start;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE: MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+    .program-head-room-page {
+        padding: 20px 14px 30px;
+    }
+
+    .program-head-room-header h1 {
+        font-size: 24px;
+    }
+
+    .program-head-room-header p {
+        font-size: 13px;
+    }
+
+    .program-head-room-filters {
+        grid-template-columns: 1fr;
+        gap: 14px;
+
+        padding: 15px;
+        margin-bottom: 24px;
+    }
+
+    .program-head-room-search {
+        align-self: auto;
+    }
+
+    .program-head-room-card-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-bottom: 30px;
+    }
+
+    .program-head-room-image {
+        height: 200px;
+    }
+
+    .program-head-room-card-content {
+        padding: 16px;
+    }
+
+    .program-head-room-card-content h3 {
+        font-size: 17px;
+    }
+
+    .program-head-room-ledger-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+
+        padding: 16px;
+    }
+
+    .program-head-room-ledger-header h2 {
+        font-size: 18px;
+    }
+
+    .program-head-room-ledger-count {
+        white-space: normal;
+    }
+
+    .program-head-room-table {
+        min-width: 700px;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE: SMALL MOBILE
+============================================================ */
+
+@media (max-width: 380px) {
+    .program-head-room-page {
+        padding: 16px 10px 24px;
+    }
+
+    .program-head-room-header h1 {
+        font-size: 22px;
+    }
+
+    .program-head-room-card-content {
+        gap: 10px;
+        padding: 13px;
+    }
+
+    .program-head-room-card-content h3 {
+        font-size: 16px;
+    }
+
+    .program-head-room-capacity {
+        min-width: 45px;
+    }
+
+    .program-head-room-capacity strong {
+        font-size: 18px;
+    }
+
+    .program-head-room-status {
+        top: 10px;
+        left: 10px;
+        padding: 6px 9px;
+    }
+
+    .program-head-room-location {
+        right: 10px;
+        bottom: 10px;
+    }
+}
+
+
+/* ============================================================
+   PRINT
+============================================================ */
+
+@media print {
+    .program-head-room-page {
+        max-width: none;
+        padding: 0;
+
+        color: #07152f;
+        background: #ffffff;
+    }
+
+    .program-head-room-filters {
+        display: none;
+    }
+
+    .program-head-room-card,
+    .program-head-room-ledger {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .program-head-room-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .program-head-room-table-wrapper {
+        overflow: visible;
+    }
+
+    .program-head-room-table {
+        min-width: 0;
+    }
+}

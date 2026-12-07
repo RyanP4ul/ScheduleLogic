@@ -1,0 +1,155 @@
+
+/* ============================================================
+   LIGHT THEME (DEFAULT)
+============================================================ */
+
+:root {
+    /* Brand */
+    --color-primary: #ffc800;
+    --color-primary-hover: #eab800;
+
+    --color-navy: #082b54;
+    --color-navy-dark: #06294f;
+
+    /* Text */
+    --color-text: #07152f;
+    --color-text-heading: #06264b;
+    --color-text-secondary: #34383e;
+    --color-text-muted: #697386;
+    --color-text-subtle: #89919b;
+
+    /* Backgrounds */
+    --color-background: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface-secondary: #f8fafc;
+    --color-surface-tertiary: #f3f5f8;
+    --color-surface-hover: #eef2f6;
+
+    /* Borders */
+    --color-border: #d3d9e1;
+    --color-border-light: #dce3eb;
+    --color-border-strong: #bdc8d4;
+
+    /* Status */
+    --color-success: #21743c;
+    --color-success-background: #edf9f1;
+
+    --color-danger: #bd2929;
+    --color-danger-background: #fff5f5;
+
+    --color-warning: #d39f00;
+    --color-warning-background: #fff9e9;
+
+    /* Inputs */
+    --color-input-background: #ffffff;
+    --color-input-border: #d0d6df;
+    --color-placeholder: #9aa1aa;
+
+    /* Calendar */
+    --color-calendar-background: #f3f6fa;
+    --color-calendar-border: #dce3eb;
+
+    /* Shadows and overlays */
+    --color-overlay: rgba(0, 0, 0, 0.55);
+
+    --shadow-modal:
+        0 20px 50px rgba(0, 0, 0, 0.25);
+
+    --shadow-card:
+        0 4px 14px rgba(6, 38, 75, 0.04);
+
+    /* Radius */
+    --radius-small: 6px;
+    --radius-medium: 10px;
+    --radius-large: 14px;
+
+    /* Typography */
+    --font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+
+/* ============================================================
+   DARK THEME
+============================================================ */
+
+[data-theme="dark"] {
+    /* Brand */
+    --color-primary: #ffc800;
+    --color-primary-hover: #eab800;
+
+    --color-navy: #d5e5f7;
+    --color-navy-dark: #a9c7e8;
+
+    /* Text */
+    --color-text: #f1f5f9;
+    --color-text-heading: #f1f5f9;
+    --color-text-secondary: #d5dce6;
+    --color-text-muted: #aab4c2;
+    --color-text-subtle: #8794a5;
+
+    /* Backgrounds */
+    --color-background: #101722;
+    --color-surface: #182231;
+    --color-surface-secondary: #202b3a;
+    --color-surface-tertiary: #263344;
+    --color-surface-hover: #2c3a4d;
+
+    /* Borders */
+    --color-border: #354254;
+    --color-border-light: #2e3b4d;
+    --color-border-strong: #526176;
+
+    /* Status */
+    --color-success: #58d68d;
+    --color-success-background: #153c2a;
+
+    --color-danger: #ff8179;
+    --color-danger-background: #482321;
+
+    --color-warning: #f4cd55;
+    --color-warning-background: #443819;
+
+    /* Inputs */
+    --color-input-background: #202b3a;
+    --color-input-border: #455368;
+    --color-placeholder: #8491a2;
+
+    /* Calendar */
+    --color-calendar-background: #202b3a;
+    --color-calendar-border: #354254;
+
+    /* Shadows and overlays */
+    --color-overlay: rgba(0, 0, 0, 0.7);
+
+    --shadow-modal:
+        0 20px 50px rgba(0, 0, 0, 0.45);
+
+    --shadow-card:
+        0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ============================================================
+   GLOBAL STYLES
+============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-family);
+    background: var(--color-background);
+    color: var(--color-text);
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
