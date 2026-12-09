@@ -31,6 +31,35 @@ const DAY_LABELS = {
     SATURDAY: "SATURDAY"
 };
 
+const SEMESTER_OPTIONS = [
+    { value: "FIRST", label: "1st Semester" },
+    { value: "SECOND", label: "2nd Semester" },
+    { value: "SUMMER", label: "Summer" }
+];
+
+const formatSemesterLabel = (semester) => {
+    if (semester === "FIRST") return "1st Semester";
+    if (semester === "SECOND") return "2nd Semester";
+    if (semester === "SUMMER") return "Summer";
+    return semester || "";
+};
+
+const getScheduleSemester = (schedule) => {
+    return (
+        schedule?.academicPeriod?.semester ||
+        schedule?.semester ||
+        ""
+    );
+};
+
+const getScheduleSchoolYear = (schedule, section) => {
+    return (
+        schedule?.academicPeriod?.schoolYear ||
+        section?.curriculum?.schoolYear ||
+        ""
+    );
+};
+
 const CALENDAR_START_MINUTES = 7 * 60;
 const CALENDAR_END_MINUTES = 21 * 60;
 
@@ -146,6 +175,11 @@ function ScheduleManagement() {
     ] = useState([]);
 
     const [
+        academicPeriods,
+        setAcademicPeriods
+    ] = useState([]);
+
+    const [
         currentUser,
         setCurrentUser
     ] = useState(null);
@@ -179,6 +213,11 @@ function ScheduleManagement() {
         setSelectedAcademicYear
     ] = useState("");
 
+    const [
+        selectedSemester,
+        setSelectedSemester
+    ] = useState("");
+
     /* ==========================================================
        LOAD DATA
     ========================================================== */
@@ -199,10 +238,12 @@ function ScheduleManagement() {
 
             const [
                 userResponse,
-                schedulesResponse
+                schedulesResponse,
+                periodsResponse
             ] = await Promise.all([
                 api("/auth/me"),
-                api("/schedules")
+                api("/schedules"),
+                api("/academic-periods").catch(() => [])
             ]);
 
 
@@ -235,6 +276,12 @@ function ScheduleManagement() {
             setSchedules(
                 Array.isArray(scheduleData)
                     ? scheduleData
+                    : []
+            );
+
+            setAcademicPeriods(
+                Array.isArray(periodsResponse)
+                    ? periodsResponse.filter((period) => period.status === "ACTIVE")
                     : []
             );
 
@@ -337,13 +384,20 @@ function ScheduleManagement() {
         const years =
             new Set();
 
+        academicPeriods.forEach((period) => {
+            if (period.schoolYear) {
+                years.add(period.schoolYear);
+            }
+        });
+
         programSchedules.forEach(
             (schedule) => {
 
                 const schoolYear =
-                    schedule.section
-                        ?.curriculum
-                        ?.schoolYear;
+                    getScheduleSchoolYear(
+                        schedule,
+                        schedule.section
+                    );
 
                 if (schoolYear) {
 
@@ -359,7 +413,8 @@ function ScheduleManagement() {
         return Array.from(years).sort();
 
     }, [
-        programSchedules
+        programSchedules,
+        academicPeriods
     ]);
 
 
@@ -382,11 +437,23 @@ function ScheduleManagement() {
                     return;
                 }
 
+                const scheduleSemester =
+                    getScheduleSemester(schedule);
+
+                if (
+                    selectedSemester &&
+                    scheduleSemester !==
+                    selectedSemester
+                ) {
+                    return;
+                }
+
 
                 const schoolYear =
-                    section
-                        ?.curriculum
-                        ?.schoolYear;
+                    getScheduleSchoolYear(
+                        schedule,
+                        section
+                    );
 
 
                 if (
@@ -422,7 +489,8 @@ function ScheduleManagement() {
 
     }, [
         programSchedules,
-        selectedAcademicYear
+        selectedAcademicYear,
+        selectedSemester
     ]);
 
 
@@ -443,6 +511,17 @@ function ScheduleManagement() {
                         return false;
                     }
 
+                    const scheduleSemester =
+                        getScheduleSemester(schedule);
+
+                    if (
+                        selectedSemester &&
+                        scheduleSemester !==
+                        selectedSemester
+                    ) {
+                        return false;
+                    }
+
 
                     if (
                         selectedSection &&
@@ -454,9 +533,10 @@ function ScheduleManagement() {
 
 
                     const schoolYear =
-                        section
-                            ?.curriculum
-                            ?.schoolYear;
+                        getScheduleSchoolYear(
+                            schedule,
+                            section
+                        );
 
 
                     if (
@@ -476,7 +556,8 @@ function ScheduleManagement() {
         }, [
             programSchedules,
             selectedSection,
-            selectedAcademicYear
+            selectedAcademicYear,
+            selectedSemester
         ]);
 
     const sortedSchedules = useMemo(() => {
@@ -546,10 +627,19 @@ function ScheduleManagement() {
 
     const displayAcademicYear =
         selectedAcademicYear ||
+        filteredSchedules[0]?.academicPeriod?.schoolYear ||
         selectedSectionData
             ?.curriculum
             ?.schoolYear ||
+        academicPeriods[0]?.schoolYear ||
         "2025-2026";
+
+    const displaySemester =
+        formatSemesterLabel(
+            selectedSemester ||
+            getScheduleSemester(filteredSchedules[0]) ||
+            (academicPeriods.length === 1 ? academicPeriods[0].semester : "")
+        ) || "All Semesters";
 
 
     /* ==========================================================
@@ -560,6 +650,17 @@ function ScheduleManagement() {
         (event) => {
 
             setSelectedAcademicYear(
+                event.target.value
+            );
+
+            setSelectedSection("");
+
+        };
+
+    const handleSemesterChange =
+        (event) => {
+
+            setSelectedSemester(
                 event.target.value
             );
 
@@ -615,6 +716,7 @@ function ScheduleManagement() {
                 "—";
 
             const semesterValue =
+                selectedSemester ||
                 filteredSchedules[0]?.academicPeriod?.semester ||
                 filteredSchedules[0]?.semester ||
                 null;
@@ -1373,7 +1475,7 @@ function ScheduleManagement() {
                         <span>
                             A.Y.{" "}
                             {displayAcademicYear}
-                            , 1st Semester
+                            , {displaySemester}
                         </span>
 
                     </div>
@@ -1453,11 +1555,13 @@ function ScheduleManagement() {
 
                     {/* ACADEMIC YEAR */}
 
-                    <label>
+                    <label htmlFor="ph-schedule-academic-year">
 
                         Academic Year
 
                         <select
+                            id="ph-schedule-academic-year"
+                            name="academicYear"
                             value={
                                 selectedAcademicYear
                             }
@@ -1478,6 +1582,45 @@ function ScheduleManagement() {
                                         value={year}
                                     >
                                         {year}
+                                    </option>
+
+                                )
+                            )}
+
+                        </select>
+
+                    </label>
+
+
+                    {/* SEMESTER */}
+
+                    <label htmlFor="ph-schedule-semester">
+
+                        Semester
+
+                        <select
+                            id="ph-schedule-semester"
+                            name="semester"
+                            value={
+                                selectedSemester
+                            }
+                            onChange={
+                                handleSemesterChange
+                            }
+                        >
+
+                            <option value="">
+                                All Semesters
+                            </option>
+
+                            {SEMESTER_OPTIONS.map(
+                                (option) => (
+
+                                    <option
+                                        key={option.value}
+                                        value={option.value}
+                                    >
+                                        {option.label}
                                     </option>
 
                                 )

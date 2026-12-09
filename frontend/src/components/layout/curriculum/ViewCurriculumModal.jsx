@@ -101,6 +101,10 @@ function ViewCurriculumModal({
             return "General Education";
         }
 
+        if (category === "ELECTIVE") {
+            return "Elective";
+        }
+
         if (category === "OTHER") {
             return "Other";
         }
@@ -518,20 +522,20 @@ function ViewCurriculumModal({
                                                             >
 
                                                                 <td>
-                                                                    Year{" "}
-                                                                    {
-                                                                        item.yearLevel ??
-                                                                        "—"
-                                                                    }
+                                                                    {item.yearLevel != null
+                                                                        ? `Year ${item.yearLevel}`
+                                                                        : item.track
+                                                                            ? `Track: ${item.track}`
+                                                                            : "Elective"}
                                                                 </td>
 
 
                                                                 <td>
-                                                                    {
-                                                                        formatSemester(
-                                                                            item.semester
-                                                                        )
-                                                                    }
+                                                                    {item.semester
+                                                                        ? formatSemester(item.semester)
+                                                                        : item.isTrackElective
+                                                                            ? "Track Elective"
+                                                                            : "—"}
                                                                 </td>
 
 

@@ -40,8 +40,17 @@ const api = async (endpoint, options = {}) => {
     if (!response.ok) {
         const validationErrors = Array.isArray(data.errors)
             ? data.errors
-                .map(error => `${error.field}: ${error.message}`)
-                .join(", ")
+                .map(error => {
+                    if (error?.row !== undefined && Array.isArray(error?.issues)) {
+                        const codeLabel = error.code ? ` (${error.code})` : "";
+                        return `Row ${error.row}${codeLabel}: ${error.issues.join("; ")}`;
+                    }
+                    if (error?.field && error?.message) {
+                        return `${error.field}: ${error.message}`;
+                    }
+                    return error?.message || String(error);
+                })
+                .join(" | ")
             : data.errors?.fieldErrors
                 ? Object.entries(data.errors.fieldErrors)
                     .map(([field, messages]) =>

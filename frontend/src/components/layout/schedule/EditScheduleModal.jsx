@@ -167,6 +167,29 @@ const formatDay = (day) => {
     );
 };
 
+const getSectionAcademicPeriodId = (section) => {
+    return Number(
+        section?.curriculum?.academicPeriod?.id ??
+        section?.academicPeriodId ??
+        section?.curriculum?.academicPeriodId
+    );
+};
+
+const getSectionSemester = (section) => {
+    return (
+        section?.curriculum?.academicPeriod?.semester ??
+        section?.academicPeriod?.semester ??
+        ""
+    );
+};
+
+const formatSemester = (semester) => {
+    if (semester === "FIRST") return "1st Semester";
+    if (semester === "SECOND") return "2nd Semester";
+    if (semester === "SUMMER") return "Summer";
+    return semester || "";
+};
+
 // ============================================================
 // COMPONENT
 // ============================================================
@@ -435,30 +458,158 @@ function EditScheduleModal({
     };
 
     // ========================================================
-    // SELECTED PROGRAM
+    // SELECTED PROGRAM / SEMESTER CONTEXT
     // ========================================================
 
     const selectedProgramId = Number(formData.programId);
+
+    const selectedSections = sections.filter((section) =>
+        formData.sectionIds.includes(Number(section.id))
+    );
+
+    const primarySelectedSection =
+        selectedSections[0] ||
+        sections.find(
+            (section) =>
+                Number(section.id) === Number(formData.sectionId)
+        ) ||
+        null;
+
+    const scheduleAcademicPeriodId =
+        getSectionAcademicPeriodId(primarySelectedSection) ||
+        Number(
+            schedule.academicPeriodId ??
+            schedule.academicPeriod?.id
+        ) ||
+        null;
+
+    const scheduleSemester =
+        getSectionSemester(primarySelectedSection) ||
+        schedule.academicPeriod?.semester ||
+        schedule.semester ||
+        "";
+
+    const activePeriodSchedules = schedules.filter((item) => {
+        if (scheduleAcademicPeriodId) {
+            return (
+                Number(item.academicPeriodId) ===
+                scheduleAcademicPeriodId
+            );
+        }
+
+        if (scheduleSemester) {
+            return (
+                (item.academicPeriod?.semester || item.semester) ===
+                scheduleSemester
+            );
+        }
+
+        return true;
+    });
 
     // ========================================================
     // FILTER SECTIONS
     // ========================================================
 
-    const filteredSections = sections;
+    const filteredSections = sections.filter((section) => {
+        if (formData.sectionIds.includes(Number(section.id))) {
+            return true;
+        }
+
+        if (section.status && section.status !== "ACTIVE") {
+            return false;
+        }
+
+        if (
+            scheduleAcademicPeriodId &&
+            getSectionAcademicPeriodId(section) !==
+            scheduleAcademicPeriodId
+        ) {
+            return false;
+        }
+
+        if (
+            !scheduleAcademicPeriodId &&
+            scheduleSemester &&
+            getSectionSemester(section) !== scheduleSemester
+        ) {
+            return false;
+        }
+
+        return true;
+    });
 
     // ========================================================
     // FILTER COURSES
     // ========================================================
 
-    const filteredCourses = formData.programId
-        ? courses.filter((course) =>
-            course.curriculumCourses?.some(
-                (item) =>
-                    Number(item.curriculum?.program?.id) ===
-                    selectedProgramId
-            )
-        )
-        : courses;
+    const filteredCourses = courses.filter((course) => {
+        const isCurrentCourse =
+            Number(course.id) === Number(formData.courseId);
+
+        if (
+            !isCurrentCourse &&
+            course.status &&
+            course.status !== "ACTIVE"
+        ) {
+            return false;
+        }
+
+        if (selectedSections.length > 0) {
+            const matchesSelectedSections = selectedSections.every(
+                (section) => {
+                    const sectionCurriculumId = Number(
+                        section.curriculum?.id ?? section.curriculumId
+                    );
+                    const targetSemester =
+                        getSectionSemester(section) || scheduleSemester;
+
+                    return course.curriculumCourses?.some((item) => {
+                        const courseCurriculumId = Number(
+                            item.curriculum?.id ?? item.curriculumId
+                        );
+
+                        const sameCurriculum =
+                            courseCurriculumId === sectionCurriculumId;
+
+                        const sameYearLevel =
+                            item.yearLevel == null ||
+                            Number(item.yearLevel) === Number(section.yearLevel);
+
+                        const sameSemester =
+                            !targetSemester ||
+                            item.semester === targetSemester;
+
+                        return (
+                            sameCurriculum &&
+                            sameYearLevel &&
+                            sameSemester
+                        );
+                    });
+                }
+            );
+
+            return isCurrentCourse || matchesSelectedSections;
+        }
+
+        if (formData.programId) {
+            const matchesProgramAndSemester =
+                course.curriculumCourses?.some((item) => {
+                    const sameProgram =
+                        Number(item.curriculum?.program?.id) ===
+                        selectedProgramId;
+                    const sameSemester =
+                        !scheduleSemester ||
+                        item.semester === scheduleSemester;
+
+                    return sameProgram && sameSemester;
+                });
+
+            return isCurrentCourse || matchesProgramAndSemester;
+        }
+
+        return true;
+    });
 
     // ========================================================
     // SELECTED FACULTY
@@ -489,7 +640,7 @@ function EditScheduleModal({
     const facultyFreeTimeSlots = selectedAvailability
         ? getFreeTimeSlots(
             selectedAvailability,
-            schedules,
+            activePeriodSchedules,
             formData.facultyId,
             formData.day,
             schedule.id
@@ -912,6 +1063,12 @@ function EditScheduleModal({
                                         ))}
 
                                     </select>
+
+                                    {scheduleSemester && (
+                                        <span className="availability-hint">
+                                            Filtered to {formatSemester(scheduleSemester)} subjects.
+                                        </span>
+                                    )}
 
                                 </div>
 

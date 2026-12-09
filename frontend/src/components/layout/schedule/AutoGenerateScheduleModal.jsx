@@ -24,7 +24,8 @@ function AutoGenerateScheduleModal({
     onClose,
     onConfirmed,
     programHeadMode = false,
-    assignedProgramId = null
+    assignedProgramId = null,
+    initialSemester = ""
 }) {
 
     // ============================================================
@@ -46,7 +47,7 @@ function AutoGenerateScheduleModal({
         useState("");
 
     const [semester, setSemester] =
-        useState("FIRST");
+        useState(initialSemester || "FIRST");
 
 
     // ============================================================

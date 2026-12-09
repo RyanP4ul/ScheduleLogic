@@ -36,6 +36,10 @@ const CATEGORIES = [
         label: "General Education"
     },
     {
+        value: "ELECTIVE",
+        label: "Elective"
+    },
+    {
         value: "OTHER",
         label: "Other"
     }

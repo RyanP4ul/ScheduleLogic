@@ -26,13 +26,49 @@ const curriculumAssignmentSchema = z.object({
     yearLevel: z.number()
         .int()
         .min(1, "Year level must be at least 1")
-        .max(6, "Year level cannot exceed 6"),
+        .max(6, "Year level cannot exceed 6")
+        .nullable()
+        .optional(),
 
     semester: z.enum([
         "FIRST",
         "SECOND",
         "SUMMER"
     ])
+        .nullable()
+        .optional(),
+
+    track: z.string()
+        .trim()
+        .max(100, "Track name is too long")
+        .nullable()
+        .optional(),
+
+    isTrackElective: z.boolean()
+        .optional(),
+
+    isElectiveSlot: z.boolean()
+        .optional()
+
+}).superRefine((assignment, ctx) => {
+
+    const hasYear = assignment.yearLevel !== null && assignment.yearLevel !== undefined;
+    const hasSemester = assignment.semester !== null && assignment.semester !== undefined;
+    const hasTrack = Boolean(assignment.track && assignment.track.trim());
+
+    if (hasYear !== hasSemester) {
+        ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Year level and semester must both be provided or both omitted"
+        });
+    }
+
+    if (!hasYear && !hasSemester && !hasTrack) {
+        ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Either year level & semester or an elective track is required"
+        });
+    }
 
 });
 
@@ -79,6 +115,7 @@ const createCourseSchema = z.object({
 
         "MAJOR",
         "GE",
+        "ELECTIVE",
         "OTHER"
 
     ]).default("MAJOR"),
@@ -161,6 +198,7 @@ const updateCourseSchema = z.object({
 
         "MAJOR",
         "GE",
+        "ELECTIVE",
         "OTHER"
 
     ]).optional(),

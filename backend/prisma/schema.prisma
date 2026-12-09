@@ -84,6 +84,8 @@ enum CourseCategory {
 
   GE
 
+  ELECTIVE
+
   OTHER
 }
 
@@ -295,8 +297,9 @@ model Curriculum {
   academicPeriodId Int?
   academicPeriod   AcademicPeriod? @relation(fields: [academicPeriodId], references: [id])
 
-  curriculumCourses CurriculumCourse[]
-  sections          Section[]
+  curriculumCourses    CurriculumCourse[]
+  electiveRequirements CurriculumElectiveRequirement[]
+  sections             Section[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -339,15 +342,75 @@ model CurriculumCourse {
 
   course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
 
-  yearLevel Int
+  yearLevel Int?
 
-  semester Semester
+  semester Semester?
+
+  track String?
+
+  isTrackElective Boolean @default(false)
+
+  isElectiveSlot Boolean @default(false)
 
   createdAt DateTime @default(now())
 
   updatedAt DateTime @updatedAt
 
   @@unique([curriculumId, courseId])
+}
+
+model CurriculumElectiveRequirement {
+  id Int @id @default(autoincrement())
+
+  curriculumId Int
+
+  curriculum Curriculum @relation(fields: [curriculumId], references: [id], onDelete: Cascade)
+
+  slotCourseId Int?
+
+  slotCourse Course? @relation("ElectiveSlotCourse", fields: [slotCourseId], references: [id], onDelete: SetNull)
+
+  code String
+
+  name String
+
+  yearLevel Int
+
+  semester Semester
+
+  track String?
+
+  units Int @default(3)
+
+  lectureHours Int @default(0)
+
+  laboratoryHours Int @default(0)
+
+  eligibleCourses CurriculumElectiveOption[]
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  @@unique([curriculumId, code])
+}
+
+model CurriculumElectiveOption {
+  id Int @id @default(autoincrement())
+
+  requirementId Int
+
+  requirement CurriculumElectiveRequirement @relation(fields: [requirementId], references: [id], onDelete: Cascade)
+
+  courseId Int
+
+  course Course @relation("ElectiveOptionCourse", fields: [courseId], references: [id], onDelete: Cascade)
+
+  track String?
+
+  createdAt DateTime @default(now())
+
+  @@unique([requirementId, courseId])
 }
 
 model Course {
@@ -370,6 +433,10 @@ model Course {
   status CourseStatus @default(ACTIVE)
 
   curriculumCourses CurriculumCourse[]
+
+  electiveSlotRequirements CurriculumElectiveRequirement[] @relation("ElectiveSlotCourse")
+
+  electiveRequirementOptions CurriculumElectiveOption[] @relation("ElectiveOptionCourse")
 
   prerequisites Course[] @relation("CoursePrerequisites")
 

@@ -32,6 +32,10 @@ const CATEGORIES = [
         label: "General Education"
     },
     {
+        value: "ELECTIVE",
+        label: "Elective"
+    },
+    {
         value: "OTHER",
         label: "Other"
     }
@@ -134,8 +138,11 @@ function EditCourseModal({
                 course.curriculumCourses || []
             ).map(item => ({
                 curriculumId: item.curriculumId,
-                yearLevel: String(item.yearLevel),
-                semester: item.semester
+                yearLevel: item.yearLevel != null ? String(item.yearLevel) : "",
+                semester: item.semester || "",
+                track: item.track || "",
+                isTrackElective: Boolean(item.isTrackElective),
+                isElectiveSlot: Boolean(item.isElectiveSlot)
             })),
 
             category: course.category || "MAJOR",
@@ -569,8 +576,11 @@ function EditCourseModal({
                             curriculumAssignments: formData.curriculumAssignments.map(
                                 assignment => ({
                                     curriculumId: Number(assignment.curriculumId),
-                                    yearLevel: Number(assignment.yearLevel),
-                                    semester: assignment.semester
+                                    yearLevel: assignment.yearLevel ? Number(assignment.yearLevel) : null,
+                                    semester: assignment.semester || null,
+                                    track: assignment.track ? assignment.track.trim().toUpperCase() : null,
+                                    isTrackElective: Boolean(assignment.isTrackElective || assignment.track),
+                                    isElectiveSlot: Boolean(assignment.isElectiveSlot)
                                 })
                             ),
 

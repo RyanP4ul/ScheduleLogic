@@ -571,18 +571,25 @@ function Curriculum() {
                                         "GE"
                                         ? "General Education"
                                         : course.category ===
-                                            "OTHER"
-                                            ? "Other"
-                                            : course.category ||
-                                            "—";
+                                            "ELECTIVE"
+                                            ? "Elective"
+                                            : course.category ===
+                                                "OTHER"
+                                                ? "Other"
+                                                : course.category ||
+                                                "—";
 
                             return [
-                                `Year ${item.yearLevel ??
-                                "—"
-                                }`,
-                                formatSemesterLabel(
-                                    item.semester
-                                ),
+                                item.yearLevel != null
+                                    ? `Year ${item.yearLevel}`
+                                    : item.track
+                                        ? `Track: ${item.track}`
+                                        : "Elective",
+                                item.semester
+                                    ? formatSemesterLabel(item.semester)
+                                    : item.isTrackElective
+                                        ? "Track Elective"
+                                        : "—",
                                 course.code || "—",
                                 course.name || "—",
                                 category,

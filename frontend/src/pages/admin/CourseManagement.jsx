@@ -26,16 +26,16 @@ import EditCourseModal
 import ViewCourseModal
     from "../../components/layout/course/ViewCourseModal";
 
+import ImportCoursesModal
+    from "../../components/layout/course/ImportCoursesModal";
+
 import {
     getCourses,
     archiveCourse,
     restoreCourse,
+    validateBulkImportCourses,
     bulkImportCourses
 } from "../../services/courseService";
-
-import {
-    getCurriculums
-} from "../../services/curriculumService";
 
 import usePageTracking from "../../hooks/usePageTracking";
 
@@ -82,8 +82,13 @@ function CoursesManagement() {
     const csvInputRef = useRef(null);
 
     const [csvCourses, setCsvCourses] = useState([]);
-
-    const [curriculums, setCurriculums] = useState([]);
+    const [originalCsvCourses, setOriginalCsvCourses] = useState([]);
+    const [csvFileName, setCsvFileName] = useState("");
+    const [showImportModal, setShowImportModal] = useState(false);
+    const [importModalError, setImportModalError] = useState("");
+    const [importValidation, setImportValidation] = useState(null);
+    const [isValidatingImport, setIsValidatingImport] = useState(false);
+    const validationRequestRef = useRef(0);
 
     const [isImporting, setIsImporting] = useState(false);
     const [success, setSuccess] = useState("");
@@ -111,11 +116,6 @@ function CoursesManagement() {
                 await getCourses();
 
             setCourses(data);
-
-            const curriculumData =
-                await getCurriculums();
-
-            setCurriculums(curriculumData);
 
         } catch (error) {
 
@@ -244,308 +244,47 @@ function CoursesManagement() {
                 return;
             }
 
-            const existingCourseCodes = courses.map(
-                (course) => course.code.trim().toUpperCase()
-            );
-
-            const csvCourseCodes = result.data.map(
-                (course) => course.code?.trim().toUpperCase()
-            );
-
-            const existingCourseCodeSet = new Set(
-                existingCourseCodes
-            );
-
-            const csvCourseCodeCounts = csvCourseCodes.reduce(
-                (counts, code) => {
-
-                    if (code) {
-                        counts[code] = (counts[code] || 0) + 1;
-                    }
-
-                    return counts;
-
-                },
-                {}
-            );
-
-            const invalidRows = result.data
-                .map((course, index) => {
-
-                    const courseCode =
-                        course.code?.trim().toUpperCase();
-
-                    const duplicateCourseCode =
-                        Boolean(courseCode) &&
-                        (
-                            existingCourseCodeSet.has(courseCode) ||
-                            csvCourseCodeCounts[courseCode] > 1
-                        );
-
-                    const prerequisiteCodes =
-                        course.prerequisiteCodes
-                            ?.split(";")
-                            .map((code) => code.trim().toUpperCase())
-                            .filter(Boolean) || [];
-
-                    const invalidPrerequisiteCodes =
-                        prerequisiteCodes.filter((code) => {
-
-                            const existsInDatabase =
-                                existingCourseCodes.includes(code);
-
-                            const existsInCSV =
-                                csvCourseCodes.includes(code);
-
-                            const isSelfReference =
-                                code === course.code?.trim().toUpperCase();
-
-                            return (
-                                !existsInDatabase &&
-                                !existsInCSV
-                            ) || isSelfReference;
-
-                        });
-
-                    const duplicatePrerequisiteCodes =
-                        prerequisiteCodes.filter(
-                            (code, index) =>
-                                prerequisiteCodes.indexOf(code) !== index
-                        );
-
-                    const curriculumAssignments =
-                        course.curriculumAssignments
-                            ?.split(";")
-                            .map((assignment) => assignment.trim())
-                            .filter(Boolean) || [];
-
-                    const curriculumAssignmentKeys =
-                        curriculumAssignments.map((assignment) => {
-
-                            const parts = assignment
-                                .split(":")
-                                .map((part) => part.trim().toUpperCase());
-
-                            return parts.length === 3
-                                ? parts.join(":")
-                                : assignment.trim().toUpperCase();
-
-                        });
-
-                    const duplicateCurriculumAssignments =
-                        curriculumAssignmentKeys.filter(
-                            (assignment, index) =>
-                                curriculumAssignmentKeys.indexOf(assignment) !== index
-                        );
-
-                    const invalidCurriculumAssignments = [
-                        ...curriculumAssignments.filter((assignment) => {
-
-                            const parts = assignment.split(":");
-
-                            if (parts.length !== 3) {
-                                return true;
-                            }
-
-                            const [
-                                curriculumDisplayId,
-                                yearLevel,
-                                semester
-                            ] = parts.map((part) => part.trim());
-
-                            const curriculumExists = curriculums.some(
-                                (curriculum) =>
-                                    curriculum.displayId === curriculumDisplayId
-                            );
-
-                            const validYearLevel = [
-                                "1",
-                                "2",
-                                "3",
-                                "4"
-                            ].includes(yearLevel);
-
-                            const validSemester = [
-                                "FIRST",
-                                "SECOND",
-                                "SUMMER"
-                            ].includes(semester.toUpperCase());
-
-                            return (
-                                !curriculumExists ||
-                                !validYearLevel ||
-                                !validSemester
-                            );
-
-                        }),
-
-                        ...(curriculumAssignments.length === 0
-                            ? ["No curriculum assignment provided"]
-                            : [])
-                    ];
-
-                    const requiredFields = [
-                        "code",
-                        "name",
-                        "department",
-                        "category",
-                        "units",
-                        "lectureHours",
-                        "laboratoryHours",
-                        "curriculumAssignments"
-                    ];
-
-                    const missingFields = requiredFields.filter(
-                        (field) => !course[field]?.trim()
-                    );
-
-                    const numericFields = [
-                        "units",
-                        "lectureHours",
-                        "laboratoryHours"
-                    ];
-
-                    const invalidNumericFields = numericFields.filter(
-                        (field) => {
-
-                            // Missing values are already handled by missingFields.
-                            if (!course[field]?.trim()) {
-                                return false;
-                            }
-
-                            const value = Number(course[field]);
-
-                            if (!Number.isFinite(value)) {
-                                return true;
-                            }
-
-                            if (field === "units") {
-                                return value <= 0;
-                            }
-
-                            return value < 0;
-
-                        }
-                    );
-
-                    const validDepartments = [
-                        "ICT AND ENGINEERING",
-                        "BUSINESS MANAGEMENT",
-                        "GENERAL EDUCATION",
-                        "CRIMINOLOGY",
-                        "TMHM"
-                    ];
-
-                    const validCategories = [
-                        "MAJOR",
-                        "GE",
-                        "OTHER"
-                    ];
-
-                    const department = course.department?.trim().toUpperCase();
-                    const category = course.category?.trim().toUpperCase();
-
-                    const invalidDepartment =
-                        Boolean(department) &&
-                        !validDepartments.includes(department);
-
-                    const invalidCategory =
-                        Boolean(category) &&
-                        !validCategories.includes(category);
-
-                    return {
-                        row: index + 2,
-                        missingFields,
-                        invalidNumericFields,
-                        invalidDepartment,
-                        invalidCategory,
-                        invalidCurriculumAssignments,
-                        invalidPrerequisiteCodes,
-                        duplicatePrerequisiteCodes,
-                        duplicateCourseCode,
-                        duplicateCurriculumAssignments
-                    };
-
-                })
-                .filter(
-                    (item) =>
-                        item.missingFields.length > 0 ||
-                        item.invalidNumericFields.length > 0 ||
-                        item.invalidDepartment ||
-                        item.invalidCategory ||
-                        item.invalidCurriculumAssignments.length > 0 ||
-                        item.invalidPrerequisiteCodes.length > 0 ||
-                        item.duplicatePrerequisiteCodes.length > 0 ||
-                        item.duplicateCourseCode ||
-                        item.duplicateCurriculumAssignments.length > 0
-                );
-
-            if (invalidRows.length > 0) {
-
-                const errorMessages = invalidRows.map((item) => {
-
-                    const problems = [
-                        ...item.missingFields.map(
-                            (field) => `${field} is required`
-                        ),
-                        ...item.invalidNumericFields.map(
-                            (field) => `${field} must contain a valid number`
-                        )
-                    ];
-
-                    if (item.invalidDepartment) {
-                        problems.push("Invalid department");
-                    }
-
-                    if (item.invalidCategory) {
-                        problems.push("Invalid category");
-                    }
-
-                    if (item.invalidCurriculumAssignments.length > 0) {
-                        problems.push(
-                            `Invalid curriculum assignment(s): ${item.invalidCurriculumAssignments.join(", ")}`
-                        );
-                    }
-
-                    if (item.invalidPrerequisiteCodes.length > 0) {
-                        problems.push(
-                            `Invalid prerequisite code(s): ${item.invalidPrerequisiteCodes.join(", ")}`
-                        );
-                    }
-
-                    if (item.duplicatePrerequisiteCodes.length > 0) {
-                        problems.push(
-                            `Duplicate prerequisite code(s): ${item.duplicatePrerequisiteCodes.join(", ")}`
-                        );
-                    }
-
-                    if (item.duplicateCourseCode) {
-                        problems.push(
-                            "Course code already exists or is duplicated in the CSV"
-                        );
-                    }
-
-                    if (item.duplicateCurriculumAssignments.length > 0) {
-                        problems.push(
-                            `Duplicate curriculum assignment(s): ${item.duplicateCurriculumAssignments.join(", ")}`
-                        );
-                    }
-
-                    return `Row ${item.row}: ${problems.join(", ")}`;
-
-                });
-
-                setError(
-                    errorMessages.join(" | ")
-                );
-
+            if (!Array.isArray(result.data) || result.data.length === 0) {
+                setError("The CSV file contains no course rows.");
                 setCsvCourses([]);
-
                 return;
             }
 
+            const departmentAliases = {
+                "TOURISM AND HOSPITALITY MANAGEMENT": "TMHM",
+                "BUSINESS AND MANAGEMENT": "BUSINESS MANAGEMENT"
+            };
+
+            const categoryAliases = {
+                "GENERAL EDUCATION": "GE"
+            };
+
+            const normalizeDepartment = (value) => {
+                const raw = value?.trim().toUpperCase() || "";
+                return departmentAliases[raw] || raw;
+            };
+
+            const normalizeCategory = (value) => {
+                const raw = value?.trim().toUpperCase() || "";
+                return categoryAliases[raw] || raw;
+            };
+
             setError("");
-            setCsvCourses(result.data);
+            setSuccess("");
+            setImportModalError("");
+            setImportValidation(null);
+
+            const normalizedRows = result.data.map((course, index) => ({
+                ...course,
+                csvRow: index + 2,
+                department: normalizeDepartment(course.department),
+                category: normalizeCategory(course.category)
+            }));
+
+            setCsvCourses(normalizedRows);
+            setOriginalCsvCourses(normalizedRows);
+            setCsvFileName(file.name || "");
+            setShowImportModal(true);
 
         };
 
@@ -553,13 +292,91 @@ function CoursesManagement() {
 
         event.target.value = "";
     };
+
+    // ========================================================
+    // SERVER-SIDE VALIDATION FOR STAGED CSV ROWS
+    // ========================================================
+
+    useEffect(() => {
+        if (!showImportModal || csvCourses.length === 0) {
+            return;
+        }
+
+        const requestId = validationRequestRef.current + 1;
+        validationRequestRef.current = requestId;
+
+        const runValidation = async () => {
+            try {
+                setIsValidatingImport(true);
+                setImportModalError("");
+
+                const response = await validateBulkImportCourses(csvCourses);
+
+                if (validationRequestRef.current === requestId) {
+                    setImportValidation(response);
+                }
+            } catch (err) {
+                console.error("Course Import Validation Error:", err);
+
+                if (validationRequestRef.current === requestId) {
+                    setImportValidation(null);
+                    setImportModalError(
+                        err.message ||
+                        "Failed to validate staged courses on the server."
+                    );
+                }
+            } finally {
+                if (validationRequestRef.current === requestId) {
+                    setIsValidatingImport(false);
+                }
+            }
+        };
+
+        runValidation();
+    }, [showImportModal, csvCourses]);
+
+    const handleRemoveCsvCourse = (indexToRemove) => {
+        setImportModalError("");
+        setCsvCourses((previous) => {
+            const next = previous.filter((_, index) => index !== indexToRemove);
+            if (next.length === 0) {
+                validationRequestRef.current += 1;
+                setImportValidation(null);
+                setIsValidatingImport(false);
+            }
+            return next;
+        });
+    };
+
+    const handleRestoreCsvCourses = () => {
+        setImportModalError("");
+        setCsvCourses(originalCsvCourses);
+    };
+
+    const handleCloseImportModal = () => {
+        if (isImporting) return;
+
+        validationRequestRef.current += 1;
+        setShowImportModal(false);
+        setCsvCourses([]);
+        setOriginalCsvCourses([]);
+        setCsvFileName("");
+        setImportModalError("");
+        setImportValidation(null);
+        setIsValidatingImport(false);
+    };
     // ========================================================
     // IMPORT COURSES
     // ========================================================
 
     const handleImportCourses = async () => {
 
-        if (csvCourses.length === 0 || isImporting) {
+        if (
+            csvCourses.length === 0 ||
+            isImporting ||
+            isValidatingImport ||
+            !importValidation?.valid
+        ) {
             return;
         }
 
@@ -567,6 +384,7 @@ function CoursesManagement() {
 
             setIsImporting(true);
             setError("");
+            setImportModalError("");
             setSuccess("");
 
             const result = await bulkImportCourses(csvCourses);
@@ -576,8 +394,14 @@ function CoursesManagement() {
                 `Successfully imported ${csvCourses.length} courses.`
             );
 
-            // Clear the preview only after a successful import.
+            // Clear the staged list and close the modal after a successful import.
+            validationRequestRef.current += 1;
+            setShowImportModal(false);
             setCsvCourses([]);
+            setOriginalCsvCourses([]);
+            setCsvFileName("");
+            setImportValidation(null);
+            setIsValidatingImport(false);
 
             if (csvInputRef.current) {
                 csvInputRef.current.value = "";
@@ -590,7 +414,34 @@ function CoursesManagement() {
 
             console.error("Course Import Error:", error);
 
-            setError(
+            if (Array.isArray(error.data?.errors) && error.data.errors.length > 0) {
+                const errorByRow = new Map(
+                    error.data.errors.map((entry) => [entry.row, entry])
+                );
+
+                setImportValidation({
+                    valid: false,
+                    errors: error.data.errors,
+                    summary: {
+                        totalRows: csvCourses.length,
+                        validRows: Math.max(0, csvCourses.length - error.data.errors.length),
+                        blockedRows: error.data.errors.length
+                    },
+                    rowResults: csvCourses.map((course, index) => {
+                        const row = course.csvRow ?? index + 2;
+                        const issueEntry = errorByRow.get(row);
+                        return {
+                            row,
+                            code: course.code?.trim().toUpperCase() || null,
+                            status: issueEntry ? "blocked" : "valid",
+                            issues: issueEntry ? issueEntry.issues : [],
+                            details: issueEntry ? issueEntry.details || [] : []
+                        };
+                    })
+                });
+            }
+
+            setImportModalError(
                 error.message ||
                 "Failed to import courses. Please check the CSV and try again."
             );
@@ -948,103 +799,6 @@ function CoursesManagement() {
             )}
 
             {/* =================================================
-    CSV PREVIEW
-================================================= */}
-
-            {csvCourses.length > 0 && (
-
-                <div className="course-table-card">
-
-                    <div className="course-table-wrapper">
-
-                        <table className="course-table">
-
-                            <thead>
-                                <tr>
-                                    <th>COURSE CODE</th>
-                                    <th>COURSE NAME</th>
-                                    <th>DEPARTMENT</th>
-                                    <th>UNITS</th>
-                                    <th>LEC/LAB HOURS</th>
-                                    <th>CATEGORY</th>
-                                    <th>CURRICULUM ASSIGNMENTS</th>
-                                    <th>PREREQUISITES</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-
-                                {csvCourses.map((course, index) => (
-
-                                    <tr key={index}>
-
-                                        <td>{course.code}</td>
-
-                                        <td>{course.name}</td>
-
-                                        <td>{course.department}</td>
-
-                                        <td>{course.units}</td>
-
-                                        <td>
-                                            {course.lectureHours}/
-                                            {course.laboratoryHours}
-                                        </td>
-
-                                        <td>{course.category}</td>
-
-                                        <td>
-                                            {course.curriculumAssignments}
-                                        </td>
-
-                                        <td>
-                                            {course.prerequisiteCodes || "None"}
-                                        </td>
-
-                                    </tr>
-
-                                ))}
-
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                    <div className="course-table-footer">
-
-                        <span>
-                            Previewing {csvCourses.length} courses
-                        </span>
-
-                        <div className="course-header-actions">
-
-                            <button
-                                className="secondary-button"
-                                onClick={() => setCsvCourses([])}
-                                disabled={isImporting}
-                            >
-                                Clear Preview
-                            </button>
-
-                            <button
-                                className="primary-button"
-                                onClick={handleImportCourses}
-                                disabled={isImporting || csvCourses.length === 0}
-                            >
-                                {isImporting ? "Importing..." : "Import Courses"}
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            )}
-
-
-            {/* =================================================
                 TABLE
             ================================================= */}
 
@@ -1200,7 +954,10 @@ function CoursesManagement() {
                                                                 : course.category ===
                                                                     "GE"
                                                                     ? "GE"
-                                                                    : "Other"
+                                                                    : course.category ===
+                                                                        "ELECTIVE"
+                                                                        ? "Elective"
+                                                                        : "Other"
                                                         }
 
                                                     </span>
@@ -1455,6 +1212,32 @@ function CoursesManagement() {
                         handleCourseUpdated
                     }
 
+                />
+
+            )}
+
+
+            {/* =================================================
+                CSV IMPORT CONFIRMATION MODAL
+            ================================================= */}
+
+            {showImportModal && (
+
+                <ImportCoursesModal
+                    courses={csvCourses}
+                    originalCount={originalCsvCourses.length}
+                    existingCourseCodes={courses.map((course) =>
+                        course.code.trim().toUpperCase()
+                    )}
+                    fileName={csvFileName}
+                    isImporting={isImporting}
+                    isValidating={isValidatingImport}
+                    validation={importValidation}
+                    error={importModalError}
+                    onRemoveCourse={handleRemoveCsvCourse}
+                    onRestoreAll={handleRestoreCsvCourses}
+                    onConfirm={handleImportCourses}
+                    onClose={handleCloseImportModal}
                 />
 
             )}

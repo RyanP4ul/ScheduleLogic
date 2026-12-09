@@ -170,6 +170,17 @@
     line-height: 1.5;
 }
 
+.page-success {
+    padding: 12px 15px;
+    margin-bottom: 16px;
+    background: var(--color-success-background);
+    border: 1px solid var(--color-success);
+    border-radius: var(--radius-small);
+    color: var(--color-success);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
 
 /* ============================================================
    LOADING
@@ -276,6 +287,11 @@
 .course-category.ge {
     background: var(--color-warning-background);
     color: var(--color-warning);
+}
+
+.course-category.elective {
+    background: var(--color-info-background, #eaf1ff);
+    color: var(--color-info, #285dd7);
 }
 
 .course-category.other {
@@ -1017,6 +1033,727 @@
 .modal-cancel:disabled {
     opacity: .55;
     cursor: not-allowed;
+}
+
+
+/* ============================================================
+   CSV IMPORT CONFIRMATION MODAL (NATIVE <dialog>)
+============================================================ */
+
+dialog.course-import-modal {
+    width: min(1120px, 94vw);
+    max-width: 94vw;
+    max-height: 90vh;
+    max-height: 90dvh;
+    margin: auto;
+    padding: 0;
+    color: var(--color-text);
+    font-family: var(--font-family);
+    box-sizing: border-box;
+}
+
+dialog.course-import-modal *,
+dialog.course-import-modal *::before,
+dialog.course-import-modal *::after {
+    box-sizing: border-box;
+}
+
+dialog.course-import-modal[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+dialog.course-import-modal:modal {
+    overscroll-behavior: contain;
+}
+
+dialog.course-import-modal::backdrop {
+    background: var(--color-overlay);
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+.import-modal-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--color-text-heading);
+    overflow-wrap: anywhere;
+}
+
+.import-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.import-summary-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--color-surface-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+}
+
+.import-summary-stats {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.import-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.import-stat-pill strong {
+    color: var(--color-text-heading);
+    font-weight: 700;
+}
+
+.import-stat-pill.new {
+    background: var(--color-success-background);
+    border-color: transparent;
+    color: var(--color-success);
+}
+
+.import-stat-pill.new strong {
+    color: var(--color-success);
+}
+
+.import-stat-pill.existing {
+    background: var(--color-info-background, #eaf1ff);
+    border-color: transparent;
+    color: var(--color-info, #285dd7);
+}
+
+.import-stat-pill.existing strong {
+    color: var(--color-info, #285dd7);
+}
+
+.import-stat-pill.removed {
+    background: var(--color-danger-background);
+    border-color: transparent;
+    color: var(--color-danger);
+}
+
+.import-stat-pill.removed strong {
+    color: var(--color-danger);
+}
+
+.import-stat-pill.blocked {
+    background: var(--color-danger-background);
+    border-color: transparent;
+    color: var(--color-danger);
+}
+
+.import-stat-pill.blocked strong {
+    color: var(--color-danger);
+}
+
+.import-stat-pill.validating {
+    background: var(--color-info-background, #eaf1ff);
+    border-color: transparent;
+    color: var(--color-info, #285dd7);
+}
+
+@keyframes import-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.import-spin {
+    animation: import-spin 1s linear infinite;
+}
+
+.import-validation-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 13px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.import-validation-banner.validating {
+    border: 1px solid var(--color-info, #285dd7);
+    background: var(--color-info-background, #eaf1ff);
+    color: var(--color-info, #285dd7);
+}
+
+.import-validation-banner.valid {
+    border: 1px solid var(--color-success);
+    background: var(--color-success-background);
+    color: var(--color-success);
+}
+
+.import-validation-panel {
+    display: block;
+    padding: 12px 14px;
+    border: 1px solid var(--color-danger);
+    border-radius: 6px;
+    background: var(--color-danger-background);
+    color: var(--color-danger);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.import-validation-panel::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+}
+
+.import-validation-panel:not([open])::details-content {
+    block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .import-validation-panel::details-content {
+        transition: block-size 0.22s ease, content-visibility 0.22s ease;
+        transition-behavior: allow-discrete;
+    }
+}
+
+.import-validation-panel-header {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.import-validation-panel-header::-webkit-details-marker {
+    display: none;
+}
+
+.import-validation-panel-header:focus-visible {
+    outline: 2px solid var(--color-danger);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.import-validation-header-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.import-validation-header-title svg {
+    flex-shrink: 0;
+}
+
+.import-validation-toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border-radius: 5px;
+    border: 1px solid color-mix(in srgb, var(--color-danger) 40%, var(--color-border));
+    background: var(--color-surface);
+    color: var(--color-danger);
+    font-size: 11px;
+    font-weight: 700;
+    transition: background-color 0.15s ease;
+}
+
+.import-validation-panel-header:hover .import-validation-toggle-pill {
+    background: var(--color-surface-hover);
+}
+
+.import-validation-chevron {
+    flex-shrink: 0;
+    rotate: -90deg;
+}
+
+.import-validation-panel[open] .import-validation-chevron {
+    rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .import-validation-chevron {
+        transition: rotate 0.2s ease;
+    }
+}
+
+.import-validation-panel[open] .import-toggle-show,
+.import-validation-panel:not([open]) .import-toggle-hide {
+    display: none;
+}
+
+.import-validation-list {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 185px;
+    overflow-y: auto;
+}
+
+.import-validation-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 10px;
+    border-radius: 5px;
+    background: var(--color-surface);
+    border: 1px solid color-mix(in srgb, var(--color-danger) 30%, var(--color-border));
+    color: var(--color-text);
+}
+
+.import-validation-item-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    font-size: 11px;
+}
+
+.import-validation-row-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--color-danger-background);
+    color: var(--color-danger);
+    font-weight: 700;
+}
+
+.import-validation-code {
+    color: var(--color-text-heading);
+    font-weight: 700;
+}
+
+.import-validation-ref,
+.import-validation-placement {
+    color: var(--color-text-secondary);
+    font-weight: 600;
+}
+
+.import-validation-expected {
+    color: var(--color-success);
+    font-weight: 700;
+}
+
+.import-validation-reason {
+    color: var(--color-danger);
+    font-size: 12px;
+}
+
+.import-auto-create-notice {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 11px 13px;
+    border: 1px solid var(--color-info, #285dd7);
+    border-radius: 6px;
+    background: var(--color-info-background, #eaf1ff);
+    color: var(--color-info, #285dd7);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.import-restore-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.import-restore-button:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+}
+
+.import-restore-button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.import-controls-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.import-modal-search {
+    margin-top: 0;
+}
+
+.import-modal-alert {
+    margin-top: 0;
+}
+
+.import-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.import-filter-tabs {
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.import-removed-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 6px;
+}
+
+.import-filter-tabs button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
+    font-size: 12px;
+}
+
+.import-filter-tabs button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.import-filter-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--color-surface-secondary);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.import-filter-tabs button.active .import-filter-count {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-text-heading);
+}
+
+.import-filter-count.blocked {
+    background: var(--color-danger-background);
+    border-color: transparent;
+    color: var(--color-danger);
+}
+
+.import-filter-count.valid {
+    background: var(--color-success-background);
+    border-color: transparent;
+    color: var(--color-success);
+}
+
+.import-filter-count.existing {
+    background: var(--color-info-background, #eaf1ff);
+    border-color: transparent;
+    color: var(--color-info, #285dd7);
+}
+
+.import-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-surface-secondary);
+    padding: 28px 16px;
+}
+
+.import-clear-filter-button {
+    margin-top: 2px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.import-table-wrapper {
+    width: 100%;
+    max-inline-size: 100%;
+    max-block-size: min(460px, 52vh);
+    overflow: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+    container-type: inline-size;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) var(--color-surface-secondary);
+}
+
+.import-preview-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12px;
+    --label-1: "Course Code";
+    --label-2: "Row";
+    --label-3: "Status";
+    --label-4: "Course Name";
+    --label-5: "Department";
+    --label-6: "Category";
+    --label-7: "Units / Hrs";
+    --label-8: "Action";
+    --label-9: "Curriculum Assignments";
+    --label-10: "Prerequisites";
+    --label-11: "Remove";
+}
+
+.import-preview-table thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--color-surface-secondary);
+}
+
+.import-preview-table thead th {
+    text-align: left;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}
+
+.import-preview-table tbody th {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    text-align: left;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--color-border-light);
+    background: var(--color-surface);
+    color: var(--color-text);
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.import-preview-table tbody td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--color-border-light);
+    color: var(--color-text-secondary);
+    vertical-align: middle;
+}
+
+.import-preview-table tbody tr:last-child th,
+.import-preview-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.import-preview-table tbody tr:hover th,
+.import-preview-table tbody tr:hover td {
+    background: var(--color-surface-hover);
+}
+
+.import-numeric-cell {
+    white-space: nowrap;
+}
+
+.import-assignments-cell {
+    min-width: 210px;
+    max-width: 300px;
+    word-break: break-word;
+    line-height: 1.45;
+}
+
+.import-action-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.import-action-badge.new {
+    background: var(--color-success-background);
+    color: var(--color-success);
+}
+
+.import-action-badge.existing {
+    background: var(--color-info-background, #eaf1ff);
+    color: var(--color-info, #285dd7);
+}
+
+.import-status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.import-status-badge.valid {
+    background: var(--color-success-background);
+    color: var(--color-success);
+}
+
+.import-status-badge.blocked {
+    background: var(--color-danger-background);
+    color: var(--color-danger);
+}
+
+.import-status-badge.validating {
+    background: var(--color-info-background, #eaf1ff);
+    color: var(--color-info, #285dd7);
+}
+
+.import-preview-table tbody tr.import-row-blocked th,
+.import-preview-table tbody tr.import-row-blocked td {
+    background: color-mix(in srgb, var(--color-danger-background) 55%, var(--color-surface));
+}
+
+.import-preview-table tbody tr.import-row-blocked:hover th,
+.import-preview-table tbody tr.import-row-blocked:hover td {
+    background: color-mix(in srgb, var(--color-danger-background) 75%, var(--color-surface));
+}
+
+.import-row-issues {
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.import-row-issue-line {
+    font-size: 11px;
+    color: var(--color-danger);
+    line-height: 1.4;
+}
+
+.import-row-issue-line strong {
+    color: var(--color-success);
+}
+
+@container (width < 600px) {
+    .import-preview-table,
+    .import-preview-table thead,
+    .import-preview-table tbody,
+    .import-preview-table tr,
+    .import-preview-table th,
+    .import-preview-table td {
+        display: block;
+    }
+
+    .import-preview-table thead {
+        display: none;
+    }
+
+    .import-preview-table tbody tr {
+        margin: 10px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-small);
+        overflow: hidden;
+        background: var(--color-surface);
+    }
+
+    .import-preview-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        inset-inline-start: auto;
+        z-index: 2;
+        background: var(--color-surface-secondary);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .import-preview-table tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: right;
+        max-width: none;
+        min-width: 0;
+    }
+
+    .import-preview-table tbody td::before {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--color-text-muted);
+        text-transform: uppercase;
+        text-align: left;
+        flex-shrink: 0;
+    }
+
+    .import-preview-table tbody td:nth-child(2)::before { content: var(--label-2) ": "; }
+    .import-preview-table tbody td:nth-child(3)::before { content: var(--label-3) ": "; }
+    .import-preview-table tbody td:nth-child(4)::before { content: var(--label-4) ": "; }
+    .import-preview-table tbody td:nth-child(5)::before { content: var(--label-5) ": "; }
+    .import-preview-table tbody td:nth-child(6)::before { content: var(--label-6) ": "; }
+    .import-preview-table tbody td:nth-child(7)::before { content: var(--label-7) ": "; }
+    .import-preview-table tbody td:nth-child(8)::before { content: var(--label-8) ": "; }
+    .import-preview-table tbody td:nth-child(9)::before { content: var(--label-9) ": "; }
+    .import-preview-table tbody td:nth-child(10)::before { content: var(--label-10) ": "; }
+    .import-preview-table tbody td:nth-child(11)::before { content: var(--label-11) ": "; }
+}
+
+.import-modal-footer {
+    justify-content: space-between;
+}
+
+.import-footer-note {
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.import-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
 }
 
 

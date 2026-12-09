@@ -5,6 +5,7 @@ const {
     getCourses,
     getCourseById,
     createCourse,
+    validateBulkImportCourses,
     bulkImportCourses,
     updateCourse,
     archiveCourse,
@@ -69,6 +70,12 @@ router.post(
     authorize("ADMIN"),
     validate(createCourseSchema),
     createCourse
+);
+
+router.post(
+    "/bulk-import/validate",
+    authorize("ADMIN"),
+    validateBulkImportCourses
 );
 
 router.post(

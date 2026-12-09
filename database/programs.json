@@ -8,9 +8,9 @@
         "createdAt": "2026-11-07T14:40:27.284Z",
         "updatedAt": "2026-11-21T17:01:55.247Z",
         "_count": {
-            "curricula": 4,
+            "curricula": 2,
             "sections": 2,
-            "users": 9
+            "users": 3
         }
     },
     {
@@ -24,7 +24,7 @@
         "_count": {
             "curricula": 0,
             "sections": 0,
-            "users": 1
+            "users": 0
         }
     },
     {
@@ -67,20 +67,6 @@
             "curricula": 2,
             "sections": 1,
             "users": 1
-        }
-    },
-    {
-        "id": 6,
-        "name": "\"script>alert(\"hacked\")</script>",
-        "code": "BSEE",
-        "department": "Business Management",
-        "status": "ACTIVE",
-        "createdAt": "2026-11-22T03:37:38.801Z",
-        "updatedAt": "2026-11-22T03:37:48.765Z",
-        "_count": {
-            "curricula": 0,
-            "sections": 0,
-            "users": 0
         }
     }
 ]

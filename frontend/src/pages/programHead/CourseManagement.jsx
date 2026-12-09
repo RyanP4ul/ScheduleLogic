@@ -19,6 +19,7 @@ import {
 const categoryLabels = {
     MAJOR: "Major",
     GE: "GE",
+    ELECTIVE: "Elective",
     OTHER: "Other"
 };
 
@@ -285,6 +286,10 @@ function CourseManagement() {
 
                         <option value="GE">
                             GE
+                        </option>
+
+                        <option value="ELECTIVE">
+                            Elective
                         </option>
 
                         <option value="OTHER">

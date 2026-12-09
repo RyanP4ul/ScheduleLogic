@@ -375,6 +375,11 @@
     color: var(--color-text-secondary);
 }
 
+.program-head-course-category.elective {
+    background: var(--color-warning-background, #fef3c7);
+    color: var(--color-warning, #b45309);
+}
+
 .program-head-course-category.other {
     background: #f3edff;
     color: #7547c7;

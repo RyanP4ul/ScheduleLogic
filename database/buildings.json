@@ -105,24 +105,10 @@
                 "buildingId": 1,
                 "createdAt": "2026-11-22T02:50:00.130Z",
                 "updatedAt": "2026-11-22T02:50:00.130Z"
-            },
-            {
-                "id": 8,
-                "name": "\"script>alert('hacked')</script>",
-                "classification": "COMPUTER_LAB",
-                "floor": 1,
-                "capacity": 40,
-                "hasTelevision": false,
-                "hasProjector": false,
-                "hasProjectorRemote": false,
-                "status": "READY",
-                "buildingId": 1,
-                "createdAt": "2026-11-22T03:24:31.987Z",
-                "updatedAt": "2026-11-22T03:25:54.095Z"
             }
         ],
         "_count": {
-            "rooms": 8
+            "rooms": 7
         }
     }
 ]

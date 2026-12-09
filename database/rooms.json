@@ -27,12 +27,6 @@
                 "day": "TUESDAY",
                 "startTime": "11:00",
                 "endTime": "15:00"
-            },
-            {
-                "id": 31,
-                "day": "MONDAY",
-                "startTime": "07:00",
-                "endTime": "10:00"
             }
         ]
     },
@@ -95,32 +89,7 @@
             "createdAt": "2026-11-07T15:05:05.526Z",
             "updatedAt": "2026-11-07T15:05:05.526Z"
         },
-        "schedules": [
-            {
-                "id": 32,
-                "day": "TUESDAY",
-                "startTime": "08:00",
-                "endTime": "11:00"
-            },
-            {
-                "id": 34,
-                "day": "MONDAY",
-                "startTime": "10:00",
-                "endTime": "13:00"
-            },
-            {
-                "id": 43,
-                "day": "MONDAY",
-                "startTime": "19:00",
-                "endTime": "21:00"
-            },
-            {
-                "id": 52,
-                "day": "SATURDAY",
-                "startTime": "10:00",
-                "endTime": "13:00"
-            }
-        ]
+        "schedules": []
     },
     {
         "id": 4,
@@ -146,18 +115,6 @@
         },
         "schedules": [
             {
-                "id": 30,
-                "day": "WEDNESDAY",
-                "startTime": "17:00",
-                "endTime": "19:00"
-            },
-            {
-                "id": 33,
-                "day": "MONDAY",
-                "startTime": "07:00",
-                "endTime": "10:00"
-            },
-            {
                 "id": 35,
                 "day": "TUESDAY",
                 "startTime": "08:00",
@@ -176,12 +133,6 @@
                 "endTime": "12:00"
             },
             {
-                "id": 39,
-                "day": "MONDAY",
-                "startTime": "16:00",
-                "endTime": "19:00"
-            },
-            {
                 "id": 40,
                 "day": "THURSDAY",
                 "startTime": "07:00",
@@ -192,12 +143,6 @@
                 "day": "THURSDAY",
                 "startTime": "10:00",
                 "endTime": "13:00"
-            },
-            {
-                "id": 42,
-                "day": "MONDAY",
-                "startTime": "13:00",
-                "endTime": "16:00"
             },
             {
                 "id": 45,
@@ -271,12 +216,6 @@
                 "day": "WEDNESDAY",
                 "startTime": "16:00",
                 "endTime": "19:00"
-            },
-            {
-                "id": 51,
-                "day": "SATURDAY",
-                "startTime": "07:00",
-                "endTime": "10:00"
             }
         ]
     },
@@ -317,30 +256,6 @@
         "buildingId": 1,
         "createdAt": "2026-11-22T02:50:00.130Z",
         "updatedAt": "2026-11-22T02:50:00.130Z",
-        "building": {
-            "id": 1,
-            "name": "New Building",
-            "otherName": "Annex",
-            "floors": 2,
-            "lanReady": true,
-            "createdAt": "2026-11-07T15:05:05.526Z",
-            "updatedAt": "2026-11-07T15:05:05.526Z"
-        },
-        "schedules": []
-    },
-    {
-        "id": 8,
-        "name": "\"script>alert('hacked')</script>",
-        "classification": "COMPUTER_LAB",
-        "floor": 1,
-        "capacity": 40,
-        "hasTelevision": false,
-        "hasProjector": false,
-        "hasProjectorRemote": false,
-        "status": "READY",
-        "buildingId": 1,
-        "createdAt": "2026-11-22T03:24:31.987Z",
-        "updatedAt": "2026-11-22T03:25:54.095Z",
         "building": {
             "id": 1,
             "name": "New Building",

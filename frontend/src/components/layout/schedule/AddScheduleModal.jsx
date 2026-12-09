@@ -43,6 +43,28 @@ const DAYS = [
     }
 ];
 
+const SEMESTERS = [
+    {
+        value: "FIRST",
+        label: "1st Semester"
+    },
+    {
+        value: "SECOND",
+        label: "2nd Semester"
+    },
+    {
+        value: "SUMMER",
+        label: "Summer"
+    }
+];
+
+const formatSemester = (semester) => {
+    if (semester === "FIRST") return "1st Semester";
+    if (semester === "SECOND") return "2nd Semester";
+    if (semester === "SUMMER") return "Summer";
+    return semester || "";
+};
+
 // ============================================================
 // HELPERS
 // ============================================================
@@ -189,6 +211,22 @@ const getSectionAcademicPeriodId = (section) => {
     );
 };
 
+const getSectionSemester = (section) => {
+    return (
+        section?.curriculum?.academicPeriod?.semester ??
+        section?.academicPeriod?.semester ??
+        ""
+    );
+};
+
+const isSectionPeriodActive = (section) => {
+    const periodStatus =
+        section?.curriculum?.academicPeriod?.status ??
+        section?.academicPeriod?.status;
+
+    return !periodStatus || periodStatus === "ACTIVE";
+};
+
 
 // ============================================================
 // COMPONENT
@@ -198,7 +236,8 @@ function AddScheduleModal({
     onClose,
     onCreated,
     programHeadMode = false,
-    assignedProgramId = null
+    assignedProgramId = null,
+    initialSemester = ""
 }) {
 
     // ========================================================
@@ -246,6 +285,8 @@ function AddScheduleModal({
             department: "",
 
             programId: "",
+
+            semester: initialSemester || "",
 
             courseId: "",
 
@@ -422,6 +463,21 @@ function AddScheduleModal({
                 }
 
                 // ------------------------------------------------
+                // SEMESTER CHANGE
+                // ------------------------------------------------
+
+                if (name === "semester") {
+                    updated.courseId = "";
+                    updated.sectionId = "";
+                    updated.sectionIds = [];
+                    updated.facultyId = "";
+                    updated.component = "";
+                    updated.startTime = "";
+                    updated.endTime = "";
+                    updated.roomId = "";
+                }
+
+                // ------------------------------------------------
                 // SUBJECT CHANGE
                 // ------------------------------------------------
 
@@ -503,6 +559,17 @@ function AddScheduleModal({
 
             }
         );
+
+        if (
+            name === "department" ||
+            name === "programId" ||
+            name === "semester"
+        ) {
+            setSubjectSearch("");
+            setShowSubjectDropdown(false);
+            setFacultySearch("");
+            setShowFacultyDropdown(false);
+        }
 
         setError("");
 
@@ -603,6 +670,17 @@ function AddScheduleModal({
             return false;
         }
 
+        if (!isSectionPeriodActive(section)) {
+            return false;
+        }
+
+        if (
+            formData.semester &&
+            getSectionSemester(section) !== formData.semester
+        ) {
+            return false;
+        }
+
         return (
             Number(section.programId) === selectedProgramId
         );
@@ -664,16 +742,51 @@ function AddScheduleModal({
         formData.sectionIds.includes(Number(section.id))
     );
 
+    const activeAcademicPeriodId = selectedPrimarySection
+        ? getSectionAcademicPeriodId(selectedPrimarySection)
+        : null;
+
+    const activeSemester =
+        getSectionSemester(selectedPrimarySection) ||
+        formData.semester ||
+        "";
+
+    const activePeriodSchedules = schedules.filter((schedule) => {
+        if (activeAcademicPeriodId) {
+            return (
+                Number(schedule.academicPeriodId) ===
+                activeAcademicPeriodId
+            );
+        }
+
+        if (activeSemester) {
+            return (
+                (schedule.academicPeriod?.semester || schedule.semester) ===
+                activeSemester
+            );
+        }
+
+        return true;
+    });
+
     // ========================================================
-    // FILTER COURSES BY ALL SELECTED SECTIONS
+    // FILTER COURSES BY ALL SELECTED SECTIONS AND SEMESTER
     // ========================================================
 
     const filteredCourses = selectedSections.length > 0
         ? courses.filter((course) => {
+            if (course.status && course.status !== "ACTIVE") {
+                return false;
+            }
+
             return selectedSections.every((section) => {
                 const sectionCurriculumId = Number(
                     section.curriculum?.id ?? section.curriculumId
                 );
+
+                const targetSemester =
+                    formData.semester ||
+                    getSectionSemester(section);
 
                 return course.curriculumCourses?.some((item) => {
                     const courseCurriculumId = Number(
@@ -687,7 +800,11 @@ function AddScheduleModal({
                         item.yearLevel == null ||
                         Number(item.yearLevel) === Number(section.yearLevel);
 
-                    return sameCurriculum && sameYearLevel;
+                    const sameSemester =
+                        !targetSemester ||
+                        item.semester === targetSemester;
+
+                    return sameCurriculum && sameYearLevel && sameSemester;
                 });
             });
         })
@@ -894,7 +1011,7 @@ function AddScheduleModal({
     const facultyFreeTimeSlots = selectedAvailability
         ? getFreeTimeSlots(
             selectedAvailability,
-            schedules,
+            activePeriodSchedules,
             formData.facultyId,
             formData.day
         )
@@ -916,6 +1033,31 @@ function AddScheduleModal({
 
             return false;
 
+        }
+
+        if (
+            !programHeadMode &&
+            (activeAcademicPeriodId || activeSemester)
+        ) {
+            return activePeriodSchedules.some((schedule) => {
+                if (
+                    Number(schedule.roomId ?? schedule.room?.id) !==
+                    Number(room.id)
+                ) {
+                    return false;
+                }
+
+                if (schedule.day !== formData.day) {
+                    return false;
+                }
+
+                return timesOverlap(
+                    formData.startTime,
+                    formData.endTime,
+                    schedule.startTime,
+                    schedule.endTime
+                );
+            });
         }
 
         return room.schedules?.some(
@@ -1420,14 +1562,45 @@ function AddScheduleModal({
                                 </div>
 
                                 {/* ---------------------------------
+                                    SEMESTER
+                                --------------------------------- */}
+
+                                <div className="form-group">
+
+                                    <label htmlFor="add-schedule-semester">SEMESTER</label>
+
+                                    <select
+                                        id="add-schedule-semester"
+                                        name="semester"
+                                        value={formData.semester}
+                                        onChange={handleChange}
+                                        disabled={loading}
+                                    >
+                                        <option value="">All Active Semesters</option>
+
+                                        {SEMESTERS.map((semesterOption) => (
+                                            <option
+                                                key={semesterOption.value}
+                                                value={semesterOption.value}
+                                            >
+                                                {semesterOption.label}
+                                            </option>
+                                        ))}
+                                    </select>
+
+                                </div>
+
+                                {/* ---------------------------------
                                     PRIMARY SECTION
                                 --------------------------------- */}
 
                                 <div className="form-group">
 
-                                    <label>PRIMARY SECTION</label>
+                                    <label htmlFor="add-schedule-primary-section">PRIMARY SECTION</label>
 
                                     <select
+                                        id="add-schedule-primary-section"
+                                        name="sectionId"
                                         value={formData.sectionId}
                                         onChange={(event) =>
                                             handlePrimarySectionChange(event.target.value)
@@ -1436,14 +1609,23 @@ function AddScheduleModal({
                                     >
                                         <option value="">Select Primary Section</option>
 
-                                        {primarySections.map((section) => (
-                                            <option
-                                                key={section.id}
-                                                value={section.id}
-                                            >
-                                                {section.name}
-                                            </option>
-                                        ))}
+                                        {primarySections.map((section) => {
+                                            const sectionSemesterLabel = formatSemester(
+                                                getSectionSemester(section)
+                                            );
+
+                                            return (
+                                                <option
+                                                    key={section.id}
+                                                    value={section.id}
+                                                >
+                                                    {section.name}
+                                                    {sectionSemesterLabel
+                                                        ? ` — ${sectionSemesterLabel}`
+                                                        : ""}
+                                                </option>
+                                            );
+                                        })}
                                     </select>
 
                                 </div>
@@ -1579,7 +1761,9 @@ function AddScheduleModal({
                                                 {searchedCourses.length === 0 ? (
 
                                                     <div className="subject-search-empty">
-                                                        No subjects found.
+                                                        {activeSemester
+                                                            ? `No ${formatSemester(activeSemester)} subjects found.`
+                                                            : "No subjects found."}
                                                     </div>
 
                                                 ) : (
@@ -1628,6 +1812,12 @@ function AddScheduleModal({
                                         )}
 
                                     </div>
+
+                                    {selectedSections.length > 0 && activeSemester && (
+                                        <span className="availability-hint">
+                                            Showing {formatSemester(activeSemester)} subjects for the selected section(s).
+                                        </span>
+                                    )}
 
                                 </div>
 

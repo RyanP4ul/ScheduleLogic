@@ -95,6 +95,25 @@ export const restoreCourse =
 
 
  // ============================================================
+ // VALIDATE BULK IMPORT COURSES (PREVIEW)
+ // ============================================================
+
+export const validateBulkImportCourses = async (courses) => {
+
+    return api("/courses/bulk-import/validate", {
+
+        method: "POST",
+
+        body: JSON.stringify({
+            courses
+        })
+
+    });
+
+};
+
+
+ // ============================================================
  // BULK IMPORT COURSES
  // ============================================================
 

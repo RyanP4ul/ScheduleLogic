@@ -49,7 +49,7 @@
             "updatedAt": "2026-11-23T13:05:47.202Z"
         },
         "_count": {
-            "schedules": 13
+            "schedules": 6
         }
     },
     {
@@ -155,7 +155,7 @@
             "updatedAt": "2026-11-23T13:05:47.202Z"
         },
         "_count": {
-            "schedules": 12
+            "schedules": 9
         }
     }
 ]

@@ -497,18 +497,34 @@ const createCourse = async (req, res) => {
                                 curriculumCourses: {
 
                                     create: curriculumAssignments.map(
-                                        assignment => ({
+                                        assignment => {
+                                            const normalizedTrack = assignment.track
+                                                ? assignment.track.trim().toUpperCase()
+                                                : null;
 
-                                            curriculumId:
-                                                assignment.curriculumId,
+                                            return {
+                                                curriculumId:
+                                                    assignment.curriculumId,
 
-                                            yearLevel:
-                                                assignment.yearLevel,
+                                                yearLevel:
+                                                    assignment.yearLevel ?? null,
 
-                                            semester:
-                                                assignment.semester
+                                                semester:
+                                                    assignment.semester ?? null,
 
-                                        })
+                                                track:
+                                                    normalizedTrack,
+
+                                                isTrackElective:
+                                                    Boolean(assignment.isTrackElective ?? normalizedTrack),
+
+                                                isElectiveSlot:
+                                                    Boolean(
+                                                        assignment.isElectiveSlot ??
+                                                        (category === "ELECTIVE" && !normalizedTrack && assignment.yearLevel != null && assignment.semester != null)
+                                                    )
+                                            };
+                                        }
                                     )
 
                                 }
@@ -586,6 +602,1312 @@ const createCourse = async (req, res) => {
 
 
 // ============================================================
+// BULK IMPORT HELPERS
+// ============================================================
+
+const DEPARTMENT_ALIASES = {
+    "TOURISM AND HOSPITALITY MANAGEMENT": "TMHM",
+    "BUSINESS AND MANAGEMENT": "BUSINESS MANAGEMENT"
+};
+
+const CATEGORY_ALIASES = {
+    "GENERAL EDUCATION": "GE"
+};
+
+const normalizeDepartmentValue = (value) => {
+    const normalized = String(value || "").trim().toUpperCase();
+    return DEPARTMENT_ALIASES[normalized] || normalized;
+};
+
+const normalizeCategoryValue = (value) => {
+    const normalized = String(value || "MAJOR").trim().toUpperCase();
+    return CATEGORY_ALIASES[normalized] || normalized;
+};
+
+const VALID_CATEGORIES = [
+    "MAJOR",
+    "GE",
+    "ELECTIVE",
+    "OTHER"
+];
+
+const VALID_SEMESTERS = [
+    "FIRST",
+    "SECOND",
+    "SUMMER"
+];
+
+const formatAssignmentSummary = (assignment) => {
+    const parts = [];
+
+    if (assignment.yearLevel != null) {
+        parts.push(`Year ${assignment.yearLevel}`);
+    }
+
+    if (assignment.semester) {
+        parts.push(assignment.semester);
+    }
+
+    if (assignment.track) {
+        parts.push(`Track: ${assignment.track}`);
+    }
+
+    if (assignment.yearLevel == null && !assignment.semester) {
+        return parts.length > 0 ? `Unplaced, ${parts.join(", ")}` : "Unplaced";
+    }
+
+    return parts.length > 0 ? parts.join(", ") : "Unplaced";
+};
+
+const formatCurriculumLabel = (curriculum) => {
+    if (!curriculum) {
+        return "";
+    }
+
+    const displayId = (curriculum.displayId || "").trim();
+    const programCode = (curriculum.program?.code || "").trim().toUpperCase();
+    const versionName = (curriculum.versionName || "").trim();
+
+    if (!programCode || !versionName) {
+        return displayId || versionName || programCode;
+    }
+
+    const composite = versionName.toUpperCase().startsWith(`${programCode}-`)
+        ? versionName
+        : `${programCode}-${versionName}`;
+
+    return displayId ? `${displayId} (${composite})` : composite;
+};
+
+const parseCurriculumAssignmentToken = (rawAssignment, category) => {
+    const parts = rawAssignment.split(":").map(value => value.trim());
+
+    if (parts.length !== 3 && parts.length !== 4) {
+        return {
+            error: `Invalid curriculum assignment format: ${rawAssignment}`
+        };
+    }
+
+    const rawRef = parts[0];
+    const ref = rawRef.toUpperCase();
+
+    if (!ref) {
+        return {
+            error: `Missing curriculum identifier in assignment: ${rawAssignment}`
+        };
+    }
+
+    // Track elective without fixed year/semester placement:
+    // <CURRICULUM_REF>:ELECTIVE:<TRACK>
+    if (parts.length === 3 && parts[1].toUpperCase() === "ELECTIVE") {
+        const track = parts[2].toUpperCase();
+
+        if (!track) {
+            return {
+                error: `Missing elective track in assignment: ${rawAssignment}`
+            };
+        }
+
+        return {
+            assignment: {
+                rawAssignment,
+                rawRef,
+                ref,
+                yearLevel: null,
+                semester: null,
+                track,
+                isTrackElective: true,
+                isElectiveSlot: false
+            }
+        };
+    }
+
+    const yearLevel = Number(parts[1]);
+    const semester = parts[2].toUpperCase();
+
+    if (!Number.isInteger(yearLevel) || yearLevel < 1 || yearLevel > 4) {
+        return {
+            error: `Invalid year level in assignment: ${rawAssignment}`
+        };
+    }
+
+    if (!VALID_SEMESTERS.includes(semester)) {
+        return {
+            error: `Invalid semester in assignment: ${rawAssignment}`
+        };
+    }
+
+    // Placed track elective:
+    // <CURRICULUM_REF>:<YEAR>:<SEMESTER>:<TRACK>
+    if (parts.length === 4) {
+        const track = parts[3].toUpperCase();
+
+        if (!track) {
+            return {
+                error: `Missing elective track in assignment: ${rawAssignment}`
+            };
+        }
+
+        return {
+            assignment: {
+                rawAssignment,
+                rawRef,
+                ref,
+                yearLevel,
+                semester,
+                track,
+                isTrackElective: true,
+                isElectiveSlot: false
+            }
+        };
+    }
+
+    // Standard placed assignment:
+    // <CURRICULUM_REF>:<YEAR>:<SEMESTER>
+    return {
+        assignment: {
+            rawAssignment,
+            rawRef,
+            ref,
+            yearLevel,
+            semester,
+            track: null,
+            isTrackElective: false,
+            isElectiveSlot: category === "ELECTIVE"
+        }
+    };
+};
+
+const parseProgramVersionCurriculumRef = (rawRef) => {
+    const ref = String(rawRef || "").trim().toUpperCase();
+
+    if (/^CUR-\d+$/.test(ref)) {
+        return null;
+    }
+
+    const dashIndex = ref.indexOf("-");
+    if (dashIndex <= 0 || dashIndex >= ref.length - 1) {
+        return null;
+    }
+
+    const programCode = ref.slice(0, dashIndex).trim();
+    const versionName = ref.slice(dashIndex + 1).trim();
+
+    if (!programCode || !versionName) {
+        return null;
+    }
+
+    return {
+        key: `${programCode}-${versionName}`,
+        programCode,
+        versionName
+    };
+};
+
+const matchesCompositeCurriculumRef = (curriculum, normalizedRef) => {
+    const programCode = (curriculum.program?.code || "").trim().toUpperCase();
+    const versionName = (curriculum.versionName || "").trim().toUpperCase();
+
+    if (!programCode || !versionName) {
+        return false;
+    }
+
+    if (`${programCode}-${versionName}` === normalizedRef) {
+        return true;
+    }
+
+    if (
+        versionName === normalizedRef &&
+        versionName.startsWith(`${programCode}-`)
+    ) {
+        return true;
+    }
+
+    return false;
+};
+
+const resolveCurriculumReference = (ref, allCurriculums, activeCurriculums) => {
+    const normalizedRef = ref.trim().toUpperCase();
+
+    // 1. Exact displayId match (e.g. CUR-0008)
+    const displayIdMatches = allCurriculums.filter(
+        (curriculum) =>
+            curriculum.displayId.trim().toUpperCase() === normalizedRef
+    );
+
+    if (displayIdMatches.length === 1) {
+        return { status: "matched", curriculum: displayIdMatches[0] };
+    }
+
+    if (displayIdMatches.length > 1) {
+        return { status: "ambiguous", matches: displayIdMatches };
+    }
+
+    // 2. Program code + versionName match (e.g. BSCPE-22-01)
+    const compositeMatches = activeCurriculums.filter((curriculum) =>
+        matchesCompositeCurriculumRef(curriculum, normalizedRef)
+    );
+
+    if (compositeMatches.length === 1) {
+        return { status: "matched", curriculum: compositeMatches[0] };
+    }
+
+    if (compositeMatches.length > 1) {
+        return { status: "ambiguous", matches: compositeMatches };
+    }
+
+    return { status: "missing", matches: [] };
+};
+
+const describeMissingCurriculumReference = (rawRef, allCurriculums, existingProgramMap) => {
+    const normalizedRef = String(rawRef || "").trim().toUpperCase();
+
+    if (/^CUR-\d+$/.test(normalizedRef)) {
+        return {
+            issueType: "MISSING_CURRICULUM",
+            reason: `Curriculum "${rawRef}" was not found.`
+        };
+    }
+
+    const parsedRef = parseProgramVersionCurriculumRef(rawRef);
+
+    if (!parsedRef) {
+        return {
+            issueType: "MISSING_CURRICULUM",
+            reason: `Curriculum "${rawRef}" was not found.`
+        };
+    }
+
+    const program = existingProgramMap.get(parsedRef.programCode);
+
+    if (!program) {
+        return {
+            issueType: "MISSING_PROGRAM",
+            reason: `Program "${parsedRef.programCode}" was not found for curriculum reference "${rawRef}".`
+        };
+    }
+
+    if (program.status && program.status !== "ACTIVE") {
+        return {
+            issueType: "MISSING_PROGRAM",
+            reason: `Program "${parsedRef.programCode}" is archived for curriculum reference "${rawRef}".`
+        };
+    }
+
+    const archivedMatch = allCurriculums.find((curriculum) =>
+        matchesCompositeCurriculumRef(curriculum, normalizedRef)
+    );
+
+    if (archivedMatch) {
+        return {
+            issueType: "MISSING_CURRICULUM",
+            reason: `Curriculum "${rawRef}" (${archivedMatch.displayId}) for program "${parsedRef.programCode}" is archived and not active.`
+        };
+    }
+
+    return {
+        issueType: "MISSING_CURRICULUM",
+        reason: `Curriculum "${rawRef}" (version "${parsedRef.versionName}") was not found for program "${parsedRef.programCode}".`
+    };
+};
+
+const buildCurriculumReferenceIndex = (curriculum) => {
+    const refCourses = curriculum.curriculumCourses || [];
+    const refElectiveRequirements = curriculum.electiveRequirements || [];
+
+    const approvedCoursesByCode = new Map();
+    const approvedElectiveReqByCode = new Map();
+    const approvedElectiveTracksByCode = new Map();
+    const allApprovedTracks = new Set();
+
+    const addApprovedTrack = (courseCode, trackValue) => {
+        const normalizedCode = String(courseCode || "").trim().toUpperCase();
+        const normalizedTrack = trackValue ? String(trackValue).trim().toUpperCase() : "";
+
+        if (!normalizedCode || !normalizedTrack) {
+            return;
+        }
+
+        if (!approvedElectiveTracksByCode.has(normalizedCode)) {
+            approvedElectiveTracksByCode.set(normalizedCode, new Set());
+        }
+
+        approvedElectiveTracksByCode.get(normalizedCode).add(normalizedTrack);
+        allApprovedTracks.add(normalizedTrack);
+    };
+
+    for (const cc of refCourses) {
+        const courseCode = String(cc.course?.code || "").trim().toUpperCase();
+        if (!courseCode) {
+            continue;
+        }
+
+        approvedCoursesByCode.set(courseCode, cc);
+
+        if (cc.isTrackElective && cc.track) {
+            addApprovedTrack(courseCode, cc.track);
+        }
+    }
+
+    for (const req of refElectiveRequirements) {
+        const reqCode = String(req.code || "").trim().toUpperCase();
+        if (reqCode) {
+            approvedElectiveReqByCode.set(reqCode, req);
+        }
+
+        const slotCode = String(req.slotCourse?.code || "").trim().toUpperCase();
+        if (slotCode) {
+            approvedElectiveReqByCode.set(slotCode, req);
+        }
+
+        if (req.track) {
+            allApprovedTracks.add(String(req.track).trim().toUpperCase());
+        }
+
+        for (const option of req.eligibleCourses || []) {
+            const optionCode = option.course?.code;
+            const optionTrack = option.track || req.track;
+            if (optionCode && optionTrack) {
+                addApprovedTrack(optionCode, optionTrack);
+            }
+        }
+    }
+
+    const hasRegularReference = refCourses.length > 0;
+    const hasElectiveSlotReference =
+        refElectiveRequirements.length > 0 ||
+        refCourses.some((cc) => cc.isElectiveSlot);
+    const hasTrackElectiveReference =
+        approvedElectiveTracksByCode.size > 0 ||
+        refElectiveRequirements.some(
+            (req) => (req.eligibleCourses || []).length > 0
+        );
+
+    return {
+        curriculum,
+        label: formatCurriculumLabel(curriculum),
+        approvedCoursesByCode,
+        approvedElectiveReqByCode,
+        approvedElectiveTracksByCode,
+        allApprovedTracks,
+        hasRegularReference,
+        hasElectiveSlotReference,
+        hasTrackElectiveReference,
+        hasAnyReference:
+            hasRegularReference ||
+            hasElectiveSlotReference ||
+            hasTrackElectiveReference
+    };
+};
+
+const validateAssignmentAgainstApprovedReference = ({
+    course,
+    assignment,
+    referenceIndex
+}) => {
+    const curriculumLabel = referenceIndex.label;
+    const submittedPlacement = formatAssignmentSummary(assignment);
+    const code = course.code;
+
+    const isUnplacedTrackElective =
+        assignment.isTrackElective &&
+        assignment.yearLevel == null &&
+        !assignment.semester;
+
+    const approvedReq = referenceIndex.approvedElectiveReqByCode.get(code) || null;
+    const approvedCourse = referenceIndex.approvedCoursesByCode.get(code) || null;
+    const approvedTracksSet = referenceIndex.approvedElectiveTracksByCode.get(code) || null;
+
+    // 1. Unplaced track elective (<CUR_REF>:ELECTIVE:<TRACK>)
+    if (isUnplacedTrackElective) {
+        if (!referenceIndex.hasAnyReference) {
+            return {
+                valid: false,
+                issueType: "MISSING_REFERENCE",
+                expectedPlacement: null,
+                reason: `Approved curriculum reference for ${curriculumLabel} is missing; track elective assignment could not be verified.`
+            };
+        }
+
+        if (!referenceIndex.hasTrackElectiveReference) {
+            return {
+                valid: false,
+                issueType: "MISSING_REFERENCE",
+                expectedPlacement: null,
+                reason: `Approved elective track reference for ${curriculumLabel} is missing; track elective assignment could not be verified.`
+            };
+        }
+
+        if (approvedTracksSet && approvedTracksSet.has(assignment.track)) {
+            return { valid: true };
+        }
+
+        if (approvedTracksSet && approvedTracksSet.size > 0) {
+            const approvedTracks = Array.from(approvedTracksSet).sort();
+            const expectedPlacement = approvedTracks
+                .map((track) => `Unplaced, Track: ${track}`)
+                .join(" / ");
+
+            return {
+                valid: false,
+                issueType: "TRACK_MISMATCH",
+                expectedPlacement,
+                reason: `Subject "${code}" is not approved for track "${assignment.track}" in ${curriculumLabel}.`
+            };
+        }
+
+        if (approvedReq) {
+            const expectedPlacement = formatAssignmentSummary({
+                yearLevel: approvedReq.yearLevel,
+                semester: approvedReq.semester,
+                track: approvedReq.track ? approvedReq.track.trim().toUpperCase() : null
+            });
+
+            return {
+                valid: false,
+                issueType: "PLACEMENT_MISMATCH",
+                expectedPlacement,
+                reason: `Subject "${code}" is approved as a placed elective slot in ${curriculumLabel}, not as an unplaced track elective.`
+            };
+        }
+
+        if (approvedCourse) {
+            const expectedPlacement = formatAssignmentSummary({
+                yearLevel: approvedCourse.yearLevel,
+                semester: approvedCourse.semester,
+                track: approvedCourse.track ? approvedCourse.track.trim().toUpperCase() : null
+            });
+
+            return {
+                valid: false,
+                issueType: "PLACEMENT_MISMATCH",
+                expectedPlacement,
+                reason: `Subject "${code}" is approved as a placed subject in ${curriculumLabel}, not as an unplaced track elective.`
+            };
+        }
+
+        if (!referenceIndex.allApprovedTracks.has(assignment.track)) {
+            return {
+                valid: false,
+                issueType: "NOT_APPROVED",
+                expectedPlacement: null,
+                reason: `Track "${assignment.track}" and subject "${code}" are not approved in ${curriculumLabel}.`
+            };
+        }
+
+        return {
+            valid: false,
+            issueType: "NOT_APPROVED",
+            expectedPlacement: null,
+            reason: `Subject "${code}" is not an approved eligible elective for track "${assignment.track}" in ${curriculumLabel}.`
+        };
+    }
+
+    // 2. Placed elective slot (category === "ELECTIVE" without track OR matches an approved elective requirement)
+    const isPlacedElectiveSlot =
+        assignment.isElectiveSlot ||
+        Boolean(approvedReq) ||
+        Boolean(approvedCourse?.isElectiveSlot);
+
+    if (isPlacedElectiveSlot) {
+        if (!referenceIndex.hasAnyReference) {
+            return {
+                valid: false,
+                issueType: "MISSING_REFERENCE",
+                expectedPlacement: null,
+                reason: `Approved curriculum reference for ${curriculumLabel} is missing; elective slot assignment could not be verified.`
+            };
+        }
+
+        if (!referenceIndex.hasElectiveSlotReference) {
+            if (approvedCourse && !approvedCourse.isElectiveSlot) {
+                const expectedPlacement = formatAssignmentSummary({
+                    yearLevel: approvedCourse.yearLevel,
+                    semester: approvedCourse.semester,
+                    track: approvedCourse.track ? approvedCourse.track.trim().toUpperCase() : null
+                });
+
+                return {
+                    valid: false,
+                    issueType: "PLACEMENT_MISMATCH",
+                    expectedPlacement,
+                    reason: `Subject "${code}" is approved as a regular subject in ${curriculumLabel}, not as an elective slot.`
+                };
+            }
+
+            return {
+                valid: false,
+                issueType: "MISSING_REFERENCE",
+                expectedPlacement: null,
+                reason: `Approved elective requirement reference for ${curriculumLabel} is missing; elective slot assignment could not be verified.`
+            };
+        }
+
+        const slotRef = approvedReq || (approvedCourse?.isElectiveSlot ? approvedCourse : null);
+
+        if (!slotRef) {
+            if (approvedTracksSet && approvedTracksSet.size > 0) {
+                const expectedPlacement = Array.from(approvedTracksSet)
+                    .sort()
+                    .map((track) => `Unplaced, Track: ${track}`)
+                    .join(" / ");
+
+                return {
+                    valid: false,
+                    issueType: "PLACEMENT_MISMATCH",
+                    expectedPlacement,
+                    reason: `Subject "${code}" is approved as an unplaced track elective in ${curriculumLabel}, not as a placed elective slot.`
+                };
+            }
+
+            if (approvedCourse) {
+                const expectedPlacement = formatAssignmentSummary({
+                    yearLevel: approvedCourse.yearLevel,
+                    semester: approvedCourse.semester,
+                    track: approvedCourse.track ? approvedCourse.track.trim().toUpperCase() : null
+                });
+
+                return {
+                    valid: false,
+                    issueType: "PLACEMENT_MISMATCH",
+                    expectedPlacement,
+                    reason: `Subject "${code}" is approved as a regular subject in ${curriculumLabel}, not as an elective slot.`
+                };
+            }
+
+            return {
+                valid: false,
+                issueType: "NOT_APPROVED",
+                expectedPlacement: null,
+                reason: `Elective slot "${code}" is not approved in ${curriculumLabel}.`
+            };
+        }
+
+        const expectedYear = slotRef.yearLevel ?? null;
+        const expectedSemester = slotRef.semester ?? null;
+        const expectedTrack = slotRef.track ? slotRef.track.trim().toUpperCase() : null;
+
+        const submittedYear = assignment.yearLevel ?? null;
+        const submittedSemester = assignment.semester ?? null;
+        const submittedTrack = assignment.track ? assignment.track.trim().toUpperCase() : null;
+
+        if (
+            expectedYear !== submittedYear ||
+            expectedSemester !== submittedSemester ||
+            expectedTrack !== submittedTrack
+        ) {
+            const expectedPlacement = formatAssignmentSummary({
+                yearLevel: expectedYear,
+                semester: expectedSemester,
+                track: expectedTrack
+            });
+
+            return {
+                valid: false,
+                issueType: "PLACEMENT_MISMATCH",
+                expectedPlacement,
+                reason: `Elective slot "${code}" in ${curriculumLabel} does not match the approved elective requirement (${submittedPlacement} submitted).`
+            };
+        }
+
+        return {
+            valid: true,
+            isElectiveSlot: true
+        };
+    }
+
+    // 3. Regular placed subject or placed track elective (<CUR_REF>:<YEAR>:<SEMESTER>[:<TRACK>])
+    if (!referenceIndex.hasAnyReference) {
+        return {
+            valid: false,
+            issueType: "MISSING_REFERENCE",
+            expectedPlacement: null,
+            reason: `Approved curriculum reference for ${curriculumLabel} is missing; assignment could not be verified.`
+        };
+    }
+
+    if (!approvedCourse) {
+        if (approvedTracksSet && approvedTracksSet.size > 0) {
+            const expectedPlacement = Array.from(approvedTracksSet)
+                .sort()
+                .map((track) => `Unplaced, Track: ${track}`)
+                .join(" / ");
+
+            return {
+                valid: false,
+                issueType: "PLACEMENT_MISMATCH",
+                expectedPlacement,
+                reason: `Subject "${code}" is approved as an unplaced track elective in ${curriculumLabel}, not at ${submittedPlacement}.`
+            };
+        }
+
+        return {
+            valid: false,
+            issueType: "NOT_APPROVED",
+            expectedPlacement: null,
+            reason: `Subject "${code}" is not approved in ${curriculumLabel}.`
+        };
+    }
+
+    const expectedYear = approvedCourse.yearLevel ?? null;
+    const expectedSemester = approvedCourse.semester ?? null;
+    const expectedTrack = approvedCourse.track
+        ? approvedCourse.track.trim().toUpperCase()
+        : null;
+
+    const submittedYear = assignment.yearLevel ?? null;
+    const submittedSemester = assignment.semester ?? null;
+    const submittedTrack = assignment.track
+        ? assignment.track.trim().toUpperCase()
+        : null;
+
+    if (
+        expectedYear !== submittedYear ||
+        expectedSemester !== submittedSemester ||
+        expectedTrack !== submittedTrack
+    ) {
+        const expectedPlacement = formatAssignmentSummary({
+            yearLevel: expectedYear,
+            semester: expectedSemester,
+            track: expectedTrack
+        });
+
+        return {
+            valid: false,
+            issueType: "PLACEMENT_MISMATCH",
+            expectedPlacement,
+            reason: `Subject "${code}" is approved for a different placement in ${curriculumLabel} (${submittedPlacement} submitted).`
+        };
+    }
+
+    return { valid: true };
+};
+
+// ============================================================
+// SHARED BULK IMPORT VALIDATOR (READ-ONLY — ZERO DB WRITES)
+// ============================================================
+
+const validateBulkImportCourses = async (courses) => {
+    const rowIssuesMap = new Map();
+
+    const addRowIssue = (row, code, reason, meta = {}) => {
+        if (!rowIssuesMap.has(row)) {
+            rowIssuesMap.set(row, {
+                row,
+                code: code || null,
+                issues: [],
+                details: []
+            });
+        }
+
+        const entry = rowIssuesMap.get(row);
+
+        const curriculumRef = meta.curriculumRef || null;
+        const resolvedCurriculum = meta.resolvedCurriculum || null;
+        const submittedPlacement = meta.submittedPlacement || null;
+        const expectedPlacement = meta.expectedPlacement || null;
+        const issueType = meta.issueType || "VALIDATION_ERROR";
+
+        const prefixParts = [];
+        if (curriculumRef) {
+            prefixParts.push(curriculumRef);
+        }
+        if (submittedPlacement) {
+            prefixParts.push(`[${submittedPlacement}]`);
+        }
+
+        const expectedSuffix = expectedPlacement
+            ? ` Expected: ${expectedPlacement}.`
+            : "";
+
+        const formattedIssue = prefixParts.length > 0
+            ? `${prefixParts.join(" ")}: ${reason}${expectedSuffix}`
+            : `${reason}${expectedSuffix}`;
+
+        entry.issues.push(formattedIssue);
+        entry.details.push({
+            row,
+            code: code || null,
+            curriculumRef,
+            resolvedCurriculum,
+            submittedPlacement,
+            expectedPlacement,
+            reason,
+            issueType
+        });
+    };
+
+    const normalizedCourses = courses.map((course, index) => {
+        const parsedCsvRow = Number(course.csvRow ?? course.row);
+        const row =
+            Number.isInteger(parsedCsvRow) && parsedCsvRow >= 2
+                ? parsedCsvRow
+                : index + 2;
+
+        const code = String(course.code || "").trim().toUpperCase();
+        const name = String(course.name || "").trim();
+        const department = normalizeDepartmentValue(course.department);
+        const category = normalizeCategoryValue(course.category);
+
+        const parseInteger = (value) => {
+            if (value === undefined || value === null || String(value).trim() === "") {
+                return NaN;
+            }
+
+            const parsed = Number(value);
+
+            return Number.isInteger(parsed) ? parsed : NaN;
+        };
+
+        const units = parseInteger(course.units);
+        const lectureHours = parseInteger(course.lectureHours);
+        const laboratoryHours = parseInteger(course.laboratoryHours);
+
+        if (!code) addRowIssue(row, code, "Course code is required.");
+        if (!name) addRowIssue(row, code, "Course name is required.");
+
+        if (!VALID_DEPARTMENTS.includes(department)) {
+            addRowIssue(row, code, `Invalid department "${department || ""}".`);
+        }
+
+        if (!VALID_CATEGORIES.includes(category)) {
+            addRowIssue(row, code, `Invalid category "${category || ""}".`);
+        }
+
+        if (!Number.isInteger(units) || units <= 0) {
+            addRowIssue(row, code, "Units must be a positive integer.");
+        }
+
+        if (!Number.isInteger(lectureHours) || lectureHours < 0) {
+            addRowIssue(row, code, "Lecture hours must be a non-negative integer.");
+        }
+
+        if (!Number.isInteger(laboratoryHours) || laboratoryHours < 0) {
+            addRowIssue(row, code, "Laboratory hours must be a non-negative integer.");
+        }
+
+        // ------------------------------------------------
+        // CURRICULUM ASSIGNMENTS
+        // Formats:
+        //   CUR-0008:1:FIRST
+        //   BSCPE-22-01:1:FIRST
+        //   BSCPE-22-01:ELECTIVE:ROBOTICS
+        //   BSCPE-22-01:3:FIRST:ROBOTICS
+        // ------------------------------------------------
+
+        const rawAssignments = String(
+            course.curriculumAssignments || ""
+        ).trim();
+
+        const assignments = rawAssignments
+            ? rawAssignments.split(";").map(value => value.trim())
+            : [];
+
+        const parsedAssignments = [];
+
+        if (assignments.length === 0 || assignments.some(value => !value)) {
+            addRowIssue(row, code, "At least one valid curriculum assignment is required.");
+        }
+
+        assignments.forEach((assignment) => {
+            if (!assignment) {
+                return;
+            }
+
+            const parsed = parseCurriculumAssignmentToken(
+                assignment,
+                category
+            );
+
+            if (parsed.error) {
+                const rawParts = assignment.split(":").map(value => value.trim());
+                addRowIssue(row, code, parsed.error, {
+                    curriculumRef: rawParts[0] || assignment,
+                    submittedPlacement: rawParts.slice(1).join(":") || assignment,
+                    issueType: "INVALID_FORMAT"
+                });
+                return;
+            }
+
+            parsedAssignments.push(parsed.assignment);
+        });
+
+        // ------------------------------------------------
+        // PREREQUISITE COURSE CODES
+        // ------------------------------------------------
+
+        const prerequisiteCodes = String(
+            course.prerequisiteCodes || ""
+        )
+            .split(";")
+            .map(value => value.trim().toUpperCase())
+            .filter(Boolean);
+
+        if (new Set(prerequisiteCodes).size !== prerequisiteCodes.length) {
+            addRowIssue(row, code, "Duplicate prerequisite codes are not allowed.");
+        }
+
+        if (prerequisiteCodes.includes(code)) {
+            addRowIssue(row, code, "A course cannot be its own prerequisite.");
+        }
+
+        return {
+            row,
+            code,
+            name,
+            department,
+            category,
+            units,
+            lectureHours,
+            laboratoryHours,
+            assignments: parsedAssignments,
+            prerequisiteCodes
+        };
+    });
+
+    // ----------------------------------------------------
+    // DUPLICATE COURSE CODES WITHIN THE CSV
+    // ----------------------------------------------------
+
+    const csvCodeCounts = new Map();
+
+    normalizedCourses.forEach((course) => {
+        if (!course.code) return;
+
+        csvCodeCounts.set(
+            course.code,
+            (csvCodeCounts.get(course.code) || 0) + 1
+        );
+    });
+
+    normalizedCourses.forEach((course) => {
+        if (course.code && csvCodeCounts.get(course.code) > 1) {
+            addRowIssue(
+                course.row,
+                course.code,
+                "Duplicate course code in the uploaded file.",
+                { issueType: "DUPLICATE_COURSE" }
+            );
+        }
+    });
+
+    // ----------------------------------------------------
+    // LOAD EXISTING COURSES, CURRICULA (WITH APPROVED REFS), AND PROGRAMS
+    // ----------------------------------------------------
+
+    const [existingCourses, allCurriculums, existingPrograms] = await Promise.all([
+        prisma.course.findMany({
+            select: {
+                id: true,
+                code: true,
+                name: true,
+                curriculumCourses: {
+                    select: {
+                        id: true,
+                        curriculumId: true,
+                        yearLevel: true,
+                        semester: true,
+                        track: true,
+                        isTrackElective: true,
+                        isElectiveSlot: true
+                    }
+                }
+            }
+        }),
+
+        prisma.curriculum.findMany({
+            select: {
+                id: true,
+                displayId: true,
+                versionName: true,
+                academicPeriodId: true,
+                academicPeriod: {
+                    select: {
+                        status: true
+                    }
+                },
+                program: {
+                    select: {
+                        id: true,
+                        code: true,
+                        name: true,
+                        status: true
+                    }
+                },
+                curriculumCourses: {
+                    select: {
+                        id: true,
+                        courseId: true,
+                        yearLevel: true,
+                        semester: true,
+                        track: true,
+                        isTrackElective: true,
+                        isElectiveSlot: true,
+                        course: {
+                            select: {
+                                id: true,
+                                code: true,
+                                name: true,
+                                category: true
+                            }
+                        }
+                    }
+                },
+                electiveRequirements: {
+                    select: {
+                        id: true,
+                        code: true,
+                        name: true,
+                        slotCourseId: true,
+                        yearLevel: true,
+                        semester: true,
+                        track: true,
+                        slotCourse: {
+                            select: {
+                                id: true,
+                                code: true
+                            }
+                        },
+                        eligibleCourses: {
+                            select: {
+                                id: true,
+                                courseId: true,
+                                track: true,
+                                course: {
+                                    select: {
+                                        id: true,
+                                        code: true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }),
+
+        prisma.program.findMany({
+            select: {
+                id: true,
+                code: true,
+                name: true,
+                status: true
+            }
+        })
+    ]);
+
+    const activeCurriculums = allCurriculums.filter(
+        (curriculum) =>
+            curriculum.academicPeriodId === null ||
+            curriculum.academicPeriod?.status === "ACTIVE"
+    );
+
+    const existingCourseMap = new Map(
+        existingCourses.map(course => [
+            course.code.trim().toUpperCase(),
+            course
+        ])
+    );
+
+    const existingProgramMap = new Map(
+        existingPrograms.map(program => [
+            program.code.trim().toUpperCase(),
+            program
+        ])
+    );
+
+    const curriculumReferenceIndexMap = new Map(
+        allCurriculums.map((curriculum) => [
+            curriculum.id,
+            buildCurriculumReferenceIndex(curriculum)
+        ])
+    );
+
+    // ----------------------------------------------------
+    // RESOLVE CURRICULUM REFERENCES & VALIDATE AGAINST APPROVED REFERENCES
+    // ----------------------------------------------------
+
+    normalizedCourses.forEach((course) => {
+        const seenCurriculumKeys = new Set();
+        const existingCourse = course.code
+            ? existingCourseMap.get(course.code)
+            : null;
+
+        course.isExisting = Boolean(existingCourse);
+        course.existingCourseId = existingCourse ? existingCourse.id : null;
+        course.resolvedAssignments = [];
+
+        const existingAssignmentByCurriculum = new Map(
+            (existingCourse?.curriculumCourses || []).map((item) => [
+                item.curriculumId,
+                item
+            ])
+        );
+
+        course.assignments.forEach((assignment) => {
+            const submittedPlacement = formatAssignmentSummary(assignment);
+            const resolution = resolveCurriculumReference(
+                assignment.ref,
+                allCurriculums,
+                activeCurriculums
+            );
+
+            if (resolution.status === "missing") {
+                const missingDetails = describeMissingCurriculumReference(
+                    assignment.rawRef,
+                    allCurriculums,
+                    existingProgramMap
+                );
+
+                addRowIssue(
+                    course.row,
+                    course.code,
+                    missingDetails.reason,
+                    {
+                        curriculumRef: assignment.rawRef,
+                        submittedPlacement,
+                        expectedPlacement: null,
+                        issueType: missingDetails.issueType
+                    }
+                );
+                return;
+            }
+
+            if (resolution.status === "ambiguous") {
+                const matchedIds = resolution.matches
+                    .map(item => item.displayId)
+                    .join(", ");
+
+                addRowIssue(
+                    course.row,
+                    course.code,
+                    `Ambiguous curriculum reference "${assignment.rawRef}" (matches ${matchedIds}). Use a specific CUR-xxxx ID.`,
+                    {
+                        curriculumRef: assignment.rawRef,
+                        submittedPlacement,
+                        expectedPlacement: null,
+                        issueType: "AMBIGUOUS_CURRICULUM"
+                    }
+                );
+                return;
+            }
+
+            const resolvedCurriculum = resolution.curriculum;
+            const resolvedLabel = formatCurriculumLabel(resolvedCurriculum);
+            const dedupeKey = `id:${resolvedCurriculum.id}`;
+
+            if (seenCurriculumKeys.has(dedupeKey)) {
+                addRowIssue(
+                    course.row,
+                    course.code,
+                    `Duplicate curriculum assignment for ${resolvedLabel}.`,
+                    {
+                        curriculumRef: assignment.rawRef,
+                        resolvedCurriculum: resolvedLabel,
+                        submittedPlacement,
+                        expectedPlacement: null,
+                        issueType: "DUPLICATE_CURRICULUM"
+                    }
+                );
+                return;
+            }
+
+            seenCurriculumKeys.add(dedupeKey);
+
+            // Validate full assignment against approved curriculum reference
+            const referenceIndex = curriculumReferenceIndexMap.get(resolvedCurriculum.id);
+            const referenceCheck = validateAssignmentAgainstApprovedReference({
+                course,
+                assignment,
+                referenceIndex
+            });
+
+            if (!referenceCheck.valid) {
+                addRowIssue(
+                    course.row,
+                    course.code,
+                    referenceCheck.reason,
+                    {
+                        curriculumRef: assignment.rawRef,
+                        resolvedCurriculum: resolvedLabel,
+                        submittedPlacement,
+                        expectedPlacement: referenceCheck.expectedPlacement,
+                        issueType: referenceCheck.issueType
+                    }
+                );
+                return;
+            }
+
+            const existingAssignment = existingAssignmentByCurriculum.get(
+                resolvedCurriculum.id
+            );
+
+            let alreadyExists = false;
+
+            if (existingAssignment) {
+                const existingYear = existingAssignment.yearLevel ?? null;
+                const existingSemester = existingAssignment.semester ?? null;
+                const existingTrack = existingAssignment.track
+                    ? existingAssignment.track.trim().toUpperCase()
+                    : null;
+
+                const incomingYear = assignment.yearLevel ?? null;
+                const incomingSemester = assignment.semester ?? null;
+                const incomingTrack = assignment.track
+                    ? assignment.track.trim().toUpperCase()
+                    : null;
+
+                if (
+                    existingYear !== incomingYear ||
+                    existingSemester !== incomingSemester ||
+                    existingTrack !== incomingTrack
+                ) {
+                    addRowIssue(
+                        course.row,
+                        course.code,
+                        `Existing curriculum assignment disagrees with submitted placement in ${resolvedLabel}.`,
+                        {
+                            curriculumRef: assignment.rawRef,
+                            resolvedCurriculum: resolvedLabel,
+                            submittedPlacement,
+                            expectedPlacement: formatAssignmentSummary(existingAssignment),
+                            issueType: "EXISTING_CONFLICT"
+                        }
+                    );
+                    return;
+                }
+
+                alreadyExists = true;
+            }
+
+            course.resolvedAssignments.push({
+                ...assignment,
+                isElectiveSlot: Boolean(
+                    assignment.isElectiveSlot || referenceCheck.isElectiveSlot
+                ),
+                curriculumId: resolvedCurriculum.id,
+                curriculumDisplayId: resolvedCurriculum.displayId,
+                alreadyExists
+            });
+        });
+    });
+
+    // ----------------------------------------------------
+    // COLLECT MISSING PREREQUISITE COURSES TO AUTO-CREATE
+    // (Preserved outside this change)
+    // ----------------------------------------------------
+
+    const csvCourseCodeSet = new Set(
+        normalizedCourses.map(course => course.code)
+    );
+
+    const missingPrereqCoursesToAutoCreate = new Map();
+
+    normalizedCourses.forEach((course) => {
+        if (course.isExisting) {
+            return;
+        }
+
+        course.prerequisiteCodes.forEach((prerequisiteCode) => {
+            const existsInDatabase =
+                existingCourseMap.has(prerequisiteCode);
+
+            const existsInCSV =
+                csvCourseCodeSet.has(prerequisiteCode);
+
+            if (!existsInDatabase && !existsInCSV && !missingPrereqCoursesToAutoCreate.has(prerequisiteCode)) {
+                missingPrereqCoursesToAutoCreate.set(prerequisiteCode, {
+                    code: prerequisiteCode,
+                    name: prerequisiteCode,
+                    department: VALID_DEPARTMENTS.includes(course.department)
+                        ? course.department
+                        : "GENERAL EDUCATION",
+                    category: "OTHER",
+                    units: 3,
+                    lectureHours: 3,
+                    laboratoryHours: 0
+                });
+            }
+        });
+    });
+
+    const errors = Array.from(rowIssuesMap.values()).sort(
+        (a, b) => a.row - b.row
+    );
+
+    const rowResults = normalizedCourses.map((course) => {
+        const issueEntry = rowIssuesMap.get(course.row);
+        return {
+            row: course.row,
+            code: course.code || null,
+            isExisting: course.isExisting,
+            status: issueEntry ? "blocked" : "valid",
+            issues: issueEntry ? issueEntry.issues : [],
+            details: issueEntry ? issueEntry.details : []
+        };
+    });
+
+    const newCoursesCount = normalizedCourses.filter((course) => !course.isExisting).length;
+    const existingCoursesCount = normalizedCourses.length - newCoursesCount;
+
+    return {
+        valid: errors.length === 0,
+        errors,
+        rowResults,
+        summary: {
+            totalRows: normalizedCourses.length,
+            validRows: normalizedCourses.length - errors.length,
+            blockedRows: errors.length,
+            newCourses: newCoursesCount,
+            existingCourses: existingCoursesCount
+        },
+        normalizedCourses,
+        existingCourseMap,
+        missingPrereqCoursesToAutoCreate
+    };
+};
+
+
+// ============================================================
+// VALIDATE BULK IMPORT COURSES (PREVIEW — ZERO DB WRITES)
+// ADMIN ONLY
+// ============================================================
+
+const validateBulkImportCoursesHandler = async (req, res) => {
+
+    try {
+
+        const { courses } = req.body;
+
+        if (!Array.isArray(courses) || courses.length === 0) {
+            return res.status(400).json({
+                message: "Please provide at least one course to validate."
+            });
+        }
+
+        const validation = await validateBulkImportCourses(courses);
+
+        return res.status(200).json({
+            valid: validation.valid,
+            summary: validation.summary,
+            errors: validation.errors,
+            rowResults: validation.rowResults
+        });
+
+    } catch (error) {
+
+        console.error("Validate bulk import courses error:", error);
+
+        return res.status(500).json({
+            message: "Failed to validate courses."
+        });
+
+    }
+
+};
+
+
+// ============================================================
 // BULK IMPORT COURSES
 // ADMIN ONLY
 // ============================================================
@@ -602,342 +1924,84 @@ const bulkImportCourses = async (req, res) => {
             });
         }
 
-        const errors = [];
+        const validation = await validateBulkImportCourses(courses);
 
-        const validCategories = [
-            "MAJOR",
-            "GE",
-            "OTHER"
-        ];
-
-        const validSemesters = [
-            "FIRST",
-            "SECOND",
-            "SUMMER"
-        ];
-
-        const normalizedCourses = courses.map((course, index) => {
-
-            const row = index + 2;
-            const issues = [];
-
-            const code = String(course.code || "").trim().toUpperCase();
-            const name = String(course.name || "").trim();
-            const department = String(course.department || "").trim().toUpperCase();
-            const category = String(course.category || "MAJOR").trim().toUpperCase();
-
-            const parseInteger = (value) => {
-                if (value === undefined || value === null || String(value).trim() === "") {
-                    return NaN;
-                }
-
-                const parsed = Number(value);
-
-                return Number.isInteger(parsed) ? parsed : NaN;
-            };
-
-            const units = parseInteger(course.units);
-            const lectureHours = parseInteger(course.lectureHours);
-            const laboratoryHours = parseInteger(course.laboratoryHours);
-
-            if (!code) issues.push("Course code is required.");
-            if (!name) issues.push("Course name is required.");
-
-            if (!VALID_DEPARTMENTS.includes(department)) {
-                issues.push("Invalid department.");
-            }
-
-            if (!validCategories.includes(category)) {
-                issues.push("Invalid category.");
-            }
-
-            if (!Number.isInteger(units) || units <= 0) {
-                issues.push("Units must be a positive integer.");
-            }
-
-            if (!Number.isInteger(lectureHours) || lectureHours < 0) {
-                issues.push("Lecture hours must be a non-negative integer.");
-            }
-
-            if (!Number.isInteger(laboratoryHours) || laboratoryHours < 0) {
-                issues.push("Laboratory hours must be a non-negative integer.");
-            }
-
-            // ------------------------------------------------
-            // CURRICULUM ASSIGNMENTS
-            // Format: CUR-0001:1:FIRST;CUR-0002:2:SECOND
-            // ------------------------------------------------
-
-            const rawAssignments = String(
-                course.curriculumAssignments || ""
-            ).trim();
-
-            const assignments = rawAssignments
-                ? rawAssignments.split(";").map(value => value.trim())
-                : [];
-
-            const parsedAssignments = [];
-            const assignedCurriculumIds = new Set();
-
-            if (assignments.length === 0 || assignments.some(value => !value)) {
-                issues.push("At least one valid curriculum assignment is required.");
-            }
-
-            assignments.forEach((assignment) => {
-
-                const parts = assignment.split(":").map(value => value.trim());
-
-                if (parts.length !== 3) {
-                    issues.push(`Invalid curriculum assignment format: ${assignment}`);
-                    return;
-                }
-
-                const [displayId, yearLevelValue, semesterValue] = parts;
-
-                const yearLevel = Number(yearLevelValue);
-                const semester = semesterValue.toUpperCase();
-
-                if (!displayId) {
-                    issues.push(`Missing curriculum ID in assignment: ${assignment}`);
-                    return;
-                }
-
-                if (
-                    !Number.isInteger(yearLevel) ||
-                    yearLevel < 1 ||
-                    yearLevel > 4
-                ) {
-                    issues.push(`Invalid year level in assignment: ${assignment}`);
-                    return;
-                }
-
-                if (!validSemesters.includes(semester)) {
-                    issues.push(`Invalid semester in assignment: ${assignment}`);
-                    return;
-                }
-
-                parsedAssignments.push({
-                    displayId: displayId.toUpperCase(),
-                    yearLevel,
-                    semester
-                });
-
-            });
-
-            // A course can only have one assignment per curriculum.
-            parsedAssignments.forEach((assignment) => {
-
-                if (assignedCurriculumIds.has(assignment.displayId)) {
-                    issues.push(
-                        `Duplicate curriculum assignment: ${assignment.displayId}`
-                    );
-                }
-
-                assignedCurriculumIds.add(assignment.displayId);
-
-            });
-
-            // ------------------------------------------------
-            // PREREQUISITE COURSE CODES
-            // ------------------------------------------------
-
-            const prerequisiteCodes = String(
-                course.prerequisiteCodes || ""
-            )
-                .split(";")
-                .map(value => value.trim().toUpperCase())
-                .filter(Boolean);
-
-            if (new Set(prerequisiteCodes).size !== prerequisiteCodes.length) {
-                issues.push("Duplicate prerequisite codes are not allowed.");
-            }
-
-            if (prerequisiteCodes.includes(code)) {
-                issues.push("A course cannot be its own prerequisite.");
-            }
-
-            if (issues.length > 0) {
-                errors.push({
-                    row,
-                    code: code || null,
-                    issues
-                });
-            }
-
-            return {
-                row,
-                code,
-                name,
-                department,
-                category,
-                units,
-                lectureHours,
-                laboratoryHours,
-                assignments: parsedAssignments,
-                prerequisiteCodes
-            };
-
-        });
-
-        // ----------------------------------------------------
-        // DUPLICATE COURSE CODES WITHIN THE CSV
-        // ----------------------------------------------------
-
-        const csvCodeCounts = new Map();
-
-        normalizedCourses.forEach((course) => {
-
-            if (!course.code) return;
-
-            csvCodeCounts.set(
-                course.code,
-                (csvCodeCounts.get(course.code) || 0) + 1
-            );
-
-        });
-
-        normalizedCourses.forEach((course) => {
-
-            if (
-                course.code &&
-                csvCodeCounts.get(course.code) > 1
-            ) {
-                errors.push({
-                    row: course.row,
-                    code: course.code,
-                    issues: ["Duplicate course code in the uploaded file."]
-                });
-            }
-
-        });
-
-        // ----------------------------------------------------
-        // LOAD EXISTING COURSES AND CURRICULA
-        // ----------------------------------------------------
-
-        const [existingCourses, existingCurriculums] = await Promise.all([
-
-            prisma.course.findMany({
-                select: {
-                    id: true,
-                    code: true
-                }
-            }),
-
-            prisma.curriculum.findMany({
-                select: {
-                    id: true,
-                    displayId: true
-                }
-            })
-
-        ]);
-
-        const existingCourseMap = new Map(
-            existingCourses.map(course => [
-                course.code.trim().toUpperCase(),
-                course.id
-            ])
-        );
-
-        const curriculumMap = new Map(
-            existingCurriculums.map(curriculum => [
-                curriculum.displayId.trim().toUpperCase(),
-                curriculum.id
-            ])
-        );
-
-        // ----------------------------------------------------
-        // CHECK EXISTING COURSE CODES
-        // ----------------------------------------------------
-
-        normalizedCourses.forEach((course) => {
-
-            if (existingCourseMap.has(course.code)) {
-                errors.push({
-                    row: course.row,
-                    code: course.code,
-                    issues: ["Course code is already registered."]
-                });
-            }
-
-        });
-
-        // ----------------------------------------------------
-        // CHECK CURRICULUM REFERENCES
-        // ----------------------------------------------------
-
-        normalizedCourses.forEach((course) => {
-
-            course.assignments.forEach((assignment) => {
-
-                if (!curriculumMap.has(assignment.displayId)) {
-                    errors.push({
-                        row: course.row,
-                        code: course.code,
-                        issues: [
-                            `Curriculum ${assignment.displayId} was not found.`
-                        ]
-                    });
-                }
-
-            });
-
-        });
-
-        // ----------------------------------------------------
-        // CHECK PREREQUISITE REFERENCES
-        // ----------------------------------------------------
-
-        const csvCourseCodeSet = new Set(
-            normalizedCourses.map(course => course.code)
-        );
-
-        normalizedCourses.forEach((course) => {
-
-            course.prerequisiteCodes.forEach((prerequisiteCode) => {
-
-                const existsInDatabase =
-                    existingCourseMap.has(prerequisiteCode);
-
-                const existsInCSV =
-                    csvCourseCodeSet.has(prerequisiteCode);
-
-                if (!existsInDatabase && !existsInCSV) {
-                    errors.push({
-                        row: course.row,
-                        code: course.code,
-                        issues: [
-                            `Prerequisite course ${prerequisiteCode} was not found.`
-                        ]
-                    });
-                }
-
-            });
-
-        });
-
-        // ----------------------------------------------------
-        // STOP IF VALIDATION FAILED
-        // ----------------------------------------------------
-
-        if (errors.length > 0) {
+        if (!validation.valid) {
             return res.status(400).json({
                 message: "Course import validation failed.",
-                errors
+                errors: validation.errors
             });
         }
 
+        const {
+            normalizedCourses,
+            existingCourseMap,
+            missingPrereqCoursesToAutoCreate
+        } = validation;
+
         // ----------------------------------------------------
-        // CREATE COURSES IN A SINGLE TRANSACTION
+        // APPLY IMPORT IN A SINGLE TRANSACTION
         // ----------------------------------------------------
 
-        const createdCourseIds = await prisma.$transaction(async (tx) => {
+        const importSummary = await prisma.$transaction(async (tx) => {
 
             const createdCourseMap = new Map();
+            const touchedCourseIds = new Set();
+            const affectedElectiveCurriculumIds = new Set();
 
-            // First, create every course and its curriculum assignments.
+            let createdCount = 0;
+            let autoCreatedPrereqCoursesCount = 0;
+            let updatedExistingCount = 0;
+            let addedAssignmentsCount = 0;
+            let electiveRequirementsCount = 0;
+
+            // 0. Auto-create any missing prerequisite courses referenced by CSV rows.
+            for (const prereqCourse of missingPrereqCoursesToAutoCreate.values()) {
+                const createdPrereq = await tx.course.create({
+                    data: prereqCourse,
+                    select: { id: true, code: true }
+                });
+
+                createdCourseMap.set(createdPrereq.code, createdPrereq.id);
+                touchedCourseIds.add(createdPrereq.id);
+                autoCreatedPrereqCoursesCount += 1;
+            }
+
+            // 1. Create new courses and attach missing curriculum assignments to existing courses.
             for (const course of normalizedCourses) {
+
+                if (course.isExisting) {
+                    const missingAssignments = course.resolvedAssignments.filter(
+                        assignment => !assignment.alreadyExists
+                    );
+
+                    if (missingAssignments.length > 0) {
+                        await tx.curriculumCourse.createMany({
+                            data: missingAssignments.map(assignment => ({
+                                courseId: course.existingCourseId,
+                                curriculumId: assignment.curriculumId,
+                                yearLevel: assignment.yearLevel,
+                                semester: assignment.semester,
+                                track: assignment.track,
+                                isTrackElective: assignment.isTrackElective,
+                                isElectiveSlot: assignment.isElectiveSlot
+                            })),
+                            skipDuplicates: true
+                        });
+
+                        updatedExistingCount += 1;
+                        addedAssignmentsCount += missingAssignments.length;
+                        touchedCourseIds.add(course.existingCourseId);
+
+                        for (const assignment of missingAssignments) {
+                            if (assignment.isElectiveSlot || assignment.isTrackElective) {
+                                affectedElectiveCurriculumIds.add(assignment.curriculumId);
+                            }
+                        }
+                    }
+
+                    continue;
+                }
 
                 const createdCourse = await tx.course.create({
 
@@ -952,10 +2016,13 @@ const bulkImportCourses = async (req, res) => {
                         laboratoryHours: course.laboratoryHours,
 
                         curriculumCourses: {
-                            create: course.assignments.map(assignment => ({
-                                curriculumId: curriculumMap.get(assignment.displayId),
+                            create: course.resolvedAssignments.map(assignment => ({
+                                curriculumId: assignment.curriculumId,
                                 yearLevel: assignment.yearLevel,
-                                semester: assignment.semester
+                                semester: assignment.semester,
+                                track: assignment.track,
+                                isTrackElective: assignment.isTrackElective,
+                                isElectiveSlot: assignment.isElectiveSlot
                             }))
                         }
 
@@ -973,12 +2040,22 @@ const bulkImportCourses = async (req, res) => {
                     createdCourse.id
                 );
 
+                createdCount += 1;
+                addedAssignmentsCount += course.resolvedAssignments.length;
+                touchedCourseIds.add(createdCourse.id);
+
+                for (const assignment of course.resolvedAssignments) {
+                    if (assignment.isElectiveSlot || assignment.isTrackElective) {
+                        affectedElectiveCurriculumIds.add(assignment.curriculumId);
+                    }
+                }
+
             }
 
-            // Then connect prerequisites after all CSV courses exist.
+            // 2. Connect prerequisites for newly created courses.
             for (const course of normalizedCourses) {
 
-                if (course.prerequisiteCodes.length === 0) {
+                if (course.isExisting || course.prerequisiteCodes.length === 0) {
                     continue;
                 }
 
@@ -986,10 +2063,14 @@ const bulkImportCourses = async (req, res) => {
 
                     return (
                         createdCourseMap.get(code) ||
-                        existingCourseMap.get(code)
+                        existingCourseMap.get(code)?.id
                     );
 
-                });
+                }).filter(Boolean);
+
+                if (prerequisiteIds.length === 0) {
+                    continue;
+                }
 
                 await tx.course.update({
 
@@ -1009,19 +2090,137 @@ const bulkImportCourses = async (req, res) => {
 
             }
 
-            return Array.from(createdCourseMap.values());
+            // 3. Upsert curriculum elective slot requirements for placed ELECTIVE slot rows.
+            for (const course of normalizedCourses) {
 
+                const courseId = course.isExisting
+                    ? course.existingCourseId
+                    : createdCourseMap.get(course.code);
+
+                for (const assignment of course.resolvedAssignments) {
+
+                    if (
+                        !assignment.isElectiveSlot ||
+                        assignment.yearLevel == null ||
+                        !assignment.semester
+                    ) {
+                        continue;
+                    }
+
+                    await tx.curriculumElectiveRequirement.upsert({
+                        where: {
+                            curriculumId_code: {
+                                curriculumId: assignment.curriculumId,
+                                code: course.code
+                            }
+                        },
+                        update: {
+                            slotCourseId: courseId,
+                            name: course.name,
+                            yearLevel: assignment.yearLevel,
+                            semester: assignment.semester,
+                            track: assignment.track,
+                            units: course.units,
+                            lectureHours: course.lectureHours,
+                            laboratoryHours: course.laboratoryHours
+                        },
+                        create: {
+                            curriculumId: assignment.curriculumId,
+                            slotCourseId: courseId,
+                            code: course.code,
+                            name: course.name,
+                            yearLevel: assignment.yearLevel,
+                            semester: assignment.semester,
+                            track: assignment.track,
+                            units: course.units,
+                            lectureHours: course.lectureHours,
+                            laboratoryHours: course.laboratoryHours
+                        }
+                    });
+
+                    electiveRequirementsCount += 1;
+                    affectedElectiveCurriculumIds.add(assignment.curriculumId);
+
+                }
+
+            }
+
+            // 4. Link eligible track elective courses to elective requirements per affected curriculum.
+            for (const curriculumId of affectedElectiveCurriculumIds) {
+
+                const [requirements, trackElectives] = await Promise.all([
+                    tx.curriculumElectiveRequirement.findMany({
+                        where: { curriculumId },
+                        select: { id: true, track: true }
+                    }),
+                    tx.curriculumCourse.findMany({
+                        where: {
+                            curriculumId,
+                            isTrackElective: true
+                        },
+                        select: {
+                            courseId: true,
+                            track: true
+                        }
+                    })
+                ]);
+
+                if (requirements.length === 0 || trackElectives.length === 0) {
+                    continue;
+                }
+
+                const optionsToCreate = [];
+
+                for (const requirement of requirements) {
+                    for (const elective of trackElectives) {
+                        if (
+                            requirement.track &&
+                            elective.track &&
+                            requirement.track !== elective.track
+                        ) {
+                            continue;
+                        }
+
+                        optionsToCreate.push({
+                            requirementId: requirement.id,
+                            courseId: elective.courseId,
+                            track: elective.track
+                        });
+                    }
+                }
+
+                if (optionsToCreate.length > 0) {
+                    await tx.curriculumElectiveOption.createMany({
+                        data: optionsToCreate,
+                        skipDuplicates: true
+                    });
+                }
+
+            }
+
+            return {
+                touchedCourseIds: Array.from(touchedCourseIds),
+                createdCount,
+                autoCreatedPrereqCoursesCount,
+                updatedExistingCount,
+                addedAssignmentsCount,
+                electiveRequirementsCount
+            };
+
+        }, {
+            maxWait: 15000,
+            timeout: 60000
         });
 
         // ----------------------------------------------------
-        // RETURN COMPLETE CREATED COURSES
+        // RETURN COMPLETE CREATED / UPDATED COURSES
         // ----------------------------------------------------
 
         const importedCourses = await prisma.course.findMany({
 
             where: {
                 id: {
-                    in: createdCourseIds
+                    in: importSummary.touchedCourseIds
                 }
             },
 
@@ -1033,10 +2232,39 @@ const bulkImportCourses = async (req, res) => {
 
         });
 
+        const messageParts = [];
+
+        if (importSummary.createdCount > 0) {
+            messageParts.push(
+                `${importSummary.createdCount} new course(s) created`
+            );
+        }
+
+        if (importSummary.autoCreatedPrereqCoursesCount > 0) {
+            messageParts.push(
+                `${importSummary.autoCreatedPrereqCoursesCount} missing prerequisite course(s) auto-created`
+            );
+        }
+
+        if (importSummary.updatedExistingCount > 0) {
+            messageParts.push(
+                `${importSummary.updatedExistingCount} existing course(s) linked with new curriculum assignments`
+            );
+        }
+
+        const summaryMessage = messageParts.length > 0
+            ? `Import complete: ${messageParts.join(", ")} (${importSummary.addedAssignmentsCount} curriculum assignment(s) added).`
+            : "Import complete: all courses and curriculum assignments were already up to date.";
+
         return res.status(201).json({
 
-            message: `${importedCourses.length} courses imported successfully.`,
+            message: summaryMessage,
             importedCount: importedCourses.length,
+            createdCount: importSummary.createdCount,
+            autoCreatedPrereqCoursesCount: importSummary.autoCreatedPrereqCoursesCount,
+            updatedExistingCount: importSummary.updatedExistingCount,
+            addedAssignmentsCount: importSummary.addedAssignmentsCount,
+            electiveRequirementsCount: importSummary.electiveRequirementsCount,
             courses: importedCourses
 
         });
@@ -1387,14 +2615,25 @@ const updateCourse = async (req, res) => {
 
                 await tx.curriculumCourse.createMany({
 
-                    data: curriculumAssignments.map(assignment => ({
+                    data: curriculumAssignments.map(assignment => {
+                        const normalizedTrack = assignment.track
+                            ? assignment.track.trim().toUpperCase()
+                            : null;
+                        const effectiveCategory = category ?? existing.category;
 
-                        courseId: id,
-                        curriculumId: assignment.curriculumId,
-                        yearLevel: assignment.yearLevel,
-                        semester: assignment.semester
-
-                    }))
+                        return {
+                            courseId: id,
+                            curriculumId: assignment.curriculumId,
+                            yearLevel: assignment.yearLevel ?? null,
+                            semester: assignment.semester ?? null,
+                            track: normalizedTrack,
+                            isTrackElective: Boolean(assignment.isTrackElective ?? normalizedTrack),
+                            isElectiveSlot: Boolean(
+                                assignment.isElectiveSlot ??
+                                (effectiveCategory === "ELECTIVE" && !normalizedTrack && assignment.yearLevel != null && assignment.semester != null)
+                            )
+                        };
+                    })
 
                 });
 
@@ -1672,6 +2911,7 @@ module.exports = {
     getCourses,
     getCourseById,
     createCourse,
+    validateBulkImportCourses: validateBulkImportCoursesHandler,
     bulkImportCourses,
     updateCourse,
     archiveCourse,

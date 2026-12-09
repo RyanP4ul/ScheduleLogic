@@ -67,6 +67,10 @@ const getCategoryLabel = (category) => {
         return "General Education";
     }
 
+    if (category === "ELECTIVE") {
+        return "Elective";
+    }
+
     return "Other";
 
 };
@@ -453,21 +457,33 @@ function ViewCourseModal({
                                                             "N/A"
                                                         }
 
-                                                        {" • "}
+                                                        {item.yearLevel != null && (
+                                                            <>
+                                                                {" • "}
+                                                                {getYearLevelLabel(item.yearLevel)}
+                                                            </>
+                                                        )}
 
-                                                        {
-                                                            getYearLevelLabel(
-                                                                item.yearLevel
-                                                            )
-                                                        }
+                                                        {item.semester && (
+                                                            <>
+                                                                {" • "}
+                                                                {getSemesterLabel(item.semester)}
+                                                            </>
+                                                        )}
 
-                                                        {" • "}
+                                                        {item.track && (
+                                                            <>
+                                                                {" • "}
+                                                                {`Track: ${item.track}`}
+                                                            </>
+                                                        )}
 
-                                                        {
-                                                            getSemesterLabel(
-                                                                item.semester
-                                                            )
-                                                        }
+                                                        {item.isElectiveSlot && (
+                                                            <>
+                                                                {" • "}
+                                                                Elective Slot
+                                                            </>
+                                                        )}
 
                                                     </span>
 

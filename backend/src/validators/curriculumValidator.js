@@ -108,14 +108,48 @@ const addCourseToCurriculumSchema = z.object({
         .max(
             6,
             "Year level is too high"
-        ),
+        )
+        .nullable()
+        .optional(),
 
     semester: z.enum([
         "FIRST",
         "SECOND",
         "SUMMER"
     ])
+        .nullable()
+        .optional(),
 
+    track: z.string()
+        .trim()
+        .max(100, "Track name is too long")
+        .nullable()
+        .optional(),
+
+    isTrackElective: z.boolean()
+        .optional(),
+
+    isElectiveSlot: z.boolean()
+        .optional()
+
+}).superRefine((data, ctx) => {
+    const hasYear = data.yearLevel !== null && data.yearLevel !== undefined;
+    const hasSemester = data.semester !== null && data.semester !== undefined;
+    const hasTrack = Boolean(data.track && data.track.trim());
+
+    if (hasYear !== hasSemester) {
+        ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Year level and semester must both be provided or both omitted"
+        });
+    }
+
+    if (!hasYear && !hasSemester && !hasTrack) {
+        ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Either year level & semester or an elective track is required"
+        });
+    }
 });
 
 
@@ -135,19 +169,37 @@ const updateCurriculumCourseSchema = z.object({
             6,
             "Year level is too high"
         )
+        .nullable()
         .optional(),
 
     semester: z.enum([
         "FIRST",
         "SECOND",
         "SUMMER"
-    ]).optional()
+    ])
+        .nullable()
+        .optional(),
+
+    track: z.string()
+        .trim()
+        .max(100, "Track name is too long")
+        .nullable()
+        .optional(),
+
+    isTrackElective: z.boolean()
+        .optional(),
+
+    isElectiveSlot: z.boolean()
+        .optional()
 
 })
 .refine(
     (data) =>
         data.yearLevel !== undefined ||
-        data.semester !== undefined,
+        data.semester !== undefined ||
+        data.track !== undefined ||
+        data.isTrackElective !== undefined ||
+        data.isElectiveSlot !== undefined,
     {
         message:
             "At least one field must be provided"

@@ -106,6 +106,9 @@ const curriculumInclude = {
                 semester: "asc"
             },
             {
+                track: "asc"
+            },
+            {
                 course: {
                     code: "asc"
                 }
@@ -113,9 +116,51 @@ const curriculumInclude = {
         ]
     },
 
+    electiveRequirements: {
+        include: {
+            slotCourse: {
+                select: {
+                    id: true,
+                    code: true,
+                    name: true,
+                    category: true,
+                    units: true,
+                    lectureHours: true,
+                    laboratoryHours: true
+                }
+            },
+            eligibleCourses: {
+                include: {
+                    course: {
+                        select: {
+                            id: true,
+                            code: true,
+                            name: true,
+                            category: true,
+                            units: true,
+                            lectureHours: true,
+                            laboratoryHours: true,
+                            status: true
+                        }
+                    }
+                },
+                orderBy: [
+                    { track: "asc" },
+                    { course: { code: "asc" } }
+                ]
+            }
+        },
+        orderBy: [
+            { yearLevel: "asc" },
+            { semester: "asc" },
+            { code: "asc" }
+        ]
+    },
+
     _count: {
         select: {
-            curriculumCourses: true
+            curriculumCourses: true,
+            electiveRequirements: true
         }
     }
 };
@@ -753,7 +798,10 @@ const addCourseToCurriculum = async (req, res) => {
         const {
             courseId,
             yearLevel,
-            semester
+            semester,
+            track,
+            isTrackElective,
+            isElectiveSlot
         } = req.body;
 
         if (Number.isNaN(curriculumId)) {
@@ -835,13 +883,18 @@ const addCourseToCurriculum = async (req, res) => {
             });
         }
 
+        const normalizedTrack = track ? track.trim().toUpperCase() : null;
+
         const curriculumCourse =
             await prisma.curriculumCourse.create({
                 data: {
                     curriculumId,
                     courseId,
-                    yearLevel,
-                    semester
+                    yearLevel: yearLevel ?? null,
+                    semester: semester ?? null,
+                    track: normalizedTrack,
+                    isTrackElective: Boolean(isTrackElective ?? normalizedTrack),
+                    isElectiveSlot: Boolean(isElectiveSlot)
                 },
 
                 include:
@@ -947,7 +1000,10 @@ const updateCurriculumCourse = async (req, res) => {
 
         const {
             yearLevel,
-            semester
+            semester,
+            track,
+            isTrackElective,
+            isElectiveSlot
         } = req.body;
 
         const data = {};
@@ -960,6 +1016,18 @@ const updateCurriculumCourse = async (req, res) => {
         if (semester !== undefined) {
             data.semester =
                 semester;
+        }
+
+        if (track !== undefined) {
+            data.track = track ? track.trim().toUpperCase() : null;
+        }
+
+        if (isTrackElective !== undefined) {
+            data.isTrackElective = Boolean(isTrackElective);
+        }
+
+        if (isElectiveSlot !== undefined) {
+            data.isElectiveSlot = Boolean(isElectiveSlot);
         }
 
         const curriculumCourse =
