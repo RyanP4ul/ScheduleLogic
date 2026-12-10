@@ -6,7 +6,10 @@
     "start": "npx prisma migrate deploy && npx prisma db seed -- --admin-only && node src/server.js",
     "dev": "nodemon src/server.js",
     "build": "npx prisma generate",
-    "seed:users": "node prisma/seed-users.js"
+    "seed:users": "node prisma/seed-users.js",
+    "seed:programs": "node prisma/seed-programs.js",
+    "seed:rooms": "node prisma/seed-rooms.js",
+    "seed:curricula": "node prisma/seed-curricula.js"
   },
   "prisma": {
     "seed": "node prisma/seed.js"
