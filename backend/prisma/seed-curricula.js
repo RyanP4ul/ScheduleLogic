@@ -1,34 +1,26 @@
-const prisma = require("../src/config/prisma");
+const fs = require("node:fs");
+const path = require("node:path");
+const { PrismaClient } = require("@prisma/client");
+const { seedPrograms } = require("./seed-programs");
 
-const PROGRAMS_TO_ENSURE = [
-    {
-        code: "BSCPE",
-        name: "BS in Computer Engineering",
-        department: "ICT and Engineering"
-    },
-    {
-        code: "BSCS",
-        name: "BS in Computer Science",
-        department: "ICT and Engineering"
-    },
-    {
-        code: "BSTM",
-        name: "Bachelor of Science in Tourism Management",
-        department: "TMHM"
-    },
-    {
-        code: "BSHM",
-        name: "Bachelor of Science in Hospitality Management",
-        department: "TMHM"
-    },
-    {
-        code: "BSBA",
-        name: "Bachelor of Science in Business Administration",
-        department: "Business Management"
-    }
-];
+try {
+    require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
+} catch {
+    // dotenv is optional when environment variables are already provided.
+}
 
-const CURRICULA_TO_ENSURE = [
+const prisma = new PrismaClient();
+const curriculumFilePath = path.resolve(__dirname, "../../database/curriculum.json");
+const academicPeriodsFilePath = path.resolve(__dirname, "../../database/academic-periods.json");
+
+const DEFAULT_ACTIVE_PERIOD = {
+    schoolYear: "2030-2031",
+    semester: "FIRST",
+    remarks: null,
+    status: "ACTIVE"
+};
+
+const REQUIRED_CSV_CURRICULA = [
     { programCode: "BSCPE", versionName: "22-01" },
     { programCode: "BSCS", versionName: "24-01" },
     { programCode: "BSTM", versionName: "22-01" },
@@ -36,8 +28,84 @@ const CURRICULA_TO_ENSURE = [
     { programCode: "BSBA", versionName: "24-01" }
 ];
 
-const getNextCurriculumDisplayId = async () => {
-    const all = await prisma.curriculum.findMany({
+function readExportedCurricula() {
+    if (!fs.existsSync(curriculumFilePath)) {
+        return [];
+    }
+
+    const exported = JSON.parse(fs.readFileSync(curriculumFilePath, "utf8"));
+    return exported
+        .filter((item) => item?.program?.code && item?.versionName)
+        .map((item) => ({
+            displayId: item.displayId ? String(item.displayId).trim().toUpperCase() : null,
+            programCode: String(item.program.code).trim().toUpperCase(),
+            versionName: String(item.versionName).trim(),
+            schoolYear: String(item.schoolYear || "").trim(),
+            academicPeriod: item.academicPeriod
+                ? {
+                    schoolYear: String(item.academicPeriod.schoolYear || item.schoolYear || "").trim(),
+                    semester: item.academicPeriod.semester || "FIRST",
+                    remarks: item.academicPeriod.remarks ?? null,
+                    status: item.academicPeriod.status || "ACTIVE"
+                }
+                : null,
+            createdAt: item.createdAt,
+            updatedAt: item.updatedAt
+        }));
+}
+
+async function ensureAcademicPeriod(db, spec) {
+    const schoolYear = spec.schoolYear;
+    const semester = spec.semester || "FIRST";
+
+    const existing = await db.academicPeriod.findUnique({
+        where: {
+            schoolYear_semester: {
+                schoolYear,
+                semester
+            }
+        }
+    });
+
+    if (existing) {
+        return { period: existing, created: false };
+    }
+
+    const created = await db.academicPeriod.create({
+        data: {
+            schoolYear,
+            semester,
+            remarks: spec.remarks ?? null,
+            status: spec.status || "ACTIVE"
+        }
+    });
+
+    return { period: created, created: true };
+}
+
+async function ensureDefaultActivePeriod(db) {
+    const existingActive = await db.academicPeriod.findFirst({
+        where: { status: "ACTIVE" },
+        orderBy: { id: "asc" }
+    });
+
+    if (existingActive) {
+        return { period: existingActive, created: false };
+    }
+
+    if (fs.existsSync(academicPeriodsFilePath)) {
+        const exportedPeriods = JSON.parse(fs.readFileSync(academicPeriodsFilePath, "utf8"));
+        const firstActive = exportedPeriods.find((p) => p.status === "ACTIVE");
+        if (firstActive) {
+            return ensureAcademicPeriod(db, firstActive);
+        }
+    }
+
+    return ensureAcademicPeriod(db, DEFAULT_ACTIVE_PERIOD);
+}
+
+async function getNextCurriculumDisplayId(db) {
+    const all = await db.curriculum.findMany({
         where: { displayId: { startsWith: "CUR-" } },
         select: { displayId: true }
     });
@@ -53,46 +121,91 @@ const getNextCurriculumDisplayId = async () => {
     }
 
     return `CUR-${String(maxNum + 1).padStart(4, "0")}`;
-};
+}
 
-async function main() {
-    const activePeriod = await prisma.academicPeriod.findFirst({
-        where: { status: "ACTIVE" },
-        orderBy: { id: "asc" }
+async function seedCurricula(db) {
+    // Ensure all programs exist before creating curricula.
+    await seedPrograms(db);
+
+    const programs = await db.program.findMany({
+        select: { id: true, code: true }
     });
+    const programMap = new Map(
+        programs.map((p) => [p.code.trim().toUpperCase(), p])
+    );
 
-    if (!activePeriod) {
-        throw new Error("No ACTIVE academic period found. Create an active academic period first.");
-    }
+    let periodsCreated = 0;
+    let createdCount = 0;
+    let skippedCount = 0;
 
-    const programMap = new Map();
+    // 1. Seed curricula from database/curriculum.json (preserving displayIds & periods)
+    const exportedCurricula = readExportedCurricula();
 
-    for (const prog of PROGRAMS_TO_ENSURE) {
-        const existing = await prisma.program.findUnique({
-            where: { code: prog.code }
-        });
+    for (const item of exportedCurricula) {
+        const program = programMap.get(item.programCode);
+        if (!program) continue;
 
-        if (existing) {
-            programMap.set(prog.code, existing);
-            console.log(`Program exists: ${existing.code} (${existing.name})`);
-        } else {
-            const created = await prisma.program.create({
-                data: {
-                    code: prog.code,
-                    name: prog.name,
-                    department: prog.department,
-                    status: "ACTIVE"
+        let existing = null;
+
+        if (item.displayId) {
+            existing = await db.curriculum.findUnique({
+                where: { displayId: item.displayId }
+            });
+        }
+
+        if (!existing) {
+            existing = await db.curriculum.findFirst({
+                where: {
+                    programId: program.id,
+                    versionName: item.versionName,
+                    schoolYear: item.schoolYear || undefined
                 }
             });
-            programMap.set(prog.code, created);
-            console.log(`Created program: ${created.code} (${created.name})`);
         }
+
+        if (existing) {
+            skippedCount += 1;
+            continue;
+        }
+
+        let academicPeriod = null;
+        if (item.academicPeriod?.schoolYear) {
+            const periodResult = await ensureAcademicPeriod(db, item.academicPeriod);
+            academicPeriod = periodResult.period;
+            if (periodResult.created) periodsCreated += 1;
+        } else {
+            const periodResult = await ensureDefaultActivePeriod(db);
+            academicPeriod = periodResult.period;
+            if (periodResult.created) periodsCreated += 1;
+        }
+
+        const displayId = item.displayId || (await getNextCurriculumDisplayId(db));
+
+        await db.curriculum.create({
+            data: {
+                displayId,
+                versionName: item.versionName,
+                schoolYear: item.schoolYear || academicPeriod.schoolYear,
+                programId: program.id,
+                academicPeriodId: academicPeriod.id,
+                ...(item.createdAt ? { createdAt: new Date(item.createdAt) } : {}),
+                ...(item.updatedAt ? { updatedAt: new Date(item.updatedAt) } : {})
+            }
+        });
+
+        createdCount += 1;
     }
 
-    for (const item of CURRICULA_TO_ENSURE) {
-        const program = programMap.get(item.programCode);
+    // 2. Ensure the 5 standard CSV curricula exist under an ACTIVE academic period
+    const defaultPeriodResult = await ensureDefaultActivePeriod(db);
+    const activePeriod = defaultPeriodResult.period;
+    if (defaultPeriodResult.created) periodsCreated += 1;
 
-        const existing = await prisma.curriculum.findFirst({
+    for (const item of REQUIRED_CSV_CURRICULA) {
+        const program = programMap.get(item.programCode);
+        if (!program) continue;
+
+        const existing = await db.curriculum.findFirst({
             where: {
                 programId: program.id,
                 versionName: item.versionName,
@@ -104,15 +217,13 @@ async function main() {
         });
 
         if (existing) {
-            console.log(
-                `Curriculum exists: ${existing.displayId} -> ${item.programCode}-${existing.versionName}`
-            );
+            skippedCount += 1;
             continue;
         }
 
-        const displayId = await getNextCurriculumDisplayId();
+        const displayId = await getNextCurriculumDisplayId(db);
 
-        const created = await prisma.curriculum.create({
+        await db.curriculum.create({
             data: {
                 displayId,
                 versionName: item.versionName,
@@ -122,17 +233,39 @@ async function main() {
             }
         });
 
-        console.log(
-            `Created curriculum: ${created.displayId} -> ${item.programCode}-${created.versionName} (${activePeriod.schoolYear})`
-        );
+        createdCount += 1;
     }
+
+    return {
+        periodsCreated,
+        createdCount,
+        skippedCount,
+        total: exportedCurricula.length + REQUIRED_CSV_CURRICULA.length
+    };
 }
 
-main()
-    .catch((err) => {
-        console.error("Failed to seed programs and curricula:", err);
-        process.exit(1);
-    })
-    .finally(async () => {
-        await prisma.$disconnect();
-    });
+async function main() {
+    const result = await prisma.$transaction(async (tx) => {
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(724893510)`;
+        return seedCurricula(tx);
+    }, { timeout: 120000 });
+
+    console.log(
+        `Curricula seed complete: ${result.createdCount} created, ${result.skippedCount} skipped` +
+        (result.periodsCreated > 0 ? ` (${result.periodsCreated} academic period(s) created)` : "") +
+        ` (total: ${result.total}).`
+    );
+}
+
+if (require.main === module) {
+    main()
+        .catch((error) => {
+            console.error(error);
+            process.exitCode = 1;
+        })
+        .finally(async () => {
+            await prisma.$disconnect();
+        });
+}
+
+module.exports = { seedCurricula };

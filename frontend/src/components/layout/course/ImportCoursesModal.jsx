@@ -30,6 +30,13 @@ function ImportCoursesModal({
     isImporting,
     isValidating,
     validation,
+    autoCreateMissing,
+    autoCreateRows,
+    autoCreateItems,
+    onToggleAutoCreateMissing,
+    onToggleAutoCreateRow,
+    onToggleAutoCreateRowsBatch,
+    onToggleAutoCreateItem,
     error,
     onRemoveCourse,
     onRestoreAll,
@@ -38,9 +45,12 @@ function ImportCoursesModal({
 }) {
     const dialogRef = useRef(null);
     const pressedOutsideRef = useRef(false);
+    const masterCheckboxRef = useRef(null);
+    const visibleRowsCheckboxRef = useRef(null);
 
     const titleId = useId();
     const tableCaptionId = useId();
+    const autoCreateId = useId();
 
     const [search, setSearch] = useState("");
     const [activeFilter, setActiveFilter] = useState("all");
@@ -118,6 +128,87 @@ function ImportCoursesModal({
 
         return Array.from(missingSet);
     }, [courses, existingCodeSet, stagedCodeSet]);
+
+    const autoCreateInfo = validation?.autoCreate || null;
+    const missingPrograms = useMemo(
+        () => autoCreateInfo?.missingPrograms || [],
+        [autoCreateInfo]
+    );
+    const missingCurriculums = useMemo(
+        () => autoCreateInfo?.missingCurriculums || [],
+        [autoCreateInfo]
+    );
+    const unreferencedCurriculums = useMemo(
+        () => autoCreateInfo?.unreferencedCurriculums || [],
+        [autoCreateInfo]
+    );
+    const missingPrerequisites = useMemo(
+        () =>
+            autoCreateInfo
+                ? autoCreateInfo.missingPrerequisites || []
+                : autoCreatePrerequisites,
+        [autoCreateInfo, autoCreatePrerequisites]
+    );
+    const hasMissingItems = Boolean(
+        autoCreateInfo?.hasMissingItems ||
+        missingPrograms.length > 0 ||
+        missingCurriculums.length > 0 ||
+        unreferencedCurriculums.length > 0 ||
+        missingPrerequisites.length > 0
+    );
+
+    const selectedAutoCreateRowSet = useMemo(
+        () => new Set(autoCreateRows || []),
+        [autoCreateRows]
+    );
+
+    const selectedProgramsSet = useMemo(
+        () => new Set(autoCreateItems?.programs || []),
+        [autoCreateItems]
+    );
+    const selectedCurriculumsSet = useMemo(
+        () => new Set(autoCreateItems?.curriculums || []),
+        [autoCreateItems]
+    );
+    const selectedUnreferencedSet = useMemo(
+        () => new Set(autoCreateItems?.unreferencedCurriculums || []),
+        [autoCreateItems]
+    );
+    const selectedPrerequisitesSet = useMemo(
+        () => new Set(autoCreateItems?.prerequisites || []),
+        [autoCreateItems]
+    );
+
+    const totalDetectedMissingItems =
+        missingPrograms.length +
+        missingCurriculums.length +
+        unreferencedCurriculums.length +
+        missingPrerequisites.length;
+
+    const totalSelectedMissingItems =
+        missingPrograms.filter((v) => selectedProgramsSet.has(v)).length +
+        missingCurriculums.filter((v) => selectedCurriculumsSet.has(v)).length +
+        unreferencedCurriculums.filter((v) => selectedUnreferencedSet.has(v)).length +
+        missingPrerequisites.filter((v) => selectedPrerequisitesSet.has(v)).length;
+
+    const allRowsChecked =
+        courses.length > 0 &&
+        courses.every((course, index) =>
+            selectedAutoCreateRowSet.has(course.csvRow ?? index + 2)
+        );
+    const someRowsChecked =
+        courses.some((course, index) =>
+            selectedAutoCreateRowSet.has(course.csvRow ?? index + 2)
+        );
+
+    const allItemsChecked =
+        totalDetectedMissingItems === 0 ||
+        totalSelectedMissingItems === totalDetectedMissingItems;
+    const someItemsChecked = totalSelectedMissingItems > 0;
+
+    const masterChecked = Boolean(autoCreateMissing && allRowsChecked && allItemsChecked);
+    const masterIndeterminate =
+        !masterChecked && (someRowsChecked || someItemsChecked);
 
     const filterCounts = useMemo(() => {
         let blocked = 0;
@@ -218,6 +309,30 @@ function ImportCoursesModal({
                 );
             });
     }, [courses, search, activeFilter, rowValidationMap, existingCodeSet]);
+
+    const visibleRowNumbers = useMemo(
+        () => filteredCourses.map((entry) => entry.csvRow),
+        [filteredCourses]
+    );
+
+    const allVisibleRowsChecked =
+        visibleRowNumbers.length > 0 &&
+        visibleRowNumbers.every((row) => selectedAutoCreateRowSet.has(row));
+    const someVisibleRowsChecked =
+        visibleRowNumbers.some((row) => selectedAutoCreateRowSet.has(row));
+
+    useEffect(() => {
+        if (masterCheckboxRef.current) {
+            masterCheckboxRef.current.indeterminate = masterIndeterminate;
+        }
+    }, [masterIndeterminate]);
+
+    useEffect(() => {
+        if (visibleRowsCheckboxRef.current) {
+            visibleRowsCheckboxRef.current.indeterminate =
+                !allVisibleRowsChecked && someVisibleRowsChecked;
+        }
+    }, [allVisibleRowsChecked, someVisibleRowsChecked]);
 
     // Open native <dialog> as a modal in the top layer
     useEffect(() => {
@@ -394,6 +509,181 @@ function ImportCoursesModal({
                             </div>
                         )}
                     </div>
+
+                    {/* OPTIONAL AUTO-CREATE TOGGLE */}
+                    <div
+                        className={`import-autocreate-card ${autoCreateMissing ? "enabled" : hasMissingItems ? "attention" : ""}`}
+                    >
+                        <div className="import-autocreate-header">
+                            <label
+                                htmlFor={autoCreateId}
+                                className="import-autocreate-toggle"
+                            >
+                                <input
+                                    ref={masterCheckboxRef}
+                                    id={autoCreateId}
+                                    type="checkbox"
+                                    checked={masterChecked}
+                                    onChange={(event) =>
+                                        onToggleAutoCreateMissing?.(event.target.checked)
+                                    }
+                                    disabled={isImporting || isValidating}
+                                />
+                                <span className="import-autocreate-copy">
+                                    <strong>Auto-create missing items during import (Optional)</strong>
+                                    <span>
+                                        Check all or pick specific missing items and course rows below to include in auto-create. Unchecked items will not be auto-created.
+                                    </span>
+                                </span>
+                            </label>
+
+                            <span
+                                className={`import-autocreate-badge ${autoCreateMissing ? "enabled" : hasMissingItems ? "attention" : "off"}`}
+                            >
+                                {masterChecked
+                                    ? `All Included (${selectedAutoCreateRowSet.size}/${courses.length} rows)`
+                                    : autoCreateMissing
+                                        ? `Selected (${selectedAutoCreateRowSet.size}/${courses.length} rows)`
+                                        : hasMissingItems
+                                            ? "Missing items detected"
+                                            : "Off"}
+                            </span>
+                        </div>
+
+                        {hasMissingItems && (
+                            <div className="import-autocreate-details">
+                                {missingPrograms.length > 0 && (
+                                    <div className="import-autocreate-group">
+                                        <strong>Missing program{missingPrograms.length === 1 ? "" : "s"}:</strong>
+                                        <div className="import-autocreate-checklist">
+                                            {missingPrograms.map((programCode) => {
+                                                const checked = selectedProgramsSet.has(programCode);
+                                                return (
+                                                    <label
+                                                        key={programCode}
+                                                        className={`import-autocreate-item-checkbox ${checked ? "checked" : ""}`}
+                                                    >
+                                                        <input
+                                                            type="checkbox"
+                                                            checked={checked}
+                                                            onChange={(event) =>
+                                                                onToggleAutoCreateItem?.(
+                                                                    "programs",
+                                                                    programCode,
+                                                                    event.target.checked
+                                                                )
+                                                            }
+                                                            disabled={isImporting || isValidating}
+                                                        />
+                                                        <span>{programCode}</span>
+                                                    </label>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+                                )}
+
+                                {missingCurriculums.length > 0 && (
+                                    <div className="import-autocreate-group">
+                                        <strong>Missing curricul{missingCurriculums.length === 1 ? "um" : "a"}:</strong>
+                                        <div className="import-autocreate-checklist">
+                                            {missingCurriculums.map((curKey) => {
+                                                const checked = selectedCurriculumsSet.has(curKey);
+                                                return (
+                                                    <label
+                                                        key={curKey}
+                                                        className={`import-autocreate-item-checkbox ${checked ? "checked" : ""}`}
+                                                    >
+                                                        <input
+                                                            type="checkbox"
+                                                            checked={checked}
+                                                            onChange={(event) =>
+                                                                onToggleAutoCreateItem?.(
+                                                                    "curriculums",
+                                                                    curKey,
+                                                                    event.target.checked
+                                                                )
+                                                            }
+                                                            disabled={isImporting || isValidating}
+                                                        />
+                                                        <span>{curKey}</span>
+                                                    </label>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+                                )}
+
+                                {unreferencedCurriculums.length > 0 && (
+                                    <div className="import-autocreate-group">
+                                        <strong>Curricul{unreferencedCurriculums.length === 1 ? "um" : "a"} without approved course reference:</strong>
+                                        <div className="import-autocreate-checklist">
+                                            {unreferencedCurriculums.map((label) => {
+                                                const checked = selectedUnreferencedSet.has(label);
+                                                return (
+                                                    <label
+                                                        key={label}
+                                                        className={`import-autocreate-item-checkbox ${checked ? "checked" : ""}`}
+                                                    >
+                                                        <input
+                                                            type="checkbox"
+                                                            checked={checked}
+                                                            onChange={(event) =>
+                                                                onToggleAutoCreateItem?.(
+                                                                    "unreferencedCurriculums",
+                                                                    label,
+                                                                    event.target.checked
+                                                                )
+                                                            }
+                                                            disabled={isImporting || isValidating}
+                                                        />
+                                                        <span>{label}</span>
+                                                    </label>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+                                )}
+
+                                {missingPrerequisites.length > 0 && (
+                                    <div className="import-autocreate-group">
+                                        <strong>Missing prerequisite course{missingPrerequisites.length === 1 ? "" : "s"}:</strong>
+                                        <div className="import-autocreate-checklist">
+                                            {missingPrerequisites.map((prereqCode) => {
+                                                const checked = selectedPrerequisitesSet.has(prereqCode);
+                                                return (
+                                                    <label
+                                                        key={prereqCode}
+                                                        className={`import-autocreate-item-checkbox ${checked ? "checked" : ""}`}
+                                                    >
+                                                        <input
+                                                            type="checkbox"
+                                                            checked={checked}
+                                                            onChange={(event) =>
+                                                                onToggleAutoCreateItem?.(
+                                                                    "prerequisites",
+                                                                    prereqCode,
+                                                                    event.target.checked
+                                                                )
+                                                            }
+                                                            disabled={isImporting || isValidating}
+                                                        />
+                                                        <span>{prereqCode}</span>
+                                                    </label>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+                                )}
+
+                                <div className="import-autocreate-hint">
+                                    {autoCreateMissing
+                                        ? "Checked items and checked rows will be included in auto-create when you click Confirm Import."
+                                        : "Check any item above or any course row below to include it in auto-create, or remove blocked rows."}
+                                </div>
+                            </div>
+                        )}
+                    </div>
                 </div>
 
                 {/* ERRORS / VALIDATION RESULTS / PREREQUISITE NOTICES */}
@@ -425,7 +715,7 @@ function ImportCoursesModal({
                             <span className="import-validation-header-title">
                                 <AlertTriangle size={16} />
                                 <strong>
-                                    {blockedRowCount} row{blockedRowCount === 1 ? "" : "s"} blocked by curriculum validation — remove blocked row{blockedRowCount === 1 ? "" : "s"} or fix the CSV before confirming.
+                                    {blockedRowCount} row{blockedRowCount === 1 ? "" : "s"} blocked by validation — {!autoCreateMissing && hasMissingItems ? "enable Auto-Create Missing above, " : ""}remove blocked row{blockedRowCount === 1 ? "" : "s"}, or fix the CSV before confirming.
                                 </strong>
                             </span>
 
@@ -493,15 +783,6 @@ function ImportCoursesModal({
                     </details>
                 )}
 
-                {autoCreatePrerequisites.length > 0 && (
-                    <div className="import-auto-create-notice">
-                        <div>
-                            <strong>Missing prerequisite courses will be auto-created:</strong>{" "}
-                            {autoCreatePrerequisites.join(", ")}.
-                        </div>
-                    </div>
-                )}
-
                 {/* STAGED COURSES TABLE */}
                 {courses.length === 0 ? (
                     <div className="selected-prerequisites-empty import-empty-state">
@@ -546,6 +827,24 @@ function ImportCoursesModal({
                                 <tr>
                                     <th scope="col">COURSE CODE</th>
                                     <th scope="col">ROW</th>
+                                    <th scope="col">
+                                        <label className="import-table-checkbox-header">
+                                            <input
+                                                ref={visibleRowsCheckboxRef}
+                                                type="checkbox"
+                                                checked={allVisibleRowsChecked}
+                                                onChange={(event) =>
+                                                    onToggleAutoCreateRowsBatch?.(
+                                                        visibleRowNumbers,
+                                                        event.target.checked
+                                                    )
+                                                }
+                                                disabled={isImporting || isValidating || visibleRowNumbers.length === 0}
+                                                aria-label="Toggle auto-create for all visible rows"
+                                            />
+                                            <span>AUTO-CREATE</span>
+                                        </label>
+                                    </th>
                                     <th scope="col">STATUS</th>
                                     <th scope="col">COURSE NAME</th>
                                     <th scope="col">DEPARTMENT</th>
@@ -565,6 +864,7 @@ function ImportCoursesModal({
                                     const rowValidation = rowValidationMap.get(csvRow);
                                     const isBlocked = rowValidation?.status === "blocked";
                                     const rowDetails = rowValidation?.details || [];
+                                    const isRowChecked = selectedAutoCreateRowSet.has(csvRow);
 
                                     return (
                                         <tr
@@ -577,6 +877,26 @@ function ImportCoursesModal({
 
                                             <td className="import-numeric-cell">
                                                 Row {csvRow}
+                                            </td>
+
+                                            <td className="import-row-checkbox-cell">
+                                                <label className="import-row-checkbox-label">
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={isRowChecked}
+                                                        onChange={(event) =>
+                                                            onToggleAutoCreateRow?.(
+                                                                csvRow,
+                                                                event.target.checked
+                                                            )
+                                                        }
+                                                        disabled={isImporting || isValidating}
+                                                        aria-label={`Include row ${csvRow} ${code || ""} in auto-create`}
+                                                    />
+                                                    <span>
+                                                        {isRowChecked ? "Include" : "Exclude"}
+                                                    </span>
+                                                </label>
                                             </td>
 
                                             <td>
@@ -599,9 +919,9 @@ function ImportCoursesModal({
                                                 )}
                                             </td>
 
-                                            <td>{course.name}</td>
+                                            <td className="import-name-cell">{course.name}</td>
 
-                                            <td>{course.department}</td>
+                                            <td className="import-department-cell">{course.department}</td>
 
                                             <td>
                                                 <span
@@ -644,11 +964,11 @@ function ImportCoursesModal({
                                                 )}
                                             </td>
 
-                                            <td>
+                                            <td className="import-prereq-cell">
                                                 {course.prerequisiteCodes || "None"}
                                             </td>
 
-                                            <td>
+                                            <td className="import-remove-cell">
                                                 <button
                                                     type="button"
                                                     className="prerequisite-remove-button"

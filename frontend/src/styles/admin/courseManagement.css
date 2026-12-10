@@ -1041,15 +1041,16 @@
 ============================================================ */
 
 dialog.course-import-modal {
-    width: min(1120px, 94vw);
-    max-width: 94vw;
-    max-height: 90vh;
-    max-height: 90dvh;
+    inline-size: min(1480px, calc(100dvw - 24px));
+    max-inline-size: calc(100dvw - 16px);
+    block-size: min(94dvh, 960px);
+    max-block-size: 94dvh;
     margin: auto;
     padding: 0;
     color: var(--color-text);
     font-family: var(--font-family);
     box-sizing: border-box;
+    container: import-modal / inline-size;
 }
 
 dialog.course-import-modal *,
@@ -1085,6 +1086,8 @@ dialog.course-import-modal::backdrop {
     display: flex;
     flex-direction: column;
     gap: 14px;
+    min-inline-size: 0;
+    scrollbar-gutter: stable;
 }
 
 .import-summary-bar {
@@ -1378,6 +1381,215 @@ dialog.course-import-modal::backdrop {
     line-height: 1.5;
 }
 
+.import-autocreate-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-surface-secondary);
+    min-inline-size: 0;
+}
+
+.import-autocreate-card.attention {
+    border-color: var(--color-warning);
+    background: color-mix(in srgb, var(--color-warning-background) 45%, var(--color-surface));
+}
+
+.import-autocreate-card.enabled {
+    border-color: var(--color-info, #285dd7);
+    background: color-mix(in srgb, var(--color-info-background, #eaf1ff) 65%, var(--color-surface));
+}
+
+.import-autocreate-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    min-inline-size: 0;
+}
+
+.import-autocreate-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1 1 280px;
+    min-inline-size: 0;
+    cursor: pointer;
+    user-select: none;
+}
+
+.import-autocreate-toggle input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    flex-shrink: 0;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.import-autocreate-toggle input[type="checkbox"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.import-autocreate-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-inline-size: 0;
+}
+
+.import-autocreate-copy strong {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-text-heading);
+    line-height: 1.35;
+}
+
+.import-autocreate-copy span {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    line-height: 1.45;
+}
+
+.import-autocreate-badge {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.import-autocreate-badge.off {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+}
+
+.import-autocreate-badge.attention {
+    background: var(--color-warning-background);
+    color: var(--color-warning);
+}
+
+.import-autocreate-badge.enabled {
+    background: var(--color-info-background, #eaf1ff);
+    color: var(--color-info, #285dd7);
+}
+
+.import-autocreate-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--color-border-light);
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.import-autocreate-details strong {
+    color: var(--color-text-heading);
+}
+
+.import-autocreate-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.import-autocreate-checklist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.import-autocreate-item-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.import-autocreate-item-checkbox:hover {
+    border-color: var(--color-border-strong);
+    background: var(--color-surface-hover);
+}
+
+.import-autocreate-item-checkbox.checked {
+    border-color: var(--color-info, #285dd7);
+    background: var(--color-info-background, #eaf1ff);
+    color: var(--color-info, #285dd7);
+}
+
+.import-autocreate-item-checkbox input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.import-autocreate-item-checkbox input[type="checkbox"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.import-table-checkbox-header,
+.import-row-checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.import-table-checkbox-header input[type="checkbox"],
+.import-row-checkbox-label input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.import-table-checkbox-header input[type="checkbox"]:disabled,
+.import-row-checkbox-label input[type="checkbox"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.import-row-checkbox-label span {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.import-autocreate-hint {
+    margin-top: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
 .import-restore-button {
     display: inline-flex;
     align-items: center;
@@ -1406,7 +1618,8 @@ dialog.course-import-modal::backdrop {
 .import-controls-section {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
+    min-inline-size: 0;
 }
 
 .import-modal-search {
@@ -1424,11 +1637,16 @@ dialog.course-import-modal::backdrop {
     flex-wrap: wrap;
     gap: 8px 14px;
     border-bottom: 1px solid var(--color-border);
+    min-inline-size: 0;
 }
 
 .import-filter-tabs {
     margin-bottom: 0;
     border-bottom: none;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    scrollbar-width: thin;
 }
 
 .import-removed-actions {
@@ -1519,8 +1737,10 @@ dialog.course-import-modal::backdrop {
 
 .import-table-wrapper {
     width: 100%;
+    flex: 1 1 360px;
+    min-block-size: 260px;
     max-inline-size: 100%;
-    max-block-size: min(460px, 52vh);
+    max-block-size: none;
     overflow: auto;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-small);
@@ -1537,15 +1757,16 @@ dialog.course-import-modal::backdrop {
     font-size: 12px;
     --label-1: "Course Code";
     --label-2: "Row";
-    --label-3: "Status";
-    --label-4: "Course Name";
-    --label-5: "Department";
-    --label-6: "Category";
-    --label-7: "Units / Hrs";
-    --label-8: "Action";
-    --label-9: "Curriculum Assignments";
-    --label-10: "Prerequisites";
-    --label-11: "Remove";
+    --label-3: "Auto-Create";
+    --label-4: "Status";
+    --label-5: "Course Name";
+    --label-6: "Department";
+    --label-7: "Category";
+    --label-8: "Units / Hrs";
+    --label-9: "Action";
+    --label-10: "Curriculum Assignments";
+    --label-11: "Prerequisites";
+    --label-12: "Remove";
 }
 
 .import-preview-table thead {
@@ -1557,7 +1778,7 @@ dialog.course-import-modal::backdrop {
 
 .import-preview-table thead th {
     text-align: left;
-    padding: 11px 12px;
+    padding: 10px 10px;
     border-bottom: 1px solid var(--color-border);
     background: var(--color-surface-secondary);
     font-size: 10px;
@@ -1566,13 +1787,29 @@ dialog.course-import-modal::backdrop {
     white-space: nowrap;
 }
 
+.import-preview-table thead th:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 3;
+    border-inline-end: 1px solid var(--color-border);
+}
+
+.import-preview-table thead th:last-child {
+    position: sticky;
+    inset-inline-end: 0;
+    z-index: 3;
+    text-align: center;
+    border-inline-start: 1px solid var(--color-border);
+}
+
 .import-preview-table tbody th {
     position: sticky;
     inset-inline-start: 0;
     z-index: 1;
     text-align: left;
-    padding: 11px 12px;
+    padding: 9px 10px;
     border-bottom: 1px solid var(--color-border-light);
+    border-inline-end: 1px solid var(--color-border-light);
     background: var(--color-surface);
     color: var(--color-text);
     white-space: nowrap;
@@ -1580,10 +1817,19 @@ dialog.course-import-modal::backdrop {
 }
 
 .import-preview-table tbody td {
-    padding: 11px 12px;
+    padding: 9px 10px;
     border-bottom: 1px solid var(--color-border-light);
     color: var(--color-text-secondary);
     vertical-align: middle;
+}
+
+.import-preview-table tbody td.import-remove-cell {
+    position: sticky;
+    inset-inline-end: 0;
+    z-index: 1;
+    background: var(--color-surface);
+    border-inline-start: 1px solid var(--color-border-light);
+    text-align: center;
 }
 
 .import-preview-table tbody tr:last-child th,
@@ -1600,11 +1846,30 @@ dialog.course-import-modal::backdrop {
     white-space: nowrap;
 }
 
+.import-name-cell {
+    min-width: 150px;
+    max-width: 220px;
+    line-height: 1.4;
+}
+
+.import-department-cell {
+    min-width: 115px;
+    max-width: 155px;
+    line-height: 1.35;
+}
+
 .import-assignments-cell {
-    min-width: 210px;
-    max-width: 300px;
+    min-width: 170px;
+    max-width: 245px;
     word-break: break-word;
-    line-height: 1.45;
+    line-height: 1.4;
+}
+
+.import-prereq-cell {
+    min-width: 90px;
+    max-width: 145px;
+    word-break: break-word;
+    line-height: 1.4;
 }
 
 .import-action-badge {
@@ -1679,7 +1944,7 @@ dialog.course-import-modal::backdrop {
     color: var(--color-success);
 }
 
-@container (width < 600px) {
+@container (width < 760px) {
     .import-preview-table,
     .import-preview-table thead,
     .import-preview-table tbody,
@@ -1694,20 +1959,25 @@ dialog.course-import-modal::backdrop {
     }
 
     .import-preview-table tbody tr {
-        margin: 10px;
+        margin: 0 0 10px;
         border: 1px solid var(--color-border);
         border-radius: var(--radius-small);
         overflow: hidden;
         background: var(--color-surface);
     }
 
+    .import-preview-table tbody tr:last-child {
+        margin-bottom: 0;
+    }
+
     .import-preview-table tbody th {
-        position: sticky;
-        inset-block-start: 0;
+        position: static;
         inset-inline-start: auto;
-        z-index: 2;
+        border-inline-end: none;
+        padding: 10px 12px;
         background: var(--color-surface-secondary);
         border-bottom: 1px solid var(--color-border);
+        font-size: 13px;
     }
 
     .import-preview-table tbody td {
@@ -1715,9 +1985,29 @@ dialog.course-import-modal::backdrop {
         align-items: center;
         justify-content: space-between;
         gap: 12px;
+        padding: 9px 12px;
         text-align: right;
         max-width: none;
         min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .import-preview-table tbody td.import-remove-cell {
+        position: static;
+        inset-inline-end: auto;
+        border-inline-start: none;
+        background: transparent;
+        text-align: right;
+    }
+
+    .import-preview-table tbody td.import-name-cell,
+    .import-preview-table tbody td.import-department-cell,
+    .import-preview-table tbody td.import-assignments-cell,
+    .import-preview-table tbody td.import-prereq-cell {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        gap: 4px;
     }
 
     .import-preview-table tbody td::before {
@@ -1739,21 +2029,152 @@ dialog.course-import-modal::backdrop {
     .import-preview-table tbody td:nth-child(9)::before { content: var(--label-9) ": "; }
     .import-preview-table tbody td:nth-child(10)::before { content: var(--label-10) ": "; }
     .import-preview-table tbody td:nth-child(11)::before { content: var(--label-11) ": "; }
+    .import-preview-table tbody td:nth-child(12)::before { content: var(--label-12) ": "; }
+
+    .import-row-checkbox-label input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+    }
+
+    .import-preview-table .prerequisite-remove-button {
+        width: 36px;
+        height: 36px;
+    }
 }
 
 .import-modal-footer {
     justify-content: space-between;
+    gap: 10px 14px;
 }
 
 .import-footer-note {
     font-size: 12px;
     color: var(--color-text-muted);
+    min-inline-size: 0;
 }
 
 .import-footer-actions {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 9px;
+}
+
+@container import-modal (inline-size < 760px) {
+    .modal-header {
+        padding: 14px 16px;
+        gap: 10px;
+    }
+
+    .import-modal-title {
+        font-size: 17px;
+    }
+
+    .import-modal-body {
+        padding: 14px 16px;
+        gap: 12px;
+    }
+
+    .import-table-wrapper {
+        flex: 0 0 auto;
+        min-block-size: 0;
+        max-block-size: none;
+        overflow: visible;
+        border: none;
+        background: transparent;
+    }
+
+    .import-autocreate-card {
+        padding: 11px 12px;
+    }
+
+    .import-autocreate-toggle input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+    }
+
+    .import-autocreate-item-checkbox {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    .import-autocreate-item-checkbox input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+    }
+
+    .import-filter-tabs {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .import-filter-tabs button {
+        padding: 9px 11px;
+    }
+
+    .import-validation-panel-header {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .import-removed-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .import-modal-footer {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+    }
+
+    .import-footer-actions {
+        width: 100%;
+    }
+
+    .import-footer-actions .modal-cancel,
+    .import-footer-actions .modal-submit {
+        flex: 1 1 135px;
+        min-height: 42px;
+        width: auto;
+    }
+}
+
+@media (max-width: 900px) {
+    dialog.course-import-modal {
+        inline-size: calc(100dvw - 16px);
+        max-inline-size: calc(100dvw - 16px);
+        block-size: 94dvh;
+        max-block-size: 94dvh;
+        border-radius: var(--radius-medium);
+    }
+}
+
+@media (max-width: 640px) {
+    dialog.course-import-modal {
+        inline-size: 100dvw;
+        max-inline-size: 100dvw;
+        block-size: 100dvh;
+        max-block-size: 100dvh;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+    }
+
+    dialog.course-import-modal .import-modal-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 380px) {
+    .import-modal-body {
+        padding: 12px;
+    }
+
+    .import-footer-actions .modal-cancel,
+    .import-footer-actions .modal-submit {
+        flex: 1 1 100%;
+    }
 }
 
 

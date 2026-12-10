@@ -88,7 +88,38 @@ function CoursesManagement() {
     const [importModalError, setImportModalError] = useState("");
     const [importValidation, setImportValidation] = useState(null);
     const [isValidatingImport, setIsValidatingImport] = useState(false);
+    const [autoCreateRows, setAutoCreateRows] = useState([]);
+    const [autoCreateItems, setAutoCreateItems] = useState({
+        programs: [],
+        curriculums: [],
+        unreferencedCurriculums: [],
+        prerequisites: []
+    });
     const validationRequestRef = useRef(0);
+
+    const emptyAutoCreateItems = {
+        programs: [],
+        curriculums: [],
+        unreferencedCurriculums: [],
+        prerequisites: []
+    };
+
+    const hasSelectedAutoCreateItems = (items) =>
+        items.programs.length > 0 ||
+        items.curriculums.length > 0 ||
+        items.unreferencedCurriculums.length > 0 ||
+        items.prerequisites.length > 0;
+
+    const getAllDetectedAutoCreateItems = (validationObj) => ({
+        programs: [...(validationObj?.autoCreate?.missingPrograms || [])],
+        curriculums: [...(validationObj?.autoCreate?.missingCurriculums || [])],
+        unreferencedCurriculums: [
+            ...(validationObj?.autoCreate?.unreferencedCurriculums || [])
+        ],
+        prerequisites: [...(validationObj?.autoCreate?.missingPrerequisites || [])]
+    });
+
+    const autoCreateMissing = autoCreateRows.length > 0;
 
     const [isImporting, setIsImporting] = useState(false);
     const [success, setSuccess] = useState("");
@@ -273,6 +304,8 @@ function CoursesManagement() {
             setSuccess("");
             setImportModalError("");
             setImportValidation(null);
+            setAutoCreateRows([]);
+            setAutoCreateItems(emptyAutoCreateItems);
 
             const normalizedRows = result.data.map((course, index) => ({
                 ...course,
@@ -310,7 +343,15 @@ function CoursesManagement() {
                 setIsValidatingImport(true);
                 setImportModalError("");
 
-                const response = await validateBulkImportCourses(csvCourses);
+                const response = await validateBulkImportCourses(csvCourses, {
+                    autoCreateMissing,
+                    ...(autoCreateMissing
+                        ? {
+                            autoCreateRows,
+                            autoCreateItems
+                        }
+                        : {})
+                });
 
                 if (validationRequestRef.current === requestId) {
                     setImportValidation(response);
@@ -333,16 +374,114 @@ function CoursesManagement() {
         };
 
         runValidation();
-    }, [showImportModal, csvCourses]);
+    }, [showImportModal, csvCourses, autoCreateMissing, autoCreateRows, autoCreateItems]);
+
+    const handleToggleAllAutoCreate = (checked) => {
+        setImportModalError("");
+        if (checked) {
+            setAutoCreateRows(
+                csvCourses.map((course, index) => course.csvRow ?? index + 2)
+            );
+            setAutoCreateItems(getAllDetectedAutoCreateItems(importValidation));
+        } else {
+            setAutoCreateRows([]);
+            setAutoCreateItems(emptyAutoCreateItems);
+        }
+    };
+
+    const handleToggleAutoCreateRow = (csvRow, checked) => {
+        setImportModalError("");
+        if (checked) {
+            setAutoCreateRows((previous) =>
+                previous.includes(csvRow) ? previous : [...previous, csvRow]
+            );
+            setAutoCreateItems((previous) =>
+                hasSelectedAutoCreateItems(previous)
+                    ? previous
+                    : getAllDetectedAutoCreateItems(importValidation)
+            );
+        } else {
+            setAutoCreateRows((previous) => {
+                const next = previous.filter((row) => row !== csvRow);
+                if (next.length === 0) {
+                    setAutoCreateItems(emptyAutoCreateItems);
+                }
+                return next;
+            });
+        }
+    };
+
+    const handleToggleAutoCreateRowsBatch = (rowNumbers, checked) => {
+        setImportModalError("");
+        if (checked) {
+            setAutoCreateRows((previous) =>
+                Array.from(new Set([...previous, ...rowNumbers]))
+            );
+            setAutoCreateItems((previous) =>
+                hasSelectedAutoCreateItems(previous)
+                    ? previous
+                    : getAllDetectedAutoCreateItems(importValidation)
+            );
+        } else {
+            const removeSet = new Set(rowNumbers);
+            setAutoCreateRows((previous) => {
+                const next = previous.filter((row) => !removeSet.has(row));
+                if (next.length === 0) {
+                    setAutoCreateItems(emptyAutoCreateItems);
+                }
+                return next;
+            });
+        }
+    };
+
+    const handleToggleAutoCreateItem = (categoryKey, value, checked) => {
+        setImportModalError("");
+        setAutoCreateItems((previous) => {
+            const currentList = previous[categoryKey] || [];
+            const nextList = checked
+                ? currentList.includes(value)
+                    ? currentList
+                    : [...currentList, value]
+                : currentList.filter((item) => item !== value);
+
+            const nextItems = {
+                ...previous,
+                [categoryKey]: nextList
+            };
+
+            if (checked) {
+                setAutoCreateRows((prevRows) =>
+                    prevRows.length > 0
+                        ? prevRows
+                        : csvCourses.map((course, index) => course.csvRow ?? index + 2)
+                );
+            } else if (!hasSelectedAutoCreateItems(nextItems)) {
+                setAutoCreateRows([]);
+            }
+
+            return nextItems;
+        });
+    };
 
     const handleRemoveCsvCourse = (indexToRemove) => {
         setImportModalError("");
         setCsvCourses((previous) => {
+            const removed = previous[indexToRemove];
+            const removedRow = removed ? removed.csvRow ?? indexToRemove + 2 : null;
             const next = previous.filter((_, index) => index !== indexToRemove);
+
+            if (removedRow !== null) {
+                setAutoCreateRows((prevRows) =>
+                    prevRows.filter((row) => row !== removedRow)
+                );
+            }
+
             if (next.length === 0) {
                 validationRequestRef.current += 1;
                 setImportValidation(null);
                 setIsValidatingImport(false);
+                setAutoCreateRows([]);
+                setAutoCreateItems(emptyAutoCreateItems);
             }
             return next;
         });
@@ -350,7 +489,14 @@ function CoursesManagement() {
 
     const handleRestoreCsvCourses = () => {
         setImportModalError("");
+        const wasAllRowsSelected =
+            csvCourses.length > 0 && autoCreateRows.length === csvCourses.length;
         setCsvCourses(originalCsvCourses);
+        if (wasAllRowsSelected) {
+            setAutoCreateRows(
+                originalCsvCourses.map((course, index) => course.csvRow ?? index + 2)
+            );
+        }
     };
 
     const handleCloseImportModal = () => {
@@ -364,6 +510,8 @@ function CoursesManagement() {
         setImportModalError("");
         setImportValidation(null);
         setIsValidatingImport(false);
+        setAutoCreateRows([]);
+        setAutoCreateItems(emptyAutoCreateItems);
     };
     // ========================================================
     // IMPORT COURSES
@@ -387,7 +535,15 @@ function CoursesManagement() {
             setImportModalError("");
             setSuccess("");
 
-            const result = await bulkImportCourses(csvCourses);
+            const result = await bulkImportCourses(csvCourses, {
+                autoCreateMissing,
+                ...(autoCreateMissing
+                    ? {
+                        autoCreateRows,
+                        autoCreateItems
+                    }
+                    : {})
+            });
 
             setSuccess(
                 result?.message ||
@@ -402,6 +558,8 @@ function CoursesManagement() {
             setCsvFileName("");
             setImportValidation(null);
             setIsValidatingImport(false);
+            setAutoCreateRows([]);
+            setAutoCreateItems(emptyAutoCreateItems);
 
             if (csvInputRef.current) {
                 csvInputRef.current.value = "";
@@ -1233,6 +1391,13 @@ function CoursesManagement() {
                     isImporting={isImporting}
                     isValidating={isValidatingImport}
                     validation={importValidation}
+                    autoCreateMissing={autoCreateMissing}
+                    autoCreateRows={autoCreateRows}
+                    autoCreateItems={autoCreateItems}
+                    onToggleAutoCreateMissing={handleToggleAllAutoCreate}
+                    onToggleAutoCreateRow={handleToggleAutoCreateRow}
+                    onToggleAutoCreateRowsBatch={handleToggleAutoCreateRowsBatch}
+                    onToggleAutoCreateItem={handleToggleAutoCreateItem}
                     error={importModalError}
                     onRemoveCourse={handleRemoveCsvCourse}
                     onRestoreAll={handleRestoreCsvCourses}

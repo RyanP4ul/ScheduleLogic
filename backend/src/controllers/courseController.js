@@ -778,6 +778,53 @@ const parseCurriculumAssignmentToken = (rawAssignment, category) => {
     };
 };
 
+const PROGRAM_DEFAULTS = {
+    BSCPE: {
+        name: "BS in Computer Engineering",
+        department: "ICT and Engineering"
+    },
+    BSCS: {
+        name: "BS in Computer Science",
+        department: "ICT and Engineering"
+    },
+    BSIT: {
+        name: "Bachelor of Science in Information Technology",
+        department: "ICT and Engineering"
+    },
+    BMMA: {
+        name: "Bachelor of Multimedia Arts",
+        department: "ICT and Engineering"
+    },
+    BSTM: {
+        name: "Bachelor of Science in Tourism Management",
+        department: "TMHM"
+    },
+    BSHM: {
+        name: "Bachelor of Science in Hospitality Management",
+        department: "TMHM"
+    },
+    BSBA: {
+        name: "Bachelor of Science in Business Administration",
+        department: "Business Management"
+    },
+    BSPSYCH: {
+        name: "Bachelor of Science in Psychology",
+        department: "General Education"
+    },
+    BSCRIM: {
+        name: "Bachelor of Science in Criminology",
+        department: "Criminology"
+    }
+};
+
+const COURSE_TO_PROGRAM_DEPARTMENT = {
+    "ICT AND ENGINEERING": "ICT and Engineering",
+    "BUSINESS MANAGEMENT": "Business Management",
+    "GENERAL EDUCATION": "General Education",
+    CRIMINOLOGY: "Criminology",
+    TMHM: "TMHM"
+};
+
 const parseProgramVersionCurriculumRef = (rawRef) => {
     const ref = String(rawRef || "").trim().toUpperCase();
 
@@ -1287,7 +1334,52 @@ const validateAssignmentAgainstApprovedReference = ({
 // SHARED BULK IMPORT VALIDATOR (READ-ONLY — ZERO DB WRITES)
 // ============================================================
 
-const validateBulkImportCourses = async (courses) => {
+const validateBulkImportCourses = async (courses, options = {}) => {
+    const autoCreateMissing = Boolean(options.autoCreateMissing);
+
+    const autoCreateRowsSet = Array.isArray(options.autoCreateRows)
+        ? new Set(
+            options.autoCreateRows
+                .map((value) => Number(value))
+                .filter((value) => Number.isInteger(value))
+        )
+        : null;
+
+    const rawItems =
+        options.autoCreateItems && typeof options.autoCreateItems === "object"
+            ? options.autoCreateItems
+            : null;
+
+    const toUpperSetOrNull = (arr) =>
+        Array.isArray(arr)
+            ? new Set(arr.map((value) => String(value || "").trim().toUpperCase()).filter(Boolean))
+            : null;
+
+    const allowedProgramsSet = toUpperSetOrNull(rawItems?.programs);
+    const allowedCurriculumsSet = toUpperSetOrNull(rawItems?.curriculums);
+    const allowedUnreferencedSet = toUpperSetOrNull(rawItems?.unreferencedCurriculums);
+    const allowedPrerequisitesSet = toUpperSetOrNull(rawItems?.prerequisites);
+
+    const isRowAutoCreateAllowed = (row) => {
+        if (!autoCreateMissing) return false;
+        if (autoCreateRowsSet !== null) {
+            return autoCreateRowsSet.has(row);
+        }
+        return true;
+    };
+
+    const isProgramAutoCreateAllowed = (programCode) =>
+        allowedProgramsSet === null || allowedProgramsSet.has(programCode.toUpperCase());
+
+    const isCurriculumAutoCreateAllowed = (curriculumKey) =>
+        allowedCurriculumsSet === null || allowedCurriculumsSet.has(curriculumKey.toUpperCase());
+
+    const isUnreferencedAutoCreateAllowed = (label) =>
+        allowedUnreferencedSet === null || allowedUnreferencedSet.has(label.trim().toUpperCase());
+
+    const isPrerequisiteAutoCreateAllowed = (prereqCode) =>
+        allowedPrerequisitesSet === null || allowedPrerequisitesSet.has(prereqCode.toUpperCase());
+
     const rowIssuesMap = new Map();
 
     const addRowIssue = (row, code, reason, meta = {}) => {
@@ -1492,10 +1584,10 @@ const validateBulkImportCourses = async (courses) => {
     });
 
     // ----------------------------------------------------
-    // LOAD EXISTING COURSES, CURRICULA (WITH APPROVED REFS), AND PROGRAMS
+    // LOAD EXISTING COURSES, CURRICULA (WITH APPROVED REFS), PROGRAMS, AND ACTIVE PERIOD
     // ----------------------------------------------------
 
-    const [existingCourses, allCurriculums, existingPrograms] = await Promise.all([
+    const [existingCourses, allCurriculums, existingPrograms, activePeriod] = await Promise.all([
         prisma.course.findMany({
             select: {
                 id: true,
@@ -1593,6 +1685,15 @@ const validateBulkImportCourses = async (courses) => {
                 name: true,
                 status: true
             }
+        }),
+
+        prisma.academicPeriod.findFirst({
+            where: {
+                status: "ACTIVE"
+            },
+            orderBy: {
+                id: "asc"
+            }
         })
     ]);
 
@@ -1627,6 +1728,11 @@ const validateBulkImportCourses = async (courses) => {
     // RESOLVE CURRICULUM REFERENCES & VALIDATE AGAINST APPROVED REFERENCES
     // ----------------------------------------------------
 
+    const detectedMissingPrograms = new Set();
+    const detectedMissingCurriculums = new Set();
+    const detectedUnreferencedCurriculums = new Set();
+    const curriculaToAutoCreate = new Map();
+
     normalizedCourses.forEach((course) => {
         const seenCurriculumKeys = new Set();
         const existingCourse = course.code
@@ -1636,6 +1742,10 @@ const validateBulkImportCourses = async (courses) => {
         course.isExisting = Boolean(existingCourse);
         course.existingCourseId = existingCourse ? existingCourse.id : null;
         course.resolvedAssignments = [];
+        course.needsAutoCreate = false;
+        course.autoCreateApplied = false;
+
+        const rowAllowsAutoCreate = isRowAutoCreateAllowed(course.row);
 
         const existingAssignmentByCurriculum = new Map(
             (existingCourse?.curriculumCourses || []).map((item) => [
@@ -1653,6 +1763,113 @@ const validateBulkImportCourses = async (courses) => {
             );
 
             if (resolution.status === "missing") {
+                const parsedRef = parseProgramVersionCurriculumRef(assignment.rawRef);
+                const existingProgram = parsedRef
+                    ? existingProgramMap.get(parsedRef.programCode)
+                    : null;
+                const isArchivedProgram = Boolean(
+                    existingProgram &&
+                    existingProgram.status &&
+                    existingProgram.status !== "ACTIVE"
+                );
+                const archivedCurriculumMatch = parsedRef
+                    ? allCurriculums.find((curriculum) =>
+                        matchesCompositeCurriculumRef(
+                            curriculum,
+                            assignment.rawRef.trim().toUpperCase()
+                        )
+                    )
+                    : null;
+
+                const canAutoCreateCurriculum = Boolean(
+                    parsedRef &&
+                    !isArchivedProgram &&
+                    !archivedCurriculumMatch
+                );
+
+                if (canAutoCreateCurriculum) {
+                    course.needsAutoCreate = true;
+                    detectedMissingCurriculums.add(parsedRef.key);
+
+                    if (!existingProgram) {
+                        detectedMissingPrograms.add(parsedRef.programCode);
+                    }
+                }
+
+                const programPermitted = !canAutoCreateCurriculum
+                    ? false
+                    : existingProgram
+                        ? true
+                        : isProgramAutoCreateAllowed(parsedRef.programCode);
+
+                const curriculumPermitted =
+                    canAutoCreateCurriculum &&
+                    programPermitted &&
+                    isCurriculumAutoCreateAllowed(parsedRef.key);
+
+                if (rowAllowsAutoCreate && curriculumPermitted) {
+                    if (!activePeriod) {
+                        addRowIssue(
+                            course.row,
+                            course.code,
+                            `Cannot auto-create curriculum "${assignment.rawRef}" because no active academic period exists.`,
+                            {
+                                curriculumRef: assignment.rawRef,
+                                submittedPlacement,
+                                expectedPlacement: null,
+                                issueType: "MISSING_ACADEMIC_PERIOD"
+                            }
+                        );
+                        return;
+                    }
+
+                    const dedupeKey = `new:${parsedRef.key}`;
+                    if (seenCurriculumKeys.has(dedupeKey)) {
+                        addRowIssue(
+                            course.row,
+                            course.code,
+                            `Duplicate curriculum assignment for ${parsedRef.key}.`,
+                            {
+                                curriculumRef: assignment.rawRef,
+                                resolvedCurriculum: parsedRef.key,
+                                submittedPlacement,
+                                expectedPlacement: null,
+                                issueType: "DUPLICATE_CURRICULUM"
+                            }
+                        );
+                        return;
+                    }
+
+                    seenCurriculumKeys.add(dedupeKey);
+
+                    if (!curriculaToAutoCreate.has(parsedRef.key)) {
+                        curriculaToAutoCreate.set(parsedRef.key, {
+                            ...parsedRef,
+                            inferredDepartment:
+                                course.department !== "GENERAL EDUCATION"
+                                    ? course.department
+                                    : null
+                        });
+                    } else if (
+                        !curriculaToAutoCreate.get(parsedRef.key).inferredDepartment &&
+                        course.department !== "GENERAL EDUCATION"
+                    ) {
+                        curriculaToAutoCreate.get(parsedRef.key).inferredDepartment =
+                            course.department;
+                    }
+
+                    course.autoCreateApplied = true;
+
+                    course.resolvedAssignments.push({
+                        ...assignment,
+                        curriculumId: null,
+                        curriculumDisplayId: parsedRef.key,
+                        autoCreateCurriculumKey: parsedRef.key,
+                        alreadyExists: false
+                    });
+                    return;
+                }
+
                 const missingDetails = describeMissingCurriculumReference(
                     assignment.rawRef,
                     allCurriculums,
@@ -1723,19 +1940,37 @@ const validateBulkImportCourses = async (courses) => {
             });
 
             if (!referenceCheck.valid) {
-                addRowIssue(
-                    course.row,
-                    course.code,
-                    referenceCheck.reason,
-                    {
-                        curriculumRef: assignment.rawRef,
-                        resolvedCurriculum: resolvedLabel,
-                        submittedPlacement,
-                        expectedPlacement: referenceCheck.expectedPlacement,
-                        issueType: referenceCheck.issueType
-                    }
-                );
-                return;
+                const isMissingOrUnapprovedReference =
+                    referenceCheck.issueType === "MISSING_REFERENCE" ||
+                    referenceCheck.issueType === "NOT_APPROVED";
+
+                if (isMissingOrUnapprovedReference) {
+                    course.needsAutoCreate = true;
+                    detectedUnreferencedCurriculums.add(resolvedLabel);
+                }
+
+                const unreferencedPermitted =
+                    isMissingOrUnapprovedReference &&
+                    rowAllowsAutoCreate &&
+                    isUnreferencedAutoCreateAllowed(resolvedLabel);
+
+                if (!unreferencedPermitted) {
+                    addRowIssue(
+                        course.row,
+                        course.code,
+                        referenceCheck.reason,
+                        {
+                            curriculumRef: assignment.rawRef,
+                            resolvedCurriculum: resolvedLabel,
+                            submittedPlacement,
+                            expectedPlacement: referenceCheck.expectedPlacement,
+                            issueType: referenceCheck.issueType
+                        }
+                    );
+                    return;
+                }
+
+                course.autoCreateApplied = true;
             }
 
             const existingAssignment = existingAssignmentByCurriculum.get(
@@ -1787,26 +2022,29 @@ const validateBulkImportCourses = async (courses) => {
                 ),
                 curriculumId: resolvedCurriculum.id,
                 curriculumDisplayId: resolvedCurriculum.displayId,
+                autoCreateCurriculumKey: null,
                 alreadyExists
             });
         });
     });
 
     // ----------------------------------------------------
-    // COLLECT MISSING PREREQUISITE COURSES TO AUTO-CREATE
-    // (Preserved outside this change)
+    // CHECK / COLLECT MISSING PREREQUISITE COURSES
     // ----------------------------------------------------
 
     const csvCourseCodeSet = new Set(
         normalizedCourses.map(course => course.code)
     );
 
+    const detectedMissingPrerequisites = new Set();
     const missingPrereqCoursesToAutoCreate = new Map();
 
     normalizedCourses.forEach((course) => {
         if (course.isExisting) {
             return;
         }
+
+        const rowAllowsAutoCreate = isRowAutoCreateAllowed(course.row);
 
         course.prerequisiteCodes.forEach((prerequisiteCode) => {
             const existsInDatabase =
@@ -1815,18 +2053,39 @@ const validateBulkImportCourses = async (courses) => {
             const existsInCSV =
                 csvCourseCodeSet.has(prerequisiteCode);
 
-            if (!existsInDatabase && !existsInCSV && !missingPrereqCoursesToAutoCreate.has(prerequisiteCode)) {
-                missingPrereqCoursesToAutoCreate.set(prerequisiteCode, {
-                    code: prerequisiteCode,
-                    name: prerequisiteCode,
-                    department: VALID_DEPARTMENTS.includes(course.department)
-                        ? course.department
-                        : "GENERAL EDUCATION",
-                    category: "OTHER",
-                    units: 3,
-                    lectureHours: 3,
-                    laboratoryHours: 0
-                });
+            if (!existsInDatabase && !existsInCSV) {
+                course.needsAutoCreate = true;
+                detectedMissingPrerequisites.add(prerequisiteCode);
+
+                const prereqPermitted =
+                    rowAllowsAutoCreate &&
+                    isPrerequisiteAutoCreateAllowed(prerequisiteCode);
+
+                if (prereqPermitted) {
+                    course.autoCreateApplied = true;
+                    if (!missingPrereqCoursesToAutoCreate.has(prerequisiteCode)) {
+                        missingPrereqCoursesToAutoCreate.set(prerequisiteCode, {
+                            code: prerequisiteCode,
+                            name: prerequisiteCode,
+                            department: VALID_DEPARTMENTS.includes(course.department)
+                                ? course.department
+                                : "GENERAL EDUCATION",
+                            category: "OTHER",
+                            units: 3,
+                            lectureHours: 3,
+                            laboratoryHours: 0
+                        });
+                    }
+                } else {
+                    addRowIssue(
+                        course.row,
+                        course.code,
+                        `Prerequisite course "${prerequisiteCode}" was not found. Check it for auto-create or include it in the CSV.`,
+                        {
+                            issueType: "MISSING_PREREQUISITE"
+                        }
+                    );
+                }
             }
         });
     });
@@ -1841,6 +2100,8 @@ const validateBulkImportCourses = async (courses) => {
             row: course.row,
             code: course.code || null,
             isExisting: course.isExisting,
+            needsAutoCreate: course.needsAutoCreate,
+            autoCreateApplied: course.autoCreateApplied,
             status: issueEntry ? "blocked" : "valid",
             issues: issueEntry ? issueEntry.issues : [],
             details: issueEntry ? issueEntry.details : []
@@ -1850,10 +2111,25 @@ const validateBulkImportCourses = async (courses) => {
     const newCoursesCount = normalizedCourses.filter((course) => !course.isExisting).length;
     const existingCoursesCount = normalizedCourses.length - newCoursesCount;
 
+    const autoCreate = {
+        enabled: autoCreateMissing,
+        hasMissingItems:
+            detectedMissingCurriculums.size > 0 ||
+            detectedMissingPrograms.size > 0 ||
+            detectedUnreferencedCurriculums.size > 0 ||
+            detectedMissingPrerequisites.size > 0,
+        missingPrograms: Array.from(detectedMissingPrograms).sort(),
+        missingCurriculums: Array.from(detectedMissingCurriculums).sort(),
+        unreferencedCurriculums: Array.from(detectedUnreferencedCurriculums).sort(),
+        missingPrerequisites: Array.from(detectedMissingPrerequisites).sort(),
+        hasActiveAcademicPeriod: Boolean(activePeriod)
+    };
+
     return {
         valid: errors.length === 0,
         errors,
         rowResults,
+        autoCreate,
         summary: {
             totalRows: normalizedCourses.length,
             validRows: normalizedCourses.length - errors.length,
@@ -1863,6 +2139,9 @@ const validateBulkImportCourses = async (courses) => {
         },
         normalizedCourses,
         existingCourseMap,
+        existingProgramMap,
+        activePeriod,
+        curriculaToAutoCreate,
         missingPrereqCoursesToAutoCreate
     };
 };
@@ -1877,7 +2156,12 @@ const validateBulkImportCoursesHandler = async (req, res) => {
 
     try {
 
-        const { courses } = req.body;
+        const {
+            courses,
+            autoCreateMissing = false,
+            autoCreateRows,
+            autoCreateItems
+        } = req.body;
 
         if (!Array.isArray(courses) || courses.length === 0) {
             return res.status(400).json({
@@ -1885,11 +2169,16 @@ const validateBulkImportCoursesHandler = async (req, res) => {
             });
         }
 
-        const validation = await validateBulkImportCourses(courses);
+        const validation = await validateBulkImportCourses(courses, {
+            autoCreateMissing: Boolean(autoCreateMissing),
+            autoCreateRows,
+            autoCreateItems
+        });
 
         return res.status(200).json({
             valid: validation.valid,
             summary: validation.summary,
+            autoCreate: validation.autoCreate,
             errors: validation.errors,
             rowResults: validation.rowResults
         });
@@ -1916,7 +2205,12 @@ const bulkImportCourses = async (req, res) => {
 
     try {
 
-        const { courses } = req.body;
+        const {
+            courses,
+            autoCreateMissing = false,
+            autoCreateRows,
+            autoCreateItems
+        } = req.body;
 
         if (!Array.isArray(courses) || courses.length === 0) {
             return res.status(400).json({
@@ -1924,18 +2218,26 @@ const bulkImportCourses = async (req, res) => {
             });
         }
 
-        const validation = await validateBulkImportCourses(courses);
+        const validation = await validateBulkImportCourses(courses, {
+            autoCreateMissing: Boolean(autoCreateMissing),
+            autoCreateRows,
+            autoCreateItems
+        });
 
         if (!validation.valid) {
             return res.status(400).json({
                 message: "Course import validation failed.",
-                errors: validation.errors
+                errors: validation.errors,
+                autoCreate: validation.autoCreate
             });
         }
 
         const {
             normalizedCourses,
             existingCourseMap,
+            existingProgramMap,
+            activePeriod,
+            curriculaToAutoCreate,
             missingPrereqCoursesToAutoCreate
         } = validation;
 
@@ -1946,25 +2248,109 @@ const bulkImportCourses = async (req, res) => {
         const importSummary = await prisma.$transaction(async (tx) => {
 
             const createdCourseMap = new Map();
+            const createdCurriculumMap = new Map();
             const touchedCourseIds = new Set();
             const affectedElectiveCurriculumIds = new Set();
 
+            let createdProgramsCount = 0;
+            let createdCurriculumsCount = 0;
             let createdCount = 0;
             let autoCreatedPrereqCoursesCount = 0;
             let updatedExistingCount = 0;
             let addedAssignmentsCount = 0;
             let electiveRequirementsCount = 0;
 
-            // 0. Auto-create any missing prerequisite courses referenced by CSV rows.
-            for (const prereqCourse of missingPrereqCoursesToAutoCreate.values()) {
-                const createdPrereq = await tx.course.create({
-                    data: prereqCourse,
-                    select: { id: true, code: true }
+            // 0a. Optional auto-create for missing programs and curricula.
+            if (autoCreateMissing && curriculaToAutoCreate.size > 0) {
+                const existingCurIds = await tx.curriculum.findMany({
+                    where: { displayId: { startsWith: "CUR-" } },
+                    select: { displayId: true }
                 });
 
-                createdCourseMap.set(createdPrereq.code, createdPrereq.id);
-                touchedCourseIds.add(createdPrereq.id);
-                autoCreatedPrereqCoursesCount += 1;
+                let maxCurNum = 0;
+                for (const item of existingCurIds) {
+                    const match = item.displayId.match(/^CUR-(\d+)$/);
+                    if (match) {
+                        const num = Number(match[1]);
+                        if (num > maxCurNum) maxCurNum = num;
+                    }
+                }
+
+                const programIdByCode = new Map(
+                    Array.from(existingProgramMap.entries()).map(([code, prog]) => [
+                        code,
+                        prog.id
+                    ])
+                );
+
+                for (const spec of curriculaToAutoCreate.values()) {
+                    let programId = programIdByCode.get(spec.programCode);
+
+                    if (!programId) {
+                        const defaults = PROGRAM_DEFAULTS[spec.programCode];
+                        const programDepartment =
+                            defaults?.department ||
+                            COURSE_TO_PROGRAM_DEPARTMENT[spec.inferredDepartment] ||
+                            "General Education";
+
+                        const createdProgram = await tx.program.create({
+                            data: {
+                                code: spec.programCode,
+                                name: defaults?.name || spec.programCode,
+                                department: programDepartment,
+                                status: "ACTIVE"
+                            },
+                            select: { id: true, code: true }
+                        });
+
+                        programId = createdProgram.id;
+                        programIdByCode.set(spec.programCode, programId);
+                        createdProgramsCount += 1;
+                    }
+
+                    maxCurNum += 1;
+                    const displayId = `CUR-${String(maxCurNum).padStart(4, "0")}`;
+
+                    const createdCurriculum = await tx.curriculum.create({
+                        data: {
+                            displayId,
+                            versionName: spec.versionName,
+                            schoolYear: activePeriod.schoolYear,
+                            programId,
+                            academicPeriodId: activePeriod.id
+                        },
+                        select: { id: true, displayId: true }
+                    });
+
+                    createdCurriculumMap.set(spec.key, createdCurriculum);
+                    createdCurriculumsCount += 1;
+                }
+
+                for (const course of normalizedCourses) {
+                    for (const assignment of course.resolvedAssignments) {
+                        if (assignment.autoCreateCurriculumKey) {
+                            const created = createdCurriculumMap.get(
+                                assignment.autoCreateCurriculumKey
+                            );
+                            assignment.curriculumId = created.id;
+                            assignment.curriculumDisplayId = created.displayId;
+                        }
+                    }
+                }
+            }
+
+            // 0b. Optional auto-create for missing prerequisite courses.
+            if (autoCreateMissing && missingPrereqCoursesToAutoCreate.size > 0) {
+                for (const prereqCourse of missingPrereqCoursesToAutoCreate.values()) {
+                    const createdPrereq = await tx.course.create({
+                        data: prereqCourse,
+                        select: { id: true, code: true }
+                    });
+
+                    createdCourseMap.set(createdPrereq.code, createdPrereq.id);
+                    touchedCourseIds.add(createdPrereq.id);
+                    autoCreatedPrereqCoursesCount += 1;
+                }
             }
 
             // 1. Create new courses and attach missing curriculum assignments to existing courses.
@@ -2200,6 +2586,8 @@ const bulkImportCourses = async (req, res) => {
 
             return {
                 touchedCourseIds: Array.from(touchedCourseIds),
+                createdProgramsCount,
+                createdCurriculumsCount,
                 createdCount,
                 autoCreatedPrereqCoursesCount,
                 updatedExistingCount,
@@ -2234,6 +2622,18 @@ const bulkImportCourses = async (req, res) => {
 
         const messageParts = [];
 
+        if (importSummary.createdProgramsCount > 0) {
+            messageParts.push(
+                `${importSummary.createdProgramsCount} program(s) auto-created`
+            );
+        }
+
+        if (importSummary.createdCurriculumsCount > 0) {
+            messageParts.push(
+                `${importSummary.createdCurriculumsCount} curriculum(s) auto-created`
+            );
+        }
+
         if (importSummary.createdCount > 0) {
             messageParts.push(
                 `${importSummary.createdCount} new course(s) created`
@@ -2260,6 +2660,8 @@ const bulkImportCourses = async (req, res) => {
 
             message: summaryMessage,
             importedCount: importedCourses.length,
+            createdProgramsCount: importSummary.createdProgramsCount,
+            createdCurriculumsCount: importSummary.createdCurriculumsCount,
             createdCount: importSummary.createdCount,
             autoCreatedPrereqCoursesCount: importSummary.autoCreatedPrereqCoursesCount,
             updatedExistingCount: importSummary.updatedExistingCount,

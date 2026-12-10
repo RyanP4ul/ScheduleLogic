@@ -98,15 +98,26 @@ export const restoreCourse =
  // VALIDATE BULK IMPORT COURSES (PREVIEW)
  // ============================================================
 
-export const validateBulkImportCourses = async (courses) => {
+export const validateBulkImportCourses = async (courses, options = {}) => {
+
+    const payload = {
+        courses,
+        autoCreateMissing: Boolean(options.autoCreateMissing)
+    };
+
+    if (Array.isArray(options.autoCreateRows)) {
+        payload.autoCreateRows = options.autoCreateRows;
+    }
+
+    if (options.autoCreateItems && typeof options.autoCreateItems === "object") {
+        payload.autoCreateItems = options.autoCreateItems;
+    }
 
     return api("/courses/bulk-import/validate", {
 
         method: "POST",
 
-        body: JSON.stringify({
-            courses
-        })
+        body: JSON.stringify(payload)
 
     });
 
@@ -117,15 +128,26 @@ export const validateBulkImportCourses = async (courses) => {
  // BULK IMPORT COURSES
  // ============================================================
 
-export const bulkImportCourses = async (courses) => {
+export const bulkImportCourses = async (courses, options = {}) => {
+
+    const payload = {
+        courses,
+        autoCreateMissing: Boolean(options.autoCreateMissing)
+    };
+
+    if (Array.isArray(options.autoCreateRows)) {
+        payload.autoCreateRows = options.autoCreateRows;
+    }
+
+    if (options.autoCreateItems && typeof options.autoCreateItems === "object") {
+        payload.autoCreateItems = options.autoCreateItems;
+    }
 
     return api("/courses/bulk-import", {
 
         method: "POST",
 
-        body: JSON.stringify({
-            courses
-        })
+        body: JSON.stringify(payload)
 
     });
 
