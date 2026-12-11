@@ -228,14 +228,14 @@
 
 .legend-box.general,
 .legend-box.lecture {
-    background: #e2ebfc;
-    border-color: #183b69;
+    background: #4388e8;
+    border-color: #4388e8;
 }
 
 .legend-box.major,
 .legend-box.laboratory {
-    background: #ffca05;
-    border-color: #d8ab00;
+    background: #e8a800;
+    border-color: #e8a800;
 }
 
 /* ============================================================
@@ -462,6 +462,8 @@
     right: 7px;
     min-height: 42px;
     padding: 9px 9px;
+    border: 1px solid transparent;
+    border-left: 4px solid;
     border-radius: 3px;
     z-index: 4;
     display: flex;
@@ -493,9 +495,10 @@
 ============================================================ */
 
 .faculty-schedule-page .schedule-event.lecture {
-    background: #e2ebfc;
-    border: 2px solid #183b69;
-    color: #1a2a40;
+    background: #edf5ff;
+    border-color: rgba(67, 136, 232, 0.3);
+    border-left-color: #4388e8;
+    color: #164e9b;
 }
 
 /* ============================================================
@@ -503,9 +506,10 @@
 ============================================================ */
 
 .faculty-schedule-page .schedule-event.laboratory {
-    background: #ffca05;
-    border: 1px solid #d8ab00;
-    color: #07152f;
+    background: #fff7e5;
+    border-color: rgba(232, 168, 0, 0.35);
+    border-left-color: #e8a800;
+    color: #8a4b08;
 }
 
 /* ============================================================
@@ -517,11 +521,11 @@
 }
 
 .today-class-item.lecture {
-    border-left-color: #183b69;
+    border-left-color: #4388e8;
 }
 
 .today-class-item.laboratory {
-    border-left-color: #d8ab00;
+    border-left-color: #e8a800;
 }
 
 /* ============================================================

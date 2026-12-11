@@ -523,15 +523,15 @@ function MySchedule() {
             const component = getScheduleComponent(schedule);
 
             if (component === "LABORATORY") {
-                // Laboratory - Yellow
-                doc.setFillColor(255, 202, 5);
-                doc.setDrawColor(216, 171, 0);
-                doc.setTextColor(7, 21, 47);
+                // Laboratory - Amber
+                doc.setFillColor(255, 247, 229);
+                doc.setDrawColor(232, 168, 0);
+                doc.setTextColor(138, 75, 8);
             } else {
                 // Lecture - Blue
-                doc.setFillColor(226, 235, 252);
-                doc.setDrawColor(24, 59, 105);
-                doc.setTextColor(26, 42, 64);
+                doc.setFillColor(237, 245, 255);
+                doc.setDrawColor(67, 136, 232);
+                doc.setTextColor(22, 78, 155);
             }
 
             doc.roundedRect(
@@ -550,13 +550,22 @@ function MySchedule() {
             doc.setFont("helvetica", "bold");
             doc.setFontSize(6.5);
 
+            const subjectName =
+                schedule.course?.name ||
+                schedule.course?.code ||
+                "Subject";
+            const subjectLines = doc.splitTextToSize(
+                subjectName,
+                eventWidth - 4
+            ).slice(0, 2);
+
             doc.text(
-                schedule.course?.code || "Subject",
+                subjectLines,
                 textX,
                 textY
             );
 
-            textY += 3.2;
+            textY += subjectLines.length * 3;
 
             doc.setFont("helvetica", "normal");
             doc.setFontSize(5.2);
@@ -960,7 +969,11 @@ function MySchedule() {
                                                         {
                                                             schedule
                                                                 .course
-                                                                ?.code
+                                                                ?.name ||
+                                                            schedule
+                                                                .course
+                                                                ?.code ||
+                                                            "Subject"
                                                         }
                                                     </strong>
 
