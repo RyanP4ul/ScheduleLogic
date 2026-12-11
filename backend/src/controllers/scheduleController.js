@@ -672,6 +672,17 @@ const validateScheduleData = async ({
     };
 };
 
+const normalizeDepartment = (department) => {
+    const normalized = department?.trim().toUpperCase() || "";
+
+    const aliases = {
+        "GEN ED": "GENERAL EDUCATION",
+        "ICT": "ICT AND ENGINEERING",
+    };
+
+    return aliases[normalized] || normalized;
+};
+
 const validateMergedSections = async ({
     courseId,
     facultyId,
@@ -744,12 +755,43 @@ const validateMergedSections = async ({
         );
 
         if (!programIds.has(Number(firstValidation.faculty.programId))) {
-            return {
-                valid: false,
-                status: 400,
-                message:
-                    "The faculty member must belong to at least one program represented in the merged sections.",
-            };
+            const courseDepartment = normalizeDepartment(
+                firstValidation.course.department
+            );
+            const facultyDepartment = normalizeDepartment(
+                firstValidation.faculty.department
+            );
+
+            let allowDepartmentFallback = false;
+
+            if (courseDepartment && facultyDepartment === courseDepartment) {
+                const programFaculty = await prisma.user.findMany({
+                    where: {
+                        role: "FACULTY",
+                        programId: { in: [...programIds] },
+                    },
+                    select: {
+                        id: true,
+                        department: true,
+                    },
+                });
+
+                const hasDedicatedProgramFaculty = programFaculty.some(
+                    (item) =>
+                        normalizeDepartment(item.department) === courseDepartment
+                );
+
+                allowDepartmentFallback = !hasDedicatedProgramFaculty;
+            }
+
+            if (!allowDepartmentFallback) {
+                return {
+                    valid: false,
+                    status: 400,
+                    message:
+                        "The faculty member must belong to at least one program represented in the merged sections.",
+                };
+            }
         }
     }
 

@@ -13,138 +13,58 @@ try {
 const prisma = new PrismaClient();
 const usersFilePath = path.resolve(__dirname, "../../database/users.json");
 
-const FULL_WEEK_AVAILABILITY = [
-    { day: "MONDAY", startTime: "07:00", endTime: "20:00" },
-    { day: "TUESDAY", startTime: "07:00", endTime: "20:00" },
-    { day: "WEDNESDAY", startTime: "07:00", endTime: "20:00" },
-    { day: "THURSDAY", startTime: "07:00", endTime: "20:00" },
-    { day: "FRIDAY", startTime: "07:00", endTime: "20:00" },
-    { day: "SATURDAY", startTime: "08:00", endTime: "17:00" }
-];
+const ALLOWED_SEED_EMAILS = new Set([
+    "admin@schedulogic.com",
+    "faculty1@schedulogic.com",
+    "faculty2@schedulogic.com",
+    "faculty8@schedulogic.com",
+    "renzhernandez@schedulogic.com",
+    "programhead@schedulogic.com"
+]);
 
-const DEFAULT_FACULTY = [
-    {
-        displayId: "EMP-2026-0013",
-        name: "Carlos Mendoza",
-        email: "faculty.bscpe@schedulogic.com",
-        role: "FACULTY",
-        classification: "FULL_TIME",
-        department: "ICT and Engineering",
-        programCode: "BSCPE",
-        availabilities: FULL_WEEK_AVAILABILITY
-    },
-    {
-        displayId: "EMP-2026-0014",
-        name: "Elena Villanueva",
-        email: "faculty.bscs@schedulogic.com",
-        role: "FACULTY",
-        classification: "FULL_TIME",
-        department: "ICT and Engineering",
-        programCode: "BSCS",
-        availabilities: FULL_WEEK_AVAILABILITY
-    },
-    {
-        displayId: "EMP-2026-0015",
-        name: "Paolo Santos",
-        email: "faculty.bmma@schedulogic.com",
-        role: "FACULTY",
-        classification: "FULL_TIME",
-        department: "ICT and Engineering",
-        programCode: "BMMA",
-        availabilities: FULL_WEEK_AVAILABILITY
-    },
-    {
-        displayId: "EMP-2026-0016",
-        name: "Clarisse Navarro",
-        email: "faculty.bstm@schedulogic.com",
-        role: "FACULTY",
-        classification: "FULL_TIME",
-        department: "TMHM",
-        programCode: "BSTM",
-        availabilities: FULL_WEEK_AVAILABILITY
-    },
-    {
-        displayId: "EMP-2026-0017",
-        name: "Jerome Bautista",
-        email: "faculty.bshm@schedulogic.com",
-        role: "FACULTY",
-        classification: "FULL_TIME",
-        department: "TMHM",
-        programCode: "BSHM",
-        availabilities: FULL_WEEK_AVAILABILITY
-    },
-    {
-        displayId: "EMP-2026-0018",
-        name: "Patricia Lim",
-        email: "faculty.bsba@schedulogic.com",
-        role: "FACULTY",
-        classification: "FULL_TIME",
-        department: "Business Management",
-        programCode: "BSBA",
-        availabilities: FULL_WEEK_AVAILABILITY
-    },
-    {
-        displayId: "EMP-2026-0019",
-        name: "Rafael Soriano",
-        email: "faculty.ge@schedulogic.com",
-        role: "FACULTY",
-        classification: "FULL_TIME",
-        department: "General Education",
-        programCode: null,
-        availabilities: FULL_WEEK_AVAILABILITY
-    },
-    {
-        displayId: "EMP-2026-0020",
-        name: "Miguel Ramos",
-        email: "faculty.bsit@schedulogic.com",
-        role: "FACULTY",
-        classification: "FULL_TIME",
-        department: "ICT and Engineering",
-        programCode: "BSIT",
-        availabilities: FULL_WEEK_AVAILABILITY
-    }
+const REMOVED_SEED_EMAILS = [
+    "melazarcon@schedulogic.com",
+    "faculty.bscpe@schedulogic.com",
+    "faculty.bscs@schedulogic.com",
+    "faculty.bmma@schedulogic.com",
+    "faculty.bstm@schedulogic.com",
+    "faculty.bshm@schedulogic.com",
+    "faculty.bsba@schedulogic.com",
+    "faculty.ge@schedulogic.com",
+    "faculty.bsit@schedulogic.com"
 ];
 
 function readUsers() {
-    const mergedByEmail = new Map();
-
-    if (fs.existsSync(usersFilePath)) {
-        const exported = JSON.parse(fs.readFileSync(usersFilePath, "utf8"));
-        for (const row of exported) {
-            const email = String(row.email || "").trim().toLowerCase();
-            if (!email) continue;
-
-            mergedByEmail.set(email, {
-                displayId: row.displayId ?? null,
-                name: row.name,
-                email: row.email,
-                role: row.role,
-                classification: row.classification ?? "FULL_TIME",
-                department: row.department ?? null,
-                programCode: row.program?.code
-                    ? String(row.program.code).trim().toUpperCase()
-                    : null,
-                availabilities: Array.isArray(row.availabilities)
-                    ? row.availabilities.map((a) => ({
-                        day: a.day,
-                        startTime: a.startTime,
-                        endTime: a.endTime
-                    }))
-                    : [],
-                createdAt: row.createdAt,
-                updatedAt: row.updatedAt
-            });
-        }
+    if (!fs.existsSync(usersFilePath)) {
+        return [];
     }
 
-    for (const fallback of DEFAULT_FACULTY) {
-        const email = fallback.email.trim().toLowerCase();
-        if (!mergedByEmail.has(email)) {
-            mergedByEmail.set(email, fallback);
-        }
-    }
+    const exported = JSON.parse(fs.readFileSync(usersFilePath, "utf8"));
 
-    return Array.from(mergedByEmail.values());
+    return exported
+        .filter((row) =>
+            ALLOWED_SEED_EMAILS.has(String(row.email || "").trim().toLowerCase())
+        )
+        .map((row) => ({
+            displayId: row.displayId ?? null,
+            name: row.name,
+            email: row.email,
+            role: row.role,
+            classification: row.classification ?? "FULL_TIME",
+            department: row.department ?? null,
+            programCode: row.program?.code
+                ? String(row.program.code).trim().toUpperCase()
+                : null,
+            availabilities: Array.isArray(row.availabilities)
+                ? row.availabilities.map((a) => ({
+                    day: a.day,
+                    startTime: a.startTime,
+                    endTime: a.endTime
+                }))
+                : [],
+            createdAt: row.createdAt,
+            updatedAt: row.updatedAt
+        }));
 }
 
 async function resolveDisplayId(db, preferredDisplayId) {
@@ -226,6 +146,14 @@ async function seedAvailabilitiesForUser(db, userId, availabilities) {
 async function seedUsers(db) {
     // Ensure programs exist before assigning programId to faculty/program heads.
     await seedPrograms(db);
+
+    // Clean up removed placeholder/unwanted seed users that have no assigned schedules.
+    const removedResult = await db.user.deleteMany({
+        where: {
+            email: { in: REMOVED_SEED_EMAILS },
+            schedules: { none: {} }
+        }
+    });
 
     const programs = await db.program.findMany({
         select: { id: true, code: true }
@@ -315,6 +243,7 @@ async function seedUsers(db) {
         createdCount,
         updatedCount,
         skippedCount,
+        removedCount: removedResult.count,
         availabilitiesCreated,
         total: users.length
     };
@@ -327,7 +256,7 @@ async function main() {
     }, { timeout: 120000 });
 
     console.log(
-        `Users seed complete: ${result.createdCount} created, ${result.updatedCount} updated, ${result.skippedCount} skipped, ${result.availabilitiesCreated} availabilities created (total: ${result.total}).`
+        `Users seed complete: ${result.createdCount} created, ${result.updatedCount} updated, ${result.skippedCount} skipped, ${result.removedCount} removed, ${result.availabilitiesCreated} availabilities created (total: ${result.total}).`
     );
 }
 

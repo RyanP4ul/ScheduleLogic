@@ -879,7 +879,7 @@ const findEligibleFaculty = (
     existingSchedules,
     generatedSchedules
 ) => {
-    const eligibleFaculty = faculties.filter(
+    let eligibleFaculty = faculties.filter(
         (faculty) =>
             isFacultyEligibleForSections(
                 faculty,
@@ -887,6 +887,18 @@ const findEligibleFaculty = (
                 sections
             )
     );
+
+    // Fallback for MAJOR courses when no faculty is assigned to the section's
+    // specific program: allow any FACULTY in the same department.
+    if (eligibleFaculty.length === 0 && course.category === "MAJOR") {
+        eligibleFaculty = faculties.filter(
+            (faculty) =>
+                faculty.role === "FACULTY" &&
+                normalizeDepartment(course.department) &&
+                normalizeDepartment(faculty.department) ===
+                normalizeDepartment(course.department)
+        );
+    }
 
     return sortFacultyBySchedulingPriority(
         eligibleFaculty,
