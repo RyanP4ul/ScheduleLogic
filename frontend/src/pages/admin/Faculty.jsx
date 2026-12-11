@@ -22,6 +22,31 @@ import { getPrograms } from "../../services/programService";
 
 import usePageTracking from "../../hooks/usePageTracking";
 
+const CANONICAL_DEPARTMENTS = {
+    "ICT AND ENGINEERING": "ICT and Engineering",
+    "ICT": "ICT and Engineering",
+    "BUSINESS MANAGEMENT": "Business Management",
+    "BUSINESS AND MANAGEMENT": "Business Management",
+    "GENERAL EDUCATION": "General Education",
+    "GEN ED": "General Education",
+    "CRIMINOLOGY": "Criminology",
+    "TMHM": "TMHM",
+};
+
+const normalizeDepartment = (value) => {
+    if (typeof value !== "string") {
+        return "";
+    }
+
+    const trimmed = value.trim().replace(/\s+/g, " ");
+
+    if (!trimmed) {
+        return "";
+    }
+
+    return CANONICAL_DEPARTMENTS[trimmed.toUpperCase()] || trimmed;
+};
+
 function FacultyHub() {
 
     usePageTracking(
@@ -122,9 +147,25 @@ function FacultyHub() {
     // --------------------------------
 
     const departments = useMemo(() => {
-        return [
-            ...new Set(faculty.map((member) => member.department).filter(Boolean)),
-        ];
+        const departmentMap = new Map();
+
+        faculty.forEach((member) => {
+            const normalized = normalizeDepartment(member.department);
+
+            if (!normalized) {
+                return;
+            }
+
+            const key = normalized.toUpperCase();
+
+            if (!departmentMap.has(key)) {
+                departmentMap.set(key, normalized);
+            }
+        });
+
+        return Array.from(departmentMap.values()).sort((a, b) =>
+            a.localeCompare(b, undefined, { sensitivity: "base" })
+        );
     }, [faculty]);
 
     // --------------------------------
@@ -176,7 +217,7 @@ function FacultyHub() {
     };
 
     const getDepartment = (member) => {
-        return member.department || "-";
+        return normalizeDepartment(member.department) || "-";
     };
 
     // --------------------------------
@@ -199,7 +240,9 @@ function FacultyHub() {
                     String(member.email).toLowerCase().includes(searchValue);
 
                 const matchesDepartment =
-                    department === "ALL" || member.department === department;
+                    department === "ALL" ||
+                    normalizeDepartment(member.department).toUpperCase() ===
+                        normalizeDepartment(department).toUpperCase();
 
                 const memberClassification = getClassification(member);
 

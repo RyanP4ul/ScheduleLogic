@@ -18,7 +18,7 @@ const DAYS = [
 const DEPARTMENTS = [
     {
         value: "ICT and Engineering",
-        label: "ICT AND ENGINEERING"
+        label: "ICT and Engineering"
     },
     {
         value: "Business Management",

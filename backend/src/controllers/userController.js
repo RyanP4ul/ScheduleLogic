@@ -32,6 +32,31 @@ const PASSWORD_REQUIREMENTS_MESSAGE =
 const isValidName = (name) =>
     typeof name === "string" &&
     /^[\p{L}\p{M} .'\u2019-]+$/u.test(name.trim());
+
+const CANONICAL_DEPARTMENTS = {
+    "ICT AND ENGINEERING": "ICT and Engineering",
+    "ICT": "ICT and Engineering",
+    "BUSINESS MANAGEMENT": "Business Management",
+    "BUSINESS AND MANAGEMENT": "Business Management",
+    "GENERAL EDUCATION": "General Education",
+    "GEN ED": "General Education",
+    "CRIMINOLOGY": "Criminology",
+    "TMHM": "TMHM"
+};
+
+const normalizeDepartment = (department) => {
+    if (typeof department !== "string") {
+        return "";
+    }
+
+    const trimmed = department.trim().replace(/\s+/g, " ");
+
+    if (!trimmed) {
+        return "";
+    }
+
+    return CANONICAL_DEPARTMENTS[trimmed.toUpperCase()] || trimmed;
+};
 // ============================================================
 // GENERATE EMPLOYEE DISPLAY ID
 // ============================================================
@@ -220,6 +245,9 @@ const getUsers = async (req, res) => {
 
             return {
                 ...userData,
+                department: userData.department
+                    ? normalizeDepartment(userData.department)
+                    : userData.department,
                 assignedLoad: calculateAssignedLoad(schedules)
             };
         });
@@ -651,9 +679,7 @@ const createUser = async (req, res) => {
         // ----------------------------------------------------
 
         const normalizedDepartment =
-            typeof department === "string"
-                ? department.trim()
-                : "";
+            normalizeDepartment(department);
 
         if (
             (finalRole === "FACULTY" ||
@@ -1055,12 +1081,10 @@ const updateUser = async (req, res) => {
 
         const finalDepartment =
             department !== undefined
-                ? (
-                    typeof department === "string"
-                        ? department.trim()
-                        : ""
-                )
-                : existingUser.department;
+                ? normalizeDepartment(department)
+                : existingUser.department
+                    ? normalizeDepartment(existingUser.department)
+                    : existingUser.department;
 
         // ----------------------------------------------------
         // DEPARTMENT VALIDATION

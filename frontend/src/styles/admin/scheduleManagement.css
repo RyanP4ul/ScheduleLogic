@@ -386,14 +386,15 @@
    SCHEDULE EVENT
 ============================================================ */
 
-.schedule-event {
+.schedule-page .schedule-event {
     position: absolute;
     left: 5px;
     right: 5px;
     box-sizing: border-box;
     overflow: hidden;
     padding: 4px 6px;
-    border-left: 3px solid;
+    border: 1px solid transparent;
+    border-left: 4px solid;
     border-radius: 3px;
     z-index: 3;
     cursor: pointer;
@@ -402,7 +403,7 @@
         transform 0.15s ease;
 }
 
-.schedule-event:hover {
+.schedule-page .schedule-event:hover {
     z-index: 5;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
     transform: translateY(-2px);
@@ -413,8 +414,9 @@
    LECTURE
 ============================================================ */
 
-.schedule-event.lecture {
+.schedule-page .schedule-event.lecture {
     background: #edf5ff;
+    border-color: rgba(67, 136, 232, 0.3);
     border-left-color: #4388e8;
     color: #164e9b;
 }
@@ -424,8 +426,9 @@
    LABORATORY
 ============================================================ */
 
-.schedule-event.laboratory {
+.schedule-page .schedule-event.laboratory {
     background: #fff7e5;
+    border-color: rgba(232, 168, 0, 0.35);
     border-left-color: #e8a800;
     color: #8a4b08;
 }
@@ -1457,7 +1460,7 @@
         -webkit-print-color-adjust: exact;
     }
 
-    .schedule-event {
+    .schedule-page .schedule-event {
         box-shadow: none !important;
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;

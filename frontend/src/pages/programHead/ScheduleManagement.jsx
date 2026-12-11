@@ -1389,6 +1389,10 @@ function ScheduleManagement() {
     const getMeetingType =
         (schedule) => {
 
+            if (schedule.component) {
+                return schedule.component;
+            }
+
             const course =
                 schedule.course;
 

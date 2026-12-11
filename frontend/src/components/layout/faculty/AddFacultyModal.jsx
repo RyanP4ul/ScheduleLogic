@@ -14,19 +14,19 @@ const DAYS = [
 
 const DEPARTMENTS = [
     {
-        value: "ICT AND ENGINEERING",
+        value: "ICT and Engineering",
         label: "ICT and Engineering"
     },
     {
-        value: "BUSINESS MANAGEMENT",
+        value: "Business Management",
         label: "Business Management"
     },
     {
-        value: "GENERAL EDUCATION",
+        value: "General Education",
         label: "General Education"
     },
     {
-        value: "CRIMINOLOGY",
+        value: "Criminology",
         label: "Criminology"
     },
     {

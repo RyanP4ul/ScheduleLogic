@@ -11,6 +11,7 @@ import { getFaculty } from "../../../services/facultyService";
 import { getPrograms } from "../../../services/programService";
 import { getSections } from "../../../services/sectionService";
 import { getRooms } from "../../../services/roomService";
+import { formatTime } from "../../../utils/timeFormatter";
 
 // ============================================================
 // DAYS
@@ -187,7 +188,10 @@ const formatTimeSlot = (minutes) => {
     const hours = Math.floor(minutes / 60);
     const remainingMinutes = minutes % 60;
 
-    return `${String(hours).padStart(2, "0")}:${String(remainingMinutes).padStart(2, "0")}`;
+    return formatTime(
+        `${String(hours).padStart(2, "0")}:${String(remainingMinutes).padStart(2, "0")}`,
+        "12-hour"
+    );
 };
 
 const formatDay = (day) => {
@@ -1381,7 +1385,7 @@ function AddScheduleModal({
         ) {
 
             setError(
-                `Schedule must be within the faculty's availability (${selectedAvailability.startTime} - ${selectedAvailability.endTime}).`
+                `Schedule must be within the faculty's availability (${formatTime(selectedAvailability.startTime, "12-hour")} - ${formatTime(selectedAvailability.endTime, "12-hour")}).`
             );
 
             return;
@@ -2011,15 +2015,17 @@ function AddScheduleModal({
                                                                     {availability ? (
 
                                                                         <>
-                                                                            {
-                                                                                availability.startTime
-                                                                            }
+                                                                            {formatTime(
+                                                                                availability.startTime,
+                                                                                "12-hour"
+                                                                            )}
 
                                                                             {" - "}
 
-                                                                            {
-                                                                                availability.endTime
-                                                                            }
+                                                                            {formatTime(
+                                                                                availability.endTime,
+                                                                                "12-hour"
+                                                                            )}
                                                                         </>
 
                                                                     ) : (
