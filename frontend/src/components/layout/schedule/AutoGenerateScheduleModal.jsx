@@ -17,6 +17,10 @@ import {
     getPrograms
 } from "../../../services/programService";
 
+import {
+    formatTime
+} from "../../../utils/timeFormatter";
+
 import "../../../styles/admin/autoGenerateScheduleModal.css";
 
 
@@ -903,11 +907,17 @@ function AutoGenerateScheduleModal({
 
                                                     <strong>
                                                         {
-                                                            schedule.startTime
+                                                            formatTime(
+                                                                schedule.startTime,
+                                                                "12-hour"
+                                                            ) || "-"
                                                         }
                                                         {" - "}
                                                         {
-                                                            schedule.endTime
+                                                            formatTime(
+                                                                schedule.endTime,
+                                                                "12-hour"
+                                                            ) || "-"
                                                         }
                                                     </strong>
 
