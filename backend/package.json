@@ -11,7 +11,9 @@
     "seed:rooms": "node prisma/seed-rooms.js",
     "seed:curricula": "node prisma/seed-curricula.js",
     "seed:subjects": "node prisma/seed-subjects.js",
-    "seed:sections": "node prisma/seed-sections.js"
+    "seed:sections": "node prisma/seed-sections.js",
+    "seed:bsit": "node prisma/seed-bsit-curriculum.js",
+    "seed:curriculum-courses": "node prisma/seed-curriculum-courses.js"
   },
   "prisma": {
     "seed": "node prisma/seed.js"
