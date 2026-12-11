@@ -189,8 +189,9 @@ function AddSectionModal({
         const yearLevels = [
             ...new Set(
                 (selectedCurriculum.curriculumCourses || [])
+                    .filter((item) => item.yearLevel != null)
                     .map((item) => Number(item.yearLevel))
-                    .filter((yearLevel) => Number.isInteger(yearLevel))
+                    .filter((yearLevel) => Number.isInteger(yearLevel) && yearLevel >= 1)
             )
         ];
 
