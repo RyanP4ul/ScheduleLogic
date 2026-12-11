@@ -1149,7 +1149,36 @@ const generateComponentSchedule = ({
 
                 day: slot.day,
                 startTime: slot.startTime,
-                endTime: slot.endTime
+                endTime: slot.endTime,
+
+                course: {
+                    id: course.id,
+                    code: course.code,
+                    name: course.name
+                },
+
+                section: {
+                    id: primarySection.id,
+                    name: primarySection.name,
+                    yearLevel: primarySection.yearLevel
+                },
+
+                sections: sections.map((section) => ({
+                    id: section.id,
+                    name: section.name,
+                    yearLevel: section.yearLevel
+                })),
+
+                faculty: {
+                    id: faculty.id,
+                    name: faculty.name
+                },
+
+                room: {
+                    id: slot.room.id,
+                    name: slot.room.name,
+                    classification: slot.room.classification
+                }
             }
         };
     }
@@ -1408,6 +1437,22 @@ const generateCourseSchedule = ({
                     (id) => !existingSectionIds.includes(id)
                 );
 
+                const primaryTargetSection =
+                    targetSections.find(
+                        (item) =>
+                            Number(item.id) === Number(existingSchedule.sectionId)
+                    ) || targetSections[0];
+
+                const matchedFaculty = faculties.find(
+                    (item) =>
+                        Number(item.id) === Number(existingSchedule.facultyId)
+                );
+
+                const matchedRoom = rooms.find(
+                    (item) =>
+                        Number(item.id) === Number(existingSchedule.roomId)
+                );
+
                 const extensionProposal = {
                     action: "EXTEND_EXISTING",
                     existingScheduleId: existingSchedule.id,
@@ -1423,6 +1468,36 @@ const generateCourseSchedule = ({
                     startTime: existingSchedule.startTime,
                     endTime: existingSchedule.endTime,
                     academicPeriodId: existingSchedule.academicPeriodId,
+                    course: {
+                        id: course.id,
+                        code: course.code,
+                        name: course.name
+                    },
+                    section: primaryTargetSection
+                        ? {
+                            id: primaryTargetSection.id,
+                            name: primaryTargetSection.name,
+                            yearLevel: primaryTargetSection.yearLevel
+                        }
+                        : null,
+                    sections: targetSections.map((item) => ({
+                        id: item.id,
+                        name: item.name,
+                        yearLevel: item.yearLevel
+                    })),
+                    faculty: matchedFaculty
+                        ? {
+                            id: matchedFaculty.id,
+                            name: matchedFaculty.name
+                        }
+                        : null,
+                    room: matchedRoom
+                        ? {
+                            id: matchedRoom.id,
+                            name: matchedRoom.name,
+                            classification: matchedRoom.classification
+                        }
+                        : null,
                 };
 
                 assignedFacultyId = Number(existingSchedule.facultyId);
@@ -1464,6 +1539,11 @@ const generateCourseSchedule = ({
 
         generatedSchedules.splice(initialGeneratedCount);
 
+        const multiComponentSuffix =
+            components.length > 1
+                ? " Both Lecture and Laboratory must use the same faculty member. Any partial generated proposals have been discarded."
+                : "";
+
         return [
             {
                 courseId: course.id,
@@ -1471,7 +1551,7 @@ const generateCourseSchedule = ({
                 sectionId: section.id,
                 success: false,
                 reason:
-                    `${failureReason || "The subject could not be fully scheduled."} Both Lecture and Laboratory must use the same faculty member. Any partial generated proposals have been discarded.`
+                    `${failureReason || "The subject could not be fully scheduled."}${multiComponentSuffix}`
             }
         ];
     }

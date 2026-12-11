@@ -427,6 +427,33 @@ function AutoGenerateScheduleModal({
     };
 
 
+    const formatComponent = (component) => {
+        if (component === "LABORATORY") {
+            return "Laboratory";
+        }
+
+        if (component === "LECTURE_AND_LAB") {
+            return "Lecture & Lab";
+        }
+
+        if (component === "LECTURE") {
+            return "Lecture";
+        }
+
+        return "-";
+    };
+
+    const formatSectionNames = (schedule) => {
+        if (Array.isArray(schedule.sections) && schedule.sections.length > 0) {
+            return schedule.sections
+                .map((section) => section?.name)
+                .filter(Boolean)
+                .join(", ") || "-";
+        }
+
+        return schedule.section?.name || "-";
+    };
+
     // ============================================================
     // SELECTED PROGRAM
     // ============================================================
@@ -823,15 +850,17 @@ function AutoGenerateScheduleModal({
 
                                                     <strong>
                                                         {
-                                                            schedule.section?.name ||
-                                                            "-"
+                                                            formatSectionNames(
+                                                                schedule
+                                                            )
                                                         }
                                                     </strong>
 
                                                     <span>
                                                         {
-                                                            schedule.section?.name ||
-                                                            "-"
+                                                            formatComponent(
+                                                                schedule.component
+                                                            )
                                                         }
                                                     </span>
 
@@ -851,6 +880,7 @@ function AutoGenerateScheduleModal({
                                                 <td>
 
                                                     {
+                                                        schedule.room?.name ||
                                                         schedule.room?.code ||
                                                         "-"
                                                     }
