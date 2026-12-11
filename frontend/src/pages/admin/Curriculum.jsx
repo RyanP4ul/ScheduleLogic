@@ -976,6 +976,8 @@ function Curriculum() {
 
             const pageWidth = doc.internal.pageSize.getWidth();
             const pageHeight = doc.internal.pageSize.getHeight();
+            const marginX = 14;
+            const contentWidth = pageWidth - marginX * 2;
 
             const formatSemesterLabel = (semester) => {
                 if (semester === "FIRST") return "1st Semester";
@@ -1089,19 +1091,19 @@ function Curriculum() {
                         ? `${program.code} - ${program.name}`
                         : program?.name || "—"
                     }`,
-                    14,
+                    marginX,
                     32
                 );
 
                 doc.text(
                     `Curriculum: ${curriculum.versionName || "—"}`,
-                    14,
+                    marginX,
                     38
                 );
 
                 doc.text(
                     `School Year: ${curriculum.schoolYear || "—"}`,
-                    110,
+                    pageWidth / 2,
                     32
                 );
 
@@ -1113,13 +1115,13 @@ function Curriculum() {
                         } — ${formatSemesterLabel(academicPeriod.semester)}`
                         : "—"
                     }`,
-                    110,
+                    pageWidth / 2,
                     38
                 );
 
                 doc.text(
                     `Status: ${curriculum.status || "—"}`,
-                    110,
+                    pageWidth / 2,
                     44
                 );
 
@@ -1154,8 +1156,28 @@ function Curriculum() {
                 let summaryY = 58;
 
                 if (tableRows.length > 0) {
+                    const curriculumColWidths = {
+                        year: 24,
+                        semester: 32,
+                        code: 26,
+                        category: 48,
+                        lec: 17,
+                        lab: 17,
+                        units: 19
+                    };
+                    const courseNameWidth =
+                        contentWidth -
+                        (curriculumColWidths.year +
+                            curriculumColWidths.semester +
+                            curriculumColWidths.code +
+                            curriculumColWidths.category +
+                            curriculumColWidths.lec +
+                            curriculumColWidths.lab +
+                            curriculumColWidths.units);
+
                     autoTable(doc, {
                         startY: 50,
+                        tableWidth: contentWidth,
                         head: [[
                             "YEAR",
                             "SEMESTER",
@@ -1181,14 +1203,14 @@ function Curriculum() {
                             textColor: [255, 255, 255]
                         },
                         columnStyles: {
-                            0: { cellWidth: 23 },
-                            1: { cellWidth: 30 },
-                            2: { cellWidth: 22 },
-                            3: { cellWidth: 70 },
-                            4: { cellWidth: 42 },
-                            5: { cellWidth: 15, halign: "center" },
-                            6: { cellWidth: 15, halign: "center" },
-                            7: { cellWidth: 18, halign: "center" }
+                            0: { cellWidth: curriculumColWidths.year },
+                            1: { cellWidth: curriculumColWidths.semester },
+                            2: { cellWidth: curriculumColWidths.code },
+                            3: { cellWidth: courseNameWidth },
+                            4: { cellWidth: curriculumColWidths.category },
+                            5: { cellWidth: curriculumColWidths.lec, halign: "center" },
+                            6: { cellWidth: curriculumColWidths.lab, halign: "center" },
+                            7: { cellWidth: curriculumColWidths.units, halign: "center" }
                         },
                         didParseCell: (data) => {
                             if (data.section === "head") {
@@ -1203,8 +1225,8 @@ function Curriculum() {
                             }
                         },
                         margin: {
-                            left: 14,
-                            right: 14,
+                            left: marginX,
+                            right: marginX,
                             bottom: 15
                         }
                     });

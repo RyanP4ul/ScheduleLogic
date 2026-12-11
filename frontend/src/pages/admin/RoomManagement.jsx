@@ -26,8 +26,8 @@ import {
     getRooms
 } from "../../services/roomService";
 import usePageTracking from "../../hooks/usePageTracking";
-import lectureRoomImage from "../../assets/lecture-room.png";
-import computerLabImage from "../../assets/computer-lab.png";
+import lectureRoomImage from "../../assets/lecture-room.jpg";
+import computerLabImage from "../../assets/computer-lab.jpg";
 import kitchenFacilityImage from "../../assets/kitchen-facility.png";
 import physicsRoomImage from "../../assets/physics-room.jpg";
 

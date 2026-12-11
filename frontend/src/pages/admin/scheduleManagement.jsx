@@ -761,6 +761,8 @@ function ScheduleManagement() {
 
             const pageWidth = doc.internal.pageSize.getWidth();
             const pageHeight = doc.internal.pageSize.getHeight();
+            const marginX = 14;
+            const contentWidth = pageWidth - marginX * 2;
 
             const section = selectedSectionData;
             const program = section.program || selectedProgramData;
@@ -849,25 +851,25 @@ function ScheduleManagement() {
 
             doc.text(
                 `Program: ${programName}`,
-                10,
+                marginX,
                 23
             );
 
             doc.text(
                 `Section: ${sectionName}`,
-                10,
+                marginX,
                 28
             );
 
             doc.text(
                 `Academic Year: ${schoolYear}`,
-                115,
+                pageWidth / 2,
                 23
             );
 
             doc.text(
                 `Semester: ${printSemesterLabel(semesterValue)}`,
-                115,
+                pageWidth / 2,
                 28
             );
 
@@ -876,9 +878,9 @@ function ScheduleManagement() {
              * Timetable runs from 7:00 AM to 8:00 PM.
              */
 
-            const gridLeft = 19;
+            const gridLeft = marginX;
             const gridTop = 35;
-            const gridWidth = pageWidth - gridLeft - 8;
+            const gridWidth = contentWidth;
             const timeColumnWidth = 15;
             const dayColumnWidth =
                 (gridWidth - timeColumnWidth) / DAYS.length;
@@ -1196,24 +1198,24 @@ function ScheduleManagement() {
 
             doc.setFillColor(219, 234, 254);
             doc.setDrawColor(37, 99, 235);
-            doc.rect(20, legendY, 4, 3, "FD");
+            doc.rect(marginX, legendY, 4, 3, "FD");
 
             doc.setTextColor(40, 40, 40);
             doc.setFont("helvetica", "normal");
             doc.setFontSize(7);
 
-            doc.text("Lecture", 26, legendY + 2.5);
+            doc.text("Lecture", marginX + 6, legendY + 2.5);
 
             doc.setFillColor(237, 229, 255);
             doc.setDrawColor(124, 58, 237);
-            doc.rect(48, legendY, 4, 3, "FD");
+            doc.rect(marginX + 28, legendY, 4, 3, "FD");
 
-            doc.text("Laboratory", 54, legendY + 2.5);
+            doc.text("Laboratory", marginX + 34, legendY + 2.5);
 
             doc.setTextColor(60, 60, 60);
             doc.text(
                 `Total schedules: ${sortedSchedules.length}`,
-                pageWidth - 10,
+                pageWidth - marginX,
                 legendY + 2.5,
                 { align: "right" }
             );
@@ -1247,25 +1249,25 @@ function ScheduleManagement() {
             doc.setFont("helvetica", "normal");
             doc.setFontSize(9);
 
-            doc.text(`Program: ${programName}`, 14, 32);
-            doc.text(`Section: ${sectionName}`, 14, 38);
-            doc.text(`Academic Year: ${schoolYear}`, 14, 44);
+            doc.text(`Program: ${programName}`, marginX, 32);
+            doc.text(`Section: ${sectionName}`, marginX, 38);
+            doc.text(`Academic Year: ${schoolYear}`, marginX, 44);
 
             doc.text(
                 `Semester: ${printSemesterLabel(semesterValue)}`,
-                150,
+                pageWidth / 2,
                 32
             );
 
             doc.text(
                 `Total Schedules: ${sortedSchedules.length}`,
-                150,
+                pageWidth / 2,
                 38
             );
 
             doc.text(
                 `Generated: ${generatedDate}`,
-                150,
+                pageWidth / 2,
                 44
             );
 
@@ -1288,8 +1290,26 @@ function ScheduleManagement() {
                     ];
                 });
 
+                const detailColWidths = {
+                    day: 26,
+                    time: 39,
+                    code: 29,
+                    faculty: 50,
+                    room: 31,
+                    type: 26
+                };
+                const courseNameWidth =
+                    contentWidth -
+                    (detailColWidths.day +
+                        detailColWidths.time +
+                        detailColWidths.code +
+                        detailColWidths.faculty +
+                        detailColWidths.room +
+                        detailColWidths.type);
+
                 autoTable(doc, {
                     startY: 52,
+                    tableWidth: contentWidth,
                     head: [[
                         "DAY",
                         "TIME",
@@ -1315,13 +1335,13 @@ function ScheduleManagement() {
                         textColor: [255, 255, 255]
                     },
                     columnStyles: {
-                        0: { cellWidth: 25 },
-                        1: { cellWidth: 37 },
-                        2: { cellWidth: 27 },
-                        3: { cellWidth: 62 },
-                        4: { cellWidth: 48 },
-                        5: { cellWidth: 30 },
-                        6: { cellWidth: 25 }
+                        0: { cellWidth: detailColWidths.day },
+                        1: { cellWidth: detailColWidths.time },
+                        2: { cellWidth: detailColWidths.code },
+                        3: { cellWidth: courseNameWidth },
+                        4: { cellWidth: detailColWidths.faculty },
+                        5: { cellWidth: detailColWidths.room },
+                        6: { cellWidth: detailColWidths.type }
                     },
                     didParseCell: (data) => {
                         if (data.section === "head") {
@@ -1336,8 +1356,8 @@ function ScheduleManagement() {
                         }
                     },
                     margin: {
-                        left: 14,
-                        right: 14,
+                        left: marginX,
+                        right: marginX,
                         bottom: 15
                     }
                 });

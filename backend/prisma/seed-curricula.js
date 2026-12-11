@@ -21,6 +21,7 @@ const DEFAULT_ACTIVE_PERIOD = {
 };
 
 const REQUIRED_CSV_CURRICULA = [
+	{ programCode: "BSCPE", versionName: "24-01" },
     { programCode: "BSCPE", versionName: "22-01" },
     { programCode: "BSCS", versionName: "24-01" },
     { programCode: "BSTM", versionName: "22-01" },

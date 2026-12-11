@@ -9,7 +9,9 @@
     "seed:users": "node prisma/seed-users.js",
     "seed:programs": "node prisma/seed-programs.js",
     "seed:rooms": "node prisma/seed-rooms.js",
-    "seed:curricula": "node prisma/seed-curricula.js"
+    "seed:curricula": "node prisma/seed-curricula.js",
+    "seed:subjects": "node prisma/seed-subjects.js",
+    "seed:sections": "node prisma/seed-sections.js"
   },
   "prisma": {
     "seed": "node prisma/seed.js"
