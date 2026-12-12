@@ -207,7 +207,7 @@ function FacultyLayout() {
                         )}
                     </button>
 
-                    <div className="faculty-dropdown-wrapper">
+                    <div className="faculty-dropdown-wrapper" style={{ display: "none" }}>
                         <button
                             type="button"
                             className="faculty-icon-button"

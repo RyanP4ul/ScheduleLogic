@@ -205,7 +205,7 @@ function ProgramHeadLayout() {
                             <Moon size={18} />
                         )}
                     </button>
-                    <div className="program-head-notification-wrapper">
+                    <div className="program-head-notification-wrapper" style={{ display: "none" }}>
 
                         <button
                             type="button"
