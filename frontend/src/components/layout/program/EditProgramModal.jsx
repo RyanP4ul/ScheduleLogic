@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { updateProgram } from "../../../services/programService";
+import {
+    sanitizeCodeInput,
+    sanitizeTextInput
+} from "../../../utils/sanitizeInput";
 
 function EditProgramModal({
     program,
@@ -45,9 +49,16 @@ function EditProgramModal({
             value
         } = event.target;
 
+        const sanitizedValue =
+            name === "code"
+                ? sanitizeCodeInput(value)
+                : name === "name"
+                    ? sanitizeTextInput(value)
+                    : value;
+
         setFormData((previous) => ({
             ...previous,
-            [name]: value
+            [name]: sanitizedValue
         }));
     };
 

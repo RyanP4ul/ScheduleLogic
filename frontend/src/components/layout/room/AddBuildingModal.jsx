@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 import { createBuilding } from "../../../services/buildingService";
+import { sanitizeTextInput } from "../../../utils/sanitizeInput";
 
 function AddBuildingModal({
     onClose,
@@ -19,9 +20,14 @@ function AddBuildingModal({
     const handleChange = (event) => {
         const { name, value } = event.target;
 
+        const sanitizedValue =
+            name === "name" || name === "otherName"
+                ? sanitizeTextInput(value)
+                : value;
+
         setFormData((previous) => ({
             ...previous,
-            [name]: value
+            [name]: sanitizedValue
         }));
     };
 

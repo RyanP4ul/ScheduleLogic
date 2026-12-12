@@ -5,6 +5,11 @@ import {
     updateFaculty,
     updateProgramHeadFaculty
 } from "../../../services/facultyService";
+import {
+    sanitizePersonName,
+    isValidPersonName,
+    sanitizeTextInput
+} from "../../../utils/sanitizeInput";
 
 const DAYS = [
     "MONDAY",
@@ -167,9 +172,16 @@ function EditFacultyModal({
             return;
         }
 
+        const sanitizedValue =
+            name === "firstName" || name === "lastName"
+                ? sanitizePersonName(value)
+                : name === "email"
+                    ? sanitizeTextInput(value)
+                    : value;
+
         setFormData((previous) => ({
             ...previous,
-            [name]: value
+            [name]: sanitizedValue
         }));
     };
 
@@ -278,6 +290,16 @@ function EditFacultyModal({
 
         if (!formData.lastName.trim()) {
             setError("Last name is required.");
+            return;
+        }
+
+        if (!isValidPersonName(formData.firstName)) {
+            setError("First name contains invalid characters.");
+            return;
+        }
+
+        if (!isValidPersonName(formData.lastName)) {
+            setError("Last name contains invalid characters.");
             return;
         }
 

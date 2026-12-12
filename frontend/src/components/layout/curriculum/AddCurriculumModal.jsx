@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import {
     createCurriculum
 } from "../../../services/curriculumService";
+import { sanitizeTextInput } from "../../../utils/sanitizeInput";
 
 
 function AddCurriculumModal({
@@ -43,10 +44,15 @@ function AddCurriculumModal({
         } = event.target;
 
 
+        const sanitizedValue =
+            name === "versionName"
+                ? sanitizeTextInput(value)
+                : value;
+
         setFormData(
             (previous) => ({
                 ...previous,
-                [name]: value
+                [name]: sanitizedValue
             })
         );
 

@@ -3,6 +3,10 @@ import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
 import { updateProgramHeadFaculty } from "../../../services/facultyService";
+import {
+    sanitizePersonName,
+    sanitizeTextInput
+} from "../../../utils/sanitizeInput";
 import { getCurrentUser } from "../../../services/authService";
 import { getProgramById } from "../../../services/programService";
 
@@ -108,9 +112,16 @@ function ProgramHeadEditFacultyModal({
     const handleChange = (event) => {
         const { name, value } = event.target;
 
+        const sanitizedValue =
+            name === "name"
+                ? sanitizePersonName(value)
+                : name === "email"
+                    ? sanitizeTextInput(value)
+                    : value;
+
         setForm((previous) => ({
             ...previous,
-            [name]: value
+            [name]: sanitizedValue
         }));
     };
 

@@ -8,6 +8,7 @@ import {
 import {
     createAcademicPeriod
 } from "../../../services/academicPeriodService";
+import { sanitizeTextInput } from "../../../utils/sanitizeInput";
 
 
 function CreateAcademicPeriodModal({
@@ -45,10 +46,15 @@ function CreateAcademicPeriodModal({
         } = event.target;
 
 
+        const sanitizedValue =
+            name === "schoolYear" || name === "remarks"
+                ? sanitizeTextInput(value)
+                : value;
+
         setFormData(
             (previous) => ({
                 ...previous,
-                [name]: value
+                [name]: sanitizedValue
             })
         );
 

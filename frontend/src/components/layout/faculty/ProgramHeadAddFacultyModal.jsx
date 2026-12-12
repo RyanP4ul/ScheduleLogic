@@ -2,7 +2,11 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
-import { createFaculty } from "../../../services/facultyService"
+import { createFaculty } from "../../../services/facultyService";
+import {
+    sanitizePersonName,
+    sanitizeTextInput
+} from "../../../utils/sanitizeInput";
 import { getCurrentUser } from "../../../services/authService";
 import { getProgramById } from "../../../services/programService";
 
@@ -98,9 +102,16 @@ function ProgramHeadAddFacultyModal({
             value
         } = event.target;
 
+        const sanitizedValue =
+            name === "name"
+                ? sanitizePersonName(value)
+                : name === "email"
+                    ? sanitizeTextInput(value)
+                    : value;
+
         setFormData((previous) => ({
             ...previous,
-            [name]: value
+            [name]: sanitizedValue
         }));
     };
 

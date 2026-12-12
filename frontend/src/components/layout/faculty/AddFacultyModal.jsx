@@ -2,6 +2,11 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { createFaculty } from "../../../services/facultyService";
+import {
+    sanitizePersonName,
+    isValidPersonName,
+    sanitizeTextInput
+} from "../../../utils/sanitizeInput";
 
 const DAYS = [
     "MONDAY",
@@ -62,8 +67,7 @@ const getPasswordRequirements = (password) => ({
     special: /[^A-Za-z0-9\s]/.test(password)
 });
 
-const isValidName = (name) =>
-    /^[\p{L}\p{M} .'\u2019-]+$/u.test(name.trim());
+const isValidName = isValidPersonName;
 
 function AddFacultyModal({
     programs,
@@ -105,8 +109,10 @@ function AddFacultyModal({
 
         const sanitizedValue =
             name === "firstName" || name === "lastName"
-                ? value.replace(/[^\p{L}\p{M} .'\u2019-]/gu, "")
-                : value;
+                ? sanitizePersonName(value)
+                : name === "email"
+                    ? sanitizeTextInput(value)
+                    : value;
 
         setFormData((previous) => ({
             ...previous,

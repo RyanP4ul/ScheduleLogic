@@ -4,6 +4,10 @@ import { X } from "lucide-react";
 import {
     createProgram
 } from "../../../services/programService";
+import {
+    sanitizeCodeInput,
+    sanitizeTextInput
+} from "../../../utils/sanitizeInput";
 
 
 function AddProgramModal({
@@ -41,10 +45,17 @@ function AddProgramModal({
                 value
             } = event.target;
 
+            const sanitizedValue =
+                name === "code"
+                    ? sanitizeCodeInput(value)
+                    : name === "name"
+                        ? sanitizeTextInput(value)
+                        : value;
+
             setFormData(
                 (previous) => ({
                     ...previous,
-                    [name]: value
+                    [name]: sanitizedValue
                 })
             );
 

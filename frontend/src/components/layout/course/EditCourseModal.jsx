@@ -15,6 +15,10 @@ import {
     updateCourse
 } from "../../../services/courseService";
 import { getCurriculums } from "../../../services/curriculumService";
+import {
+    sanitizeCodeInput,
+    sanitizeTextInput
+} from "../../../utils/sanitizeInput";
 import "../../../styles/admin/courseManagement.css";
 
 
@@ -341,13 +345,21 @@ function EditCourseModal({
             } = event.target;
 
 
+            const sanitizedValue =
+                name === "code"
+                    ? sanitizeCodeInput(value)
+                    : name === "name"
+                        ? sanitizeTextInput(value)
+                        : value;
+
+
             setFormData(
                 (previous) => ({
 
                     ...previous,
 
                     [name]:
-                        value
+                        sanitizedValue
 
                 })
             );

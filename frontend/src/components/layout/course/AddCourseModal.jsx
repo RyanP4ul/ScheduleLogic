@@ -15,6 +15,10 @@ import {
 import {
     getCurriculums
 } from "../../../services/curriculumService";
+import {
+    sanitizeCodeInput,
+    sanitizeTextInput
+} from "../../../utils/sanitizeInput";
 
 
 const DEPARTMENTS = [
@@ -353,10 +357,17 @@ function AddCourseModal({
             value
         } = event.target;
 
+        const sanitizedValue =
+            name === "code"
+                ? sanitizeCodeInput(value)
+                : name === "name"
+                    ? sanitizeTextInput(value)
+                    : value;
+
         setFormData(previous => ({
 
             ...previous,
-            [name]: value
+            [name]: sanitizedValue
 
         }));
 

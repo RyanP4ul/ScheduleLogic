@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 
 // ============================================================
 // LAYOUTS
@@ -91,6 +92,48 @@ function Placeholder({ title }) {
     );
 }
 
+const APP_TITLE = "ScheduLogic";
+
+const ROUTE_TITLES = {
+    "/login": "Login",
+    "/maintenance": "Maintenance",
+    "/change-password": "Change Password",
+    "/admin/dashboard": "Dashboard",
+    "/admin/curriculum": "Curriculum",
+    "/admin/faculty": "Faculty Hub",
+    "/admin/rooms": "Room Management",
+    "/admin/programs": "Program Management",
+    "/admin/subjects": "Course Management",
+    "/admin/schedule": "Schedule Management",
+    "/admin/reports": "Reports",
+    "/admin/archives": "Archives",
+    "/admin/settings": "Settings",
+    "/admin/audit-logs": "Audit Logs",
+    "/program-head/dashboard": "Dashboard",
+    "/program-head/curriculum": "Curriculum",
+    "/program-head/faculty": "Faculty Hub",
+    "/program-head/rooms": "Room Management",
+    "/program-head/programs": "Program Management",
+    "/program-head/subjects": "Course Management",
+    "/program-head/schedule": "Schedule Management",
+    "/program-head/reports": "Reports",
+    "/faculty/dashboard": "Faculty Dashboard",
+    "/faculty/schedule": "My Schedule",
+};
+
+function RouteTitleUpdater() {
+    const { pathname } = useLocation();
+
+    useEffect(() => {
+        const pageTitle = ROUTE_TITLES[pathname];
+        document.title = pageTitle
+            ? `${pageTitle} | ${APP_TITLE}`
+            : APP_TITLE;
+    }, [pathname]);
+
+    return null;
+}
+
 // ============================================================
 // APP
 // ============================================================
@@ -98,6 +141,7 @@ function Placeholder({ title }) {
 function App() {
     return (
         <BrowserRouter>
+            <RouteTitleUpdater />
             <Routes>
 
                 {/* =================================================

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { updateRoom } from "../../../services/roomService";
+import { sanitizeTextInput } from "../../../utils/sanitizeInput";
 
 const CLASSIFICATIONS = [
     {
@@ -127,10 +128,15 @@ function EditRoomModal({
             value
         } = event.target;
 
+        const sanitizedValue =
+            name === "name"
+                ? sanitizeTextInput(value)
+                : value;
+
         setFormData(
             (previous) => ({
                 ...previous,
-                [name]: value
+                [name]: sanitizedValue
             })
         );
     };
