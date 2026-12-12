@@ -268,8 +268,11 @@ const createProgram = async (req, res) => {
         const normalizedCode =
             code.trim().toUpperCase();
 
+        const normalizedName =
+            name.trim().replace(/\s+/g, " ");
 
-        const existingProgram =
+
+        const existingProgramByCode =
             await prisma.program.findUnique({
 
                 where: {
@@ -282,12 +285,43 @@ const createProgram = async (req, res) => {
             });
 
 
-        if (existingProgram) {
+        if (existingProgramByCode) {
 
             return res.status(409).json({
 
                 message:
-                    "Program code is already registered"
+                    existingProgramByCode.status === "ARCHIVED"
+                        ? "Program code is already registered (currently archived)"
+                        : "Program code is already registered"
+
+            });
+
+        }
+
+
+        const existingProgramByName =
+            await prisma.program.findFirst({
+
+                where: {
+
+                    name: {
+                        equals: normalizedName,
+                        mode: "insensitive"
+                    }
+
+                }
+
+            });
+
+
+        if (existingProgramByName) {
+
+            return res.status(409).json({
+
+                message:
+                    existingProgramByName.status === "ARCHIVED"
+                        ? "Program name is already registered (currently archived)"
+                        : "Program name is already registered"
 
             });
 
@@ -298,7 +332,7 @@ const createProgram = async (req, res) => {
             await prisma.program.create({
 
                 data: {
-                    name: name.trim(),
+                    name: normalizedName,
                     code: normalizedCode,
                     department: department.trim(),
                     status: "ACTIVE"
@@ -446,16 +480,57 @@ const updateProgram = async (req, res) => {
 
         if (name !== undefined) {
 
-            data.name =
-                name.trim();
+            const normalizedName =
+                name.trim().replace(/\s+/g, " ");
+
+            const duplicateProgramName =
+                await prisma.program.findFirst({
+                    where: {
+                        id: { not: id },
+                        name: {
+                            equals: normalizedName,
+                            mode: "insensitive"
+                        }
+                    }
+                });
+
+            if (duplicateProgramName) {
+                return res.status(409).json({
+                    message:
+                        duplicateProgramName.status === "ARCHIVED"
+                            ? "Program name is already registered (currently archived)"
+                            : "Program name is already registered"
+                });
+            }
+
+            data.name = normalizedName;
 
         }
 
 
         if (code !== undefined) {
 
-            data.code =
+            const normalizedCode =
                 code.trim().toUpperCase();
+
+            const duplicateProgramCode =
+                await prisma.program.findFirst({
+                    where: {
+                        id: { not: id },
+                        code: normalizedCode
+                    }
+                });
+
+            if (duplicateProgramCode) {
+                return res.status(409).json({
+                    message:
+                        duplicateProgramCode.status === "ARCHIVED"
+                            ? "Program code is already registered (currently archived)"
+                            : "Program code is already registered"
+                });
+            }
+
+            data.code = normalizedCode;
 
         }
 

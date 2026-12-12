@@ -6,6 +6,11 @@ const { Prisma } = require("@prisma/client");
 // VALID DEPARTMENTS
 // ============================================================
 
+const normalizeCourseName = (value) =>
+    typeof value === "string"
+        ? value.trim().replace(/\s+/g, " ")
+        : "";
+
 const VALID_DEPARTMENTS = [
     "ICT AND ENGINEERING",
     "BUSINESS MANAGEMENT",
@@ -302,6 +307,9 @@ const createCourse = async (req, res) => {
         const normalizedCode =
             code.trim().toUpperCase();
 
+        const normalizedName =
+            normalizeCourseName(name);
+
 
         // ====================================================
         // CHECK DUPLICATE COURSE CODE
@@ -325,7 +333,9 @@ const createCourse = async (req, res) => {
             return res.status(409).json({
 
                 message:
-                    "Course code is already registered"
+                    existingCourse.status === "ARCHIVED"
+                        ? "Course code is already registered (currently archived)"
+                        : "Course code is already registered"
 
             });
 
@@ -340,6 +350,57 @@ const createCourse = async (req, res) => {
             curriculumAssignments.map(
                 assignment => assignment.curriculumId
             );
+
+
+        const duplicateNameInCurriculum =
+            await prisma.curriculumCourse.findFirst({
+
+                where: {
+
+                    curriculumId: {
+                        in: curriculumIds
+                    },
+
+                    course: {
+                        name: {
+                            equals: normalizedName,
+                            mode: "insensitive"
+                        }
+                    }
+
+                },
+
+                include: {
+
+                    course: {
+                        select: {
+                            code: true,
+                            name: true
+                        }
+                    },
+
+                    curriculum: {
+                        select: {
+                            displayId: true,
+                            versionName: true
+                        }
+                    }
+
+                }
+
+            });
+
+
+        if (duplicateNameInCurriculum) {
+
+            return res.status(409).json({
+
+                message:
+                    `A subject named "${normalizedName}" is already registered in curriculum ${duplicateNameInCurriculum.curriculum?.displayId || ""} (${duplicateNameInCurriculum.course?.code || ""}).`
+
+            });
+
+        }
 
 
         const existingCurriculums =
@@ -459,7 +520,7 @@ const createCourse = async (req, res) => {
                                     normalizedCode,
 
                                 name:
-                                    name.trim(),
+                                    normalizedName,
 
                                 department,
 
@@ -2029,6 +2090,75 @@ const validateBulkImportCourses = async (courses, options = {}) => {
     });
 
     // ----------------------------------------------------
+    // DUPLICATE SUBJECT NAMES WITHIN THE SAME CURRICULUM
+    // ----------------------------------------------------
+
+    const existingCurriculumNameMap = new Map();
+
+    allCurriculums.forEach((curriculum) => {
+        (curriculum.curriculumCourses || []).forEach((cc) => {
+            const nameKey = normalizeCourseName(cc.course?.name).toUpperCase();
+            if (!nameKey) return;
+
+            const key = `id:${curriculum.id}::${nameKey}`;
+            if (!existingCurriculumNameMap.has(key)) {
+                existingCurriculumNameMap.set(key, {
+                    code: cc.course.code.trim().toUpperCase(),
+                    label: formatCurriculumLabel(curriculum)
+                });
+            }
+        });
+    });
+
+    const csvCurriculumNameMap = new Map();
+
+    normalizedCourses.forEach((course) => {
+        const nameKey = normalizeCourseName(course.name).toUpperCase();
+        if (!nameKey) return;
+
+        (course.resolvedAssignments || []).forEach((assignment) => {
+            const curriculumKey = assignment.curriculumId
+                ? `id:${assignment.curriculumId}`
+                : assignment.autoCreateCurriculumKey
+                    ? `auto:${assignment.autoCreateCurriculumKey}`
+                    : null;
+
+            if (!curriculumKey) return;
+
+            const compositeKey = `${curriculumKey}::${nameKey}`;
+
+            const existingInDb = existingCurriculumNameMap.get(compositeKey);
+            if (existingInDb && existingInDb.code !== course.code) {
+                addRowIssue(
+                    course.row,
+                    course.code,
+                    `A subject named "${normalizeCourseName(course.name)}" is already registered in ${existingInDb.label} (${existingInDb.code}).`,
+                    { issueType: "DUPLICATE_COURSE" }
+                );
+                return;
+            }
+
+            const existingInCsv = csvCurriculumNameMap.get(compositeKey);
+            if (existingInCsv && existingInCsv.code !== course.code) {
+                addRowIssue(
+                    course.row,
+                    course.code,
+                    `Duplicate subject name "${normalizeCourseName(course.name)}" within the same curriculum in the uploaded file (conflicts with ${existingInCsv.code}).`,
+                    { issueType: "DUPLICATE_COURSE" }
+                );
+                return;
+            }
+
+            if (!existingInCsv) {
+                csvCurriculumNameMap.set(compositeKey, {
+                    code: course.code,
+                    row: course.row
+                });
+            }
+        });
+    });
+
+    // ----------------------------------------------------
     // CHECK / COLLECT MISSING PREREQUISITE COURSES
     // ----------------------------------------------------
 
@@ -2763,8 +2893,27 @@ const updateCourse = async (req, res) => {
 
         if (code !== undefined) {
 
-            data.code =
+            const normalizedCode =
                 code.trim().toUpperCase();
+
+            const duplicateCourseCode =
+                await prisma.course.findFirst({
+                    where: {
+                        id: { not: id },
+                        code: normalizedCode
+                    }
+                });
+
+            if (duplicateCourseCode) {
+                return res.status(409).json({
+                    message:
+                        duplicateCourseCode.status === "ARCHIVED"
+                            ? "Course code is already registered (currently archived)"
+                            : "Course code is already registered"
+                });
+            }
+
+            data.code = normalizedCode;
 
         }
 
@@ -2776,7 +2925,77 @@ const updateCourse = async (req, res) => {
         if (name !== undefined) {
 
             data.name =
-                name.trim();
+                normalizeCourseName(name);
+
+        }
+
+
+        // ====================================================
+        // CHECK DUPLICATE SUBJECT NAME IN TARGET CURRICULA
+        // ====================================================
+
+        if (name !== undefined || curriculumAssignments !== undefined) {
+
+            const targetName =
+                data.name ?? normalizeCourseName(existing.name);
+
+            const targetCurriculumIds =
+                curriculumAssignments !== undefined
+                    ? curriculumAssignments.map((assignment) => assignment.curriculumId)
+                    : (existing.curriculumCourses || []).map((item) => item.curriculumId);
+
+            if (targetName && targetCurriculumIds.length > 0) {
+
+                const duplicateNameInCurriculum =
+                    await prisma.curriculumCourse.findFirst({
+
+                        where: {
+
+                            curriculumId: {
+                                in: targetCurriculumIds
+                            },
+
+                            courseId: {
+                                not: id
+                            },
+
+                            course: {
+                                name: {
+                                    equals: targetName,
+                                    mode: "insensitive"
+                                }
+                            }
+
+                        },
+
+                        include: {
+
+                            course: {
+                                select: {
+                                    code: true,
+                                    name: true
+                                }
+                            },
+
+                            curriculum: {
+                                select: {
+                                    displayId: true,
+                                    versionName: true
+                                }
+                            }
+
+                        }
+
+                    });
+
+                if (duplicateNameInCurriculum) {
+                    return res.status(409).json({
+                        message:
+                            `A subject named "${targetName}" is already registered in curriculum ${duplicateNameInCurriculum.curriculum?.displayId || ""} (${duplicateNameInCurriculum.course?.code || ""}).`
+                    });
+                }
+
+            }
 
         }
 
