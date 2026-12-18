@@ -2,16 +2,12 @@
 
 ## Installation
 
-### 1. Clone repository
-
-git clone https://github.com/LynxDCat/Schedulogic.git
-
-### 2. Backend
+### 1. Backend
 
 cd backend
 npm install
 
-### 3. Environment
+### 2. Environment
 
 Copy .env.example to the newly created .env
 
@@ -24,7 +20,7 @@ For DATABASE_URL use DATABASE_URL="postgresql://postgres:THEIR_PASSWORD@localhos
 <img width="597" height="38" alt="image" src="https://github.com/user-attachments/assets/808814a9-4cb6-4fe5-baef-521c98a47ada" />
 
 
-### 4. Database
+### 3. Database
 
 Create a PostgreSQL database named schedulogic in pgAdmin application.
 
